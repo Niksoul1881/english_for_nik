@@ -44,3 +44,9 @@ button:disabled{opacity:.55;cursor:default}
 :focus-visible{outline:3px solid #137594;outline-offset:2px}
 body.dark{color-scheme:dark;--paper:#1e2426;--panel:#252e31;--ink:#faf0dc;--muted:#e2d2b2;--line:#bca16d}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important}}
+
+@media(min-width:1000px){
+.duel{max-width:1380px;min-height:80vh;padding:3vh 4vw;display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:auto auto 1fr;align-items:start;gap:24px}
+.duel-bar,h1{grid-column:1/-1}.task,.arena{margin:0;border-radius:20px}.task{padding:24px}.arena-scene{height:auto;min-height:210px}
+.vitals,.arena-status{padding:18px}.duel button{cursor:pointer}.duel button[hidden]{display:none}
+}

@@ -22,7 +22,7 @@ with sync_playwright() as w:
   p.route('**/units/1.json',lambda route:route.abort(),times=1)
  p.goto(f'http://127.0.0.1:{s.server_port}/',wait_until='domcontentloaded')
  p.get_by_text('Начать с уроков',exact=True).click()
- p.get_by_text('Сегодня',exact=True).last.click()
+ p.locator('body>nav button').first.click()
  p.locator('#school button').filter(has_text='Звуки и чтение').first.click()
  f=p.frame_locator('#school iframe')
  if not live:f.get_by_text('Повторить загрузку').click()
