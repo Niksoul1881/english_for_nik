@@ -20,9 +20,11 @@ function shuffled(list){
 }
 const norm=v=>String(v??'').normalize('NFKC').toLowerCase().trim().replace(/[’‘]/g,"'").replace(/[.!?]+$/,'').replace(/\s+/g,' ')
 function question(type,lvl,seen=[],fixed=null){
- if(type==='g'){
+ if(type==='f')return phonetics(seen,fixed)
+ if(type==='g'||type==='b'){
   const pool=basics.map((_,n)=>n).filter(n=>thresholds[n]<=lvl&&!seen.includes('g'+n)).reverse().slice(0,14)
   const n=fixed??pick(pool.length?pool:[0])
+  if(type==='b')return assembly(n)
   const [prompt,target,why,...rest]=basics[n]
   return {key:'g'+n,type,prompt,target,why,choices:shuffled([target,...rest]),retry:prompt,word:target}
  }
@@ -42,12 +44,12 @@ function question(type,lvl,seen=[],fixed=null){
 function startGame(s,now){
  s.energy??=[0,0]
  s.seq++;s.phase='live';s.answers=[null,null];s.start=now+(s.seq===1?3500:2200)
- const type=({grammar:'g',sound:'s',words:s.seq%2?'w':'r'})[s.mode]||(['w','r','w','g','r','w','g','r','w','g'][s.seq-1])
+ const type=({grammar:'g',sound:'s',words:s.seq%2?'w':'r',phonetics:'f',build:'b'})[s.mode]||(['w','r','w','g','r','w','g','b','r','b'][s.seq-1])
  const ranked=s.mode==='rank',low=Math.min(...s.levels)
  const next=(l,i)=>question(type,l,s.history.map(h=>h.qs[i].key))
  const a=next(ranked?low:s.levels[0],0)
  s.qs=[a,ranked||s.levels[0]===s.levels[1]?a:next(s.levels[1],1)]
- s.end=s.start+(type==='s'?20000:type==='g'?16000:13500)
+ s.end=s.start+(['s','f','b'].includes(type)?20000:type==='g'?16000:13500)
 }
 function endGame(s,winner){
  s.phase='done';s.outcome=winner
@@ -55,7 +57,7 @@ function endGame(s,winner){
 }
 function settle(s,now){
  const [a,b]=s.answers
- const speed=a.ok&&b.ok&&s.mode!=='sound'&&Math.abs(a.ms-b.ms)>=1000
+ const speed=a.ok&&b.ok&&!['sound','phonetics'].includes(s.mode)&&Math.abs(a.ms-b.ms)>=1000
  const win=a.ok!==b.ok?(a.ok?0:1):speed?(a.ms<b.ms?0:1):2
  const lost=1-win
  s.combo=s.combo.map((c,i)=>s.answers[i].ok?c+1:0)
@@ -112,8 +114,10 @@ async function matchAction(db,me,p,now,s,i,write){
   const save=s.phase==='save'
   if(p.op==='answer'&&s.seq===p.seq&&p.phase===s.phase&&now>=s.start&&now<s.end&&!s.answers[i]&&(!save||s.rescue===i)){
    const q=s.qs[i]
-   check(typeof p.value==='string'&&p.value.length<=240&&(save||q.choices.includes(p.value)),'Вариант недоступен')
-   const ok=save?norm(p.value)===norm(q.word):q.target===p.value
+   check(typeof p.value==='string'&&p.value.length<=240,'Нужен короткий ответ')
+   const valid=q.type==='b'?JSON.stringify(p.value.split(' ').sort())===JSON.stringify(q.choices.slice().sort()):q.choices.includes(p.value)
+   check(save||valid,'Вариант недоступен')
+   const ok=save?norm(p.value)===norm(q.word):accepted(q,p.value)
    const move=!save&&s.energy[i]===2&&['press','guard','feint','riposte'].includes(p.move)?p.move:''
    s.answers[i]={ok,value:save?'':p.value,ms:now-s.start,move}
    write=true
@@ -134,6 +138,7 @@ async function matchAction(db,me,p,now,s,i,write){
   }
  }
  if(p.op==='again'&&s.phase==='done'&&!s.cup){
+  await run(db,"UPDATE bouts SET replay=NULL WHERE replay=? AND (phase IN ('closed','done') OR (phase='wait' AND updated<=?))",s.code,now-1800000)
   const r=room(s.players[0],{level:s.levels[0],mode:s.mode,place:s.place},now)
   r.players=s.players;r.ids=s.ids;r.levels=s.levels
   return {value:{goto:await insert(db,r,now,s.code)}}

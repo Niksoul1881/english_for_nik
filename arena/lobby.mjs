@@ -1,5 +1,5 @@
 const level=x=>Math.min(70,Math.max(1,Math.trunc(Number(x)||1)))
-const modes=['casual','rank','grammar','words','sound']
+const modes=['casual','rank','grammar','words','sound','phonetics','build']
 const summary=s=>({code:s.code,players:s.players,phase:s.phase,mode:s.mode,levels:s.levels,place:s.place,cup:s.cup})
 async function home(db,me,now){
  const list=await rows(db,`SELECT code,a,b,phase,updated,mode,outcome,delta FROM bouts
@@ -25,7 +25,7 @@ async function home(db,me,now){
    }
   }
  }
- return {list,board,now,rivals}
+ return {list,board,now,rivals,marks:me.marks}
 }
 function room(me,p,now){
  check(modes.includes(p.mode))

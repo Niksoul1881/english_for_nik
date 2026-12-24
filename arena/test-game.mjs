@@ -41,6 +41,11 @@ const h=await call(1,'home')
 assert.equal(h.board[1].rp,984)
 assert.deepEqual(h.rivals[h.board[1].id].hits,[6,0])
 assert.equal((await go(2,'again')).goto,(await go(1,'again')).goto)
+const old=(await go(2,'again')).goto
+await call(1,'leave',{code:old})
+const replay=(await go(1,'again')).goto
+assert.notEqual(replay,old)
+assert.equal((await go(2,'again')).goto,replay)
 console.log('PASS 6 exchanges, simultaneous advance, reconnect, late replays, last chance, single RP and rematch')
 await go(2,'flag',{seq:0})
 await call(4,'flag',{code,seq:0},400)

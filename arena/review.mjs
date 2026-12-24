@@ -1,22 +1,25 @@
 const dayMs=86400000
 async function reviewArena(db,me,p,now){
- // Rebuild outstanding mistakes even after a disconnect during the last strike.
- const bouts=await rows(db,"SELECT data,updated FROM bouts WHERE (a=? OR b=?) AND phase='done' ORDER BY updated DESC LIMIT 50",me.id,me.id)
+ // One row per missed concept, independent of how many newer bouts exist.
+ const mistakes=await rows(db,`SELECT
+    json_extract(h.value,CASE WHEN g.a=? THEN '$.qs[0].key' ELSE '$.qs[1].key' END) AS problem,
+    max(g.updated) AS stamp,min(h.key) AS pos
+   FROM bouts g, json_each(g.data,'$.history') h
+   WHERE (g.a=? OR g.b=?) AND g.phase='done'
+    AND json_extract(h.value,CASE WHEN g.a=? THEN '$.answers[0].ok' ELSE '$.answers[1].ok' END)=0
+   GROUP BY problem ORDER BY stamp,pos,problem`,me.id,me.id,me.id,me.id)
  const cards=await rows(db,'SELECT * FROM practice WHERE knight=?',me.id)
  const list=new Map(cards.map(x=>[x.problem,x]))
- for(const row of bouts){
-  const s=JSON.parse(row.data),i=s.ids.indexOf(me.id)
-  for(const h of s.history){
-   if(h.answers[i].ok)continue
-   const problem=h.qs[i].key
-   if((list.get(problem)?.last||0)<row.updated)list.set(problem,{problem,stage:0,due:row.updated+dayMs,last:row.updated})
-  }
+ for(const {problem,stamp} of mistakes){
+  if((list.get(problem)?.last||0)<stamp)list.set(problem,{problem,stage:0,due:stamp+dayMs,last:stamp})
  }
- const all=[...list.values()].sort((a,b)=>a.due-b.due)
- const count=all.filter(x=>x.stage<3).length
- const stars=all.length-count
- const card=all.find(x=>x.stage<3)
- if(!card)return {stars,count}
+ const queue=[...list.values()].filter(x=>x.stage<3).sort((a,b)=>a.due-b.due)
+ const count=queue.length,stars=list.size-count
+ if(!count)return {stars,count}
+ const pos=queue.findIndex(x=>x.problem===p.after)
+ const card=p.op==='learn'?queue.find(x=>x.problem===p.problem):
+   queue[0].due<=now?queue[0]:queue[(pos+1)%count]
+ check(card&&(!p.revision||p.revision===card.last),'Карточка изменилась. Открой повторы заново.',409)
  const n=Number(card.problem.slice(1)),grammar=card.problem.startsWith('g')
  const similar=grammar?basics.map((b,j)=>b[1]===basics[n][1]&&thresholds[j]<=thresholds[n]?j:-1).filter(j=>j>=0):[]
  const index=grammar?similar[(similar.indexOf(n)+1+card.stage)%similar.length]:n
@@ -31,5 +34,5 @@ async function reviewArena(db,me,p,now){
   }
   return {ok,due,why:q.why,target:q.target}
  }
- return {stars,count,stage:card.stage,problem:card.problem,due,date:card.due,prompt:q.prompt,choices:q.choices}
+ return {stars,count,stage:card.stage,problem:card.problem,revision:card.last,due,date:card.due,prompt:q.prompt,choices:q.choices}
 }

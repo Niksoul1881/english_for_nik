@@ -1,4 +1,21 @@
 let sound,animated='',received=0
+function tiles(q,submit){
+ const pool=$('#tokens'),order=[]
+ const redraw=()=>{
+  const word=(idx,selected)=>'<button data-idx="'+idx+'" type="button" class="'+(selected?'chosen':'')+'">'+esc(q.choices[idx])+'</button>'
+  pool.innerHTML='<div class="arrange">'+(order.map(n=>word(n,true)).join('')||'Нажимай слова по порядку')+'</div><div class="loose">'+q.choices.map((_,n)=>order.includes(n)?'':word(n,false)).join('')+'</div><button class="primary" '+(order.length===q.choices.length?'':'disabled')+'>Ответить</button>'
+ }
+ pool.onclick=e=>{
+  const b=e.target.closest('button')
+  if(!b||b.disabled)return
+  if(b.classList.contains('primary'))return submit(order.map(n=>q.choices[n]).join(' '))
+  const j=Number(b.dataset.idx),k=order.indexOf(j)
+  if(k<0)order.push(j);else order.splice(k,1)
+  redraw()
+ }
+ redraw()
+}
+const answers=(q,action)=>q.type==='b'?'<div id="tokens"></div>':'<div class="answers">'+q.choices.map((x,j)=>btn(action+':'+j,x)).join('')+'</div>'
 const moves={press:'Натиск',guard:'Щит',feint:'Финт',riposte:'Контратака'}
 function tactics(s){
  if(s.energy[s.i]<2)return '<p>Инициатива　'+(s.energy[s.i]?'◆ ◇':'◇ ◇')+'　Два верных ответа откроют приём.</p>'
@@ -47,7 +64,7 @@ async function fight(s,n){
  sound?.pause()
  document.body.classList.add('live')
  backdrop(s.place)
- suit(s.players[i].kit,s.players[enemy].kit)
+ suit(s.players[i].kit,s.players[enemy].kit,s.players[i].marks,s.players[enemy].marks)
  arena.dispatchEvent(new CustomEvent('livery',{detail:[s.players[i].crest,s.players[enemy].crest]}))
  $('#brand').innerHTML=phase==='done'?'': '<b id="clock"></b>'
  $('h1').textContent=types[s.mode]
@@ -71,7 +88,7 @@ async function fight(s,n){
   const draw=s.outcome===2,won=s.outcome===i
   if(!draw)arena.dispatchEvent(new CustomEvent('victor',{detail:won}))
   const mistakes=s.log.filter(x=>!x.ok[i])
-  const topics={g:'Грамматика',r:'Русский → английский',s:'Слух',w:'Английский → русский'}
+  const topics={g:'Грамматика',r:'Русский → английский',s:'Слух',w:'Английский → русский',b:'Порядок слов',f:'Фонетика'}
   const loss=Object.entries(topics).map(([k,t])=>{
    const group=mistakes.filter(x=>x.question.type===k)
    return group.length?'<p>'+t+' · ошибок '+group.length+' · −'+group.reduce((v,x)=>v+x.damage,0)+' HP</p>':''
@@ -102,10 +119,11 @@ async function fight(s,n){
   return Math.min(1200,Math.max(120,s.start-s.now+40))
  }
  const q=s.q
- panel.innerHTML=title(({g:'Заполни пропуск',w:'Выбери перевод',r:'Выбери слово',text:'Последний шанс · введи ответ',s:'Слух'})[q.type],q.prompt)+
+ panel.innerHTML=title(({g:'Заполни пропуск',w:'Выбери перевод',r:'Выбери слово',text:'Последний шанс · введи ответ',s:'Слух',b:'Собери предложение',f:'Фонетика'})[q.type],q.prompt)+
  (q.audio?btn('listen','▶ Слушать'):'')+
  (q.type==='text'?'<form id="rescue"><input id="typed" required maxlength="120" spellcheck="false" autocomplete="off" autocorrect="off" placeholder="Ответ по-английски"><button class="primary">Отбить удар</button></form>':
- '<div class="answers">'+q.choices.map((x,j)=>btn('pick:'+j,x)).join('')+'</div>')
+ answers(q,'pick'))
+ if(q.type==='b')tiles(q,send)
  if(q.type!=='text')panel.insertAdjacentHTML('beforeend',tactics(s))
  if(q.audio){sound=new Audio('../audio/'+encodeURIComponent(q.audio)+'.mp3');sound.play().catch(()=>{})}
  if($('#rescue'))$('#rescue').onsubmit=e=>{e.preventDefault();send($('#typed').value)}
@@ -113,10 +131,11 @@ async function fight(s,n){
 }
 async function send(value){
  if(posting||!last?.q)return
+ const seqAtSend=last.seq
  posting=true
  panel.querySelectorAll('button').forEach(b=>b.disabled=true)
  try{await refresh('answer',{seq:last.seq,phase:last.phase,value,move:$('#move')?.value})}
- finally{posting=false;if(last?.q)panel.querySelectorAll('button').forEach(b=>b.disabled=false)}
+ finally{posting=false;if(last?.q&&last.seq===seqAtSend)panel.querySelectorAll('button').forEach(b=>b.disabled=false)}
 }
 actions.listen=()=>sound.play()
 actions.pick=j=>send(last.q.choices[j])

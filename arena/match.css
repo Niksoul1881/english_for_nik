@@ -1,3 +1,7 @@
+.arrange{border:1px dashed #90b4b1;border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;min-height:70px;align-items:center;color:#c7dad8;font-size:15px;background:#0d191e}
+.chosen{background:#ffdf9a;color:#20201c}
+.chosen:hover{background:#faca6c}
+.loose{padding-top:8px}
 #inbox,.scene-select{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #ffc96f50;background:linear-gradient(100deg,#3b3024,#212624);border-radius:14px;margin:12px 0;flex-wrap:wrap}
 .scene-select{justify-content:space-between;text-align:center;background:transparent;border-color:#ffffff20}
 .scene-select b{font:23px Georgia,serif}

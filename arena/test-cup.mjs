@@ -1,6 +1,8 @@
-import {call} from './test-api.mjs'
+import {call,advance} from './test-api.mjs'
 import assert from 'node:assert/strict'
-const {id}=await call(1,'cupCreate')
+const {id}=await call(1,'weekly')
+assert.equal((await call(1,'weekly')).id,id)
+const visitor=await call(5,'register',{nick:'Зритель',crest:2})
 for(const n of [2,3,4])await call(n,'cupJoin',{id})
 const view=()=>call(1,'cupView',{id})
 async function match(j,a,b){
@@ -8,6 +10,14 @@ async function match(j,a,b){
  const code=ties[j].current
  await call(a,'ready',{code})
  await call(b,'ready',{code})
+ advance(4000)
+ const watcher=(a===1?4:2)
+ const q=await call(a,'view',{code})
+ await call(a,'answer',{code,seq:1,phase:'live',value:q.q.choices[0]})
+ await call(b,'answer',{code,seq:1,phase:'live',value:q.q.choices[1]})
+ const x=await call(watcher,'cupWatch',{id,code})
+ assert(x.log.length===1&&!/prompt|answers|target|choices/.test(JSON.stringify(x)))
+ await call(5,'cupWatch',{id,code},403)
  await call(b,'giveup',{code})
 }
 await match(0,1,2);await match(1,3,4)
@@ -19,4 +29,6 @@ const c=await view()
 assert.equal(c.winner.nick,'Тест1')
 assert.deepEqual(c.ties[2].score,[2,1])
 assert.equal((await call(3,'cupList')).list[0].winner,'Тест1')
+advance(7*86400000)
+assert.notEqual((await call(1,'weekly')).id,id)
 console.log('PASS 4 players, 5 matches, final 2-1, persistent history')

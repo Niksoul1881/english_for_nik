@@ -20,4 +20,12 @@ for(let n=0;n<lexicon.length;n++){
  }
 }
 basics.forEach((v,n)=>verify(question('g',thresholds[n],[],n)))
+basics.forEach((v,n)=>{
+ const q=question('b',thresholds[n],[],n)
+ assert.notEqual(q.choices.join(' '),q.target)
+ assert.deepEqual(q.target.split(' ').sort(),q.choices.slice().sort())
+ assert(!q.prompt.includes('___')&&/[а-я]/i.test(q.prompt))
+ ids.add('b'+n)
+})
+for(let n=0;n<17;n++)verify(question('f',1,[],n))
 console.log(ids.size,basics.length,'PASS unique keys, choices, answers, prompts, audio')

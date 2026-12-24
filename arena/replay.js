@@ -11,6 +11,7 @@ actions.recap=()=>{
 }
 let card
 let redo=[]
+const replayOK=(q,v)=>[q.target,...(q.variants||[])].some(a=>a.toLowerCase()===v?.toLowerCase())
 actions.fix=()=>{
  redo=last.log.filter(l=>!l.ok[last.i])
  actions.revise()
@@ -22,17 +23,20 @@ actions.revise=()=>{
  }
  const q=redo[0].question
  panel.innerHTML=title('Осталось · '+redo.length,q.prompt)+(q.audio?'<audio controls src="../audio/'+encodeURIComponent(q.audio)+'.mp3"></audio>':'')+
- '<div class="answers">'+q.choices.map((x,j)=>btn('redo:'+j,x)).reverse().join('')+'</div>'+btn('home','В зал')
+ answers(q,'redo')+btn('home','В зал')
+ if(q.type==='b')tiles(q,v=>actions.redo(-1,v))
 }
-actions.redo=j=>{
- const item=redo.shift(),value=item.question.choices[j],ok=value===item.question.target
+actions.redo=(j,input)=>{
+ const item=redo.shift(),value=j===-1?input:item.question.choices[j],ok=replayOK(item.question,value)
  if(!ok)redo.push(item)
  const flags=item.ok.slice();flags[last.i]=ok
  panel.innerHTML=explanation({...item,mine:value,ok:flags})+btn('revise','Дальше','primary')+btn('home','В зал')
 }
-actions.study=async()=>{
+actions.study=async(after='')=>{
  stop();code='';hash('');resetBoard();under.innerHTML=''
- card=await api('drill')
+ const n=serial,data=await api('drill',{after})
+ if(n!==serial)return
+ card=data
  panel.innerHTML=title('Отметки на щите · '+card.stars,card.count?'Возврат ошибок':'Нет ошибок на повтор')+
  (card.count?'<p>Осталось тем — '+card.count+'. '+(card.due?'Повтор '+(card.stage+1)+' из 3':'Ближайший повтор '+new Date(card.date).toLocaleString('ru-RU')+'. Сейчас можно поупражняться без изменения расписания.')+'</p><strong>'+esc(card.prompt)+'</strong><div class="answers">'+card.choices.map((x,j)=>btn('learn:'+j,x)).join('')+'</div>':'')+'<p>Вернись к ошибке через день, на третий и седьмой день. Три успешных повтора дают отметку на щите.</p>'+btn('home','В зал')
 }
@@ -40,8 +44,10 @@ actions.learn=async j=>{
  if(posting)return
  posting=true
  try{
-  const a=await api('learn',{problem:card.problem,stage:card.stage,value:card.choices[j]})
-  panel.innerHTML=title(a.ok?'Верно':'Правильный ответ',a.target)+'<p>'+esc(a.why)+'</p>'+btn('study','К повторам')+btn('home','В зал')
+  const n=serial,a=await api('learn',{problem:card.problem,stage:card.stage,revision:card.revision,value:card.choices[j]})
+  if(n!==serial)return
+  const label=!a.due?'Разминка · расписание сохранено':!a.ok?'Повтор завтра':card.stage===2?'Новая отметка на щите':'Повтор '+(card.stage+1)+' из 3 засчитан'
+  panel.innerHTML=title(a.ok?'Верно':'Правильный ответ',a.target)+'<p>'+esc(a.why)+'</p><p>'+label+'</p>'+btn('study:'+card.problem,'Следующая карточка')+btn('home','В зал')
  }finally{posting=false}
 }
 let ghost
@@ -49,14 +55,17 @@ actions.ghost=()=>{
  const s=last
  stop();code='';hash('');resetBoard();under.innerHTML=''
  $('h1').textContent='Призрак'
- ghost={log:s.log,i:s.i,hp:[100,100],players:s.players,combo:[0,0],index:0}
+ ghost={log:s.log,i:s.i,hp:[100,100],players:s.players,combo:[0,0],index:0,source:s.cup?null:s.code}
+ backdrop(s.place);suit(s.players[s.i].kit,s.players[1-s.i].kit,s.players[s.i].marks,s.players[1-s.i].marks)
+ arena.dispatchEvent(new CustomEvent('livery',{detail:[s.players[s.i].crest,s.players[1-s.i].crest]}))
  ghostTurn()
 }
 function ghostTurn(){
  const g=ghost,h=g.log[g.index]
  if(!h||g.hp.includes(0)){
   const a=g.hp[g.i]-g.hp[1-g.i]
-  panel.innerHTML=title('Тренировка · без RP',a>0?'Победа над записью':a<0?'Победила запись':'Ничья')+btn('recapEnd','К истории')+btn('home','В зал')
+  panel.innerHTML=title('Тренировка · без RP',a>0?'Победа над записью':a<0?'Победила запись':'Ничья')+
+   (g.source?btn('returnFight','Вызвать на реванш · '+g.players[1-g.i].nick,'primary'):'')+btn('recapEnd','К истории')+btn('home','В зал')
   return
  }
  const q=h.question
@@ -66,17 +75,18 @@ function ghostTurn(){
  $('#banner').textContent='Запись соперника'
  panel.innerHTML=title('Без рейтинга · ход '+(g.index+1),q.prompt)+
  (q.audio?'<audio controls autoplay src="../audio/'+encodeURIComponent(q.audio)+'.mp3"></audio>':'')+
- '<div class="answers">'+q.choices.map((x,j)=>btn('echo:'+j,x)).join('')+'</div><p>У тебя исходное задание. У записи сохранены точность и время соперника.</p>'+btn('home','Закончить')
+ answers(q,'echo')+'<p>У тебя исходное задание. У записи сохранены точность и время соперника.</p>'+btn('home','Закончить')
+ if(q.type==='b')tiles(q,v=>actions.echo(-2,v))
  g.at=performance.now()
- timer=setTimeout(()=>actions.echo(-1),q.type==='s'?20000:q.type==='g'?16000:13500)
+ timer=setTimeout(()=>actions.echo(-1),['s','b','f'].includes(q.type)?20000:q.type==='g'?16000:13500)
 }
 actions.recapEnd=async()=>{await hall();actions.recap()}
-actions.echo=async j=>{
+actions.echo=async(j,v)=>{
  const g=ghost,i=g.i,b=1-i,h=g.log[g.index],q=h.question
  if(g.sealed)return
  g.sealed=true;clearTimeout(timer)
- const mine=q.choices[j],ok=mine===q.target,other=h.ok[b],diff=performance.now()-g.at-h.ms[b]
- const speed=ok&&other&&Math.abs(diff)>=1000&&q.type!=='s'
+ const mine=j===-2?v:q.choices[j],ok=replayOK(q,mine),other=h.ok[b],diff=performance.now()-g.at-h.ms[b]
+ const speed=ok&&other&&Math.abs(diff)>=1000&&!q.audio
  const win=ok!==other?(ok?i:b):speed?(diff<0?i:b):2
  const damage=win===2?0:speed?5:20
  if(damage)g.hp[1-win]=Math.max(0,g.hp[1-win]-damage)
@@ -88,3 +98,4 @@ actions.echo=async j=>{
  panel.innerHTML+='<p>'+esc(mine||'Время вышло')+' · '+(ok?'верно':'нужно '+esc(q.target))+'</p><p>'+esc(q.why)+'</p>'+btn('ghostNext','Дальше','primary')
 }
 actions.ghostNext=ghostTurn
+actions.returnFight=async()=>openRoom((await api('again',{code:ghost.source})).goto)

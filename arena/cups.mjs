@@ -1,13 +1,27 @@
-async function cups(db,me,p,now){
- if(p.op==='cupCreate'){
-  const id=randomId()
-  const data={members:[me],ties:[],opened:now}
-  await run(db,'INSERT INTO cups VALUES (?,0,?,?)',id,JSON.stringify(data),now)
+async function cups(db,me,p,now,digest){
+ if(p.op==='cupWatch'){
+  check(validId(p.id)&&validId(p.code))
+  const saved=await get(db,'SELECT data FROM cups WHERE id=?',p.id)
+  check(saved,'Турнир не найден',404)
+  const c=JSON.parse(saved.data)
+  check(c.members.some(m=>m.id===me.id)&&c.ties.some(t=>t.games.includes(p.code)),'Только для участников турнира',403)
+  const bout=await get(db,'SELECT data FROM bouts WHERE code=?',p.code)
+  const s=JSON.parse(bout.data)
+  check(s.cup===p.id,'Другой турнир',403)
+  return {players:s.players,hp:s.hp,phase:s.phase,seq:s.seq,place:s.place,outcome:s.outcome,combo:s.combo,
+   log:s.history.map(h=>({win:h.win,damage:h.damage,hp:h.hp,combo:h.combo,moves:h.answers.map(a=>a.move||'')}))}
+ }
+ if(p.op==='cupCreate'||p.op==='weekly'){
+  const weekly=p.op==='weekly'
+  const monday=Math.floor((now+3*dayMs)/(7*dayMs))*7*dayMs-3*dayMs
+  const id=weekly?Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('weekly/'+digest+'/'+monday))).slice(0,10),b=>b.toString(16).padStart(2,'0')).join(''):randomId()
+  const data={members:[me],ties:[],opened:now,week:weekly?monday:null}
+  await run(db,'INSERT OR IGNORE INTO cups VALUES (?,0,?,?)',id,JSON.stringify(data),now)
   return {id}
  }
  if(p.op==='cupList'){
   const r=await rows(db,'SELECT id,data FROM cups WHERE data LIKE ? ORDER BY updated DESC LIMIT 20','%'+me.id+'%')
-  return {list:r.map(x=>{const c=JSON.parse(x.data);return {id:x.id,opened:c.opened,n:c.members.length,winner:c.winner?.nick}})}
+  return {list:r.map(x=>{const c=JSON.parse(x.data);return {id:x.id,week:c.week,opened:c.opened,n:c.members.length,winner:c.winner?.nick}})}
  }
  check(validId(p.id))
  for(let a=0;a<6;a++){
@@ -47,7 +61,7 @@ async function cups(db,me,p,now){
     }
    }
    if(c.ties.length===2&&c.ties.every(t=>t.winner!=null))c.ties.push({pair:c.ties.map(t=>t.winner),score:[0,0],games:[]})
-   if(c.ties[2]?.winner!=null)c.winner=c.members[c.ties[2].winner]
+   if(c.ties[2]?.winner!=null){c.winner=c.members[c.ties[2].winner];c.finished=now}
   }
   const data=JSON.stringify(c)
   if(data===r.data||await run(db,'UPDATE cups SET rev=rev+1,data=?,updated=? WHERE id=? AND rev=?',data,now,p.id,r.rev)){

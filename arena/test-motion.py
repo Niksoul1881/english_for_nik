@@ -7,6 +7,7 @@ with sync_playwright() as w:
  p.goto('http://127.0.0.1:8039/arena/')
  p.wait_for_selector('.keep')
  p.evaluate("document.querySelector('.arena').dispatchEvent(new CustomEvent('kit',{detail:[8,5]}))")
+ p.evaluate("document.querySelector('.arena').dispatchEvent(new CustomEvent('honours',{detail:[8,5]}))")
  p.wait_for_timeout(550)
  p.locator('.arena').screenshot(path='../../course/mantle.png')
  for tech in ['guard','press','feint','riposte']:

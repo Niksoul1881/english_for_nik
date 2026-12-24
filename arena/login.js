@@ -1,5 +1,5 @@
 import {exchange} from '../duel/ui/combat.mjs?v=34'
-import('../duel/ui/keep.mjs?v=34').catch(()=>{})
+import('../duel/ui/keep.mjs?v=37').catch(()=>{})
 const $=s=>document.querySelector(s), panel=$('#panel'),under=$('#under'),arena=$('.arena')
 const esc=x=>String(x??'').replace(/[<>&"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const btn=(action,text,style='')=>'<button class="'+style+'" data-act="'+action+'">'+esc(text)+'</button>'
@@ -19,12 +19,15 @@ try{
 const completed=Array.from({length:70},(_,n)=>n+1).filter(n=>Array.from({length:24},(_,j)=>'l'+String(n).padStart(2,'0')+'-e'+String(j+1).padStart(2,'0')).every(id=>solved.has(id))).length
 const unlocked=levels.filter(v=>v<=completed).length-1
 let equipped=Math.max(0,Math.min(unlocked,Number(localStorage.arenaKit??unlocked)||0))
-function suit(own=equipped,enemy=0){arena.dispatchEvent(new CustomEvent('kit',{detail:[own,enemy]}))}
+function suit(own=equipped,enemy=0,marks=homeData?.marks||0,other=0){
+ arena.dispatchEvent(new CustomEvent('kit',{detail:[own,enemy]}))
+ arena.dispatchEvent(new CustomEvent('honours',{detail:[marks,other]}))
+}
 arena.addEventListener('ready3d',()=>{
  suit()
  if(last?.players){
   const i=last.i||0
-  suit(last.players[i]?.kit,last.players[1-i]?.kit)
+  suit(last.players[i]?.kit,last.players[1-i]?.kit,last.players[i]?.marks,last.players[1-i]?.marks)
   arena.dispatchEvent(new CustomEvent('livery',{detail:[last.players[i]?.crest||0,last.players[1-i]?.crest??1]}))
  }
 })
