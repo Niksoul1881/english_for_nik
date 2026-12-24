@@ -52,7 +52,7 @@ const floor=obj(scene,new T.PlaneGeometry(18,16),new T.ShadowMaterial({opacity:.
 floor.rotation.x=-pi/2;floor.castShadow=false
 const plate=new T.TextureLoader().load(new URL('yard.png',import.meta.url).href,tex=>{
  tex.colorSpace=T.SRGBColorSpace;tex.mapping=T.EquirectangularReflectionMapping
- scene.environment=tex;scene.environmentIntensity=1.28
+ if(!scene.environment)scene.environment=tex
 })
 const rough=new Uint8Array(256*256)
 for(let i=0;i<rough.length;i++)rough[i]=110+rand()*138+7*sin(i/256)
@@ -188,9 +188,90 @@ function knight(side){
  return {g,body,head,arms,weapon,legs,team,shield,elbows,side}
 }
 const hero=knight(-1),rival=knight(1)
+function armour(k){
+ const gear=[]
+ for(let i=1;i<=8;i++){
+  const mount=group([null,k.body,k.head,k.shield,k.body,k.weapon,k.head,k.shield,k.body][i])
+  if(i===1)band(mount,mail,0,-.146,0,.269,.055,.8)
+  if(i===2)band(mount,brass,0,.091,.005,.154,.018,1.21)
+  if(i===3)obj(mount,new T.TorusGeometry(.278,.009,6,40),brass,0,0,.043)
+  if(i===4)for(let d of [-1,1])box(mount,brass,d*.069,.43,.179,.017,.19,.014).rotation.z=d*.7
+  if(i===5)for(let d of [-1,1])ball(mount,brass,0,.12,d*.164,.023,.023,.022,2)
+  if(i===6)for(let j=-2;j<3;j++){
+   const crest=ball(mount,k.team,j*.018,.245,-.065,.017,.119,.034,2)
+   crest.rotation.x=-.64;crest.rotation.z=j*.12
+  }
+  if(i===7)for(let j=0;j<8;j++){
+   const a=j*pi/4
+   box(mount,brass,.191*sin(a),.191*cos(a),.055,.013,.126,.015).rotation.z=-a
+  }
+  if(i===8)for(let j=-5;j<=5;j++)ball(mount,brass,.2*sin(j*.23),.51-.1*cos(j*.23),.201*cos(j*.23),.018,.021,.016)
+  combine(mount);mount.visible=false;gear.push(mount)
+ }
+ return tier=>gear.forEach((g,i)=>g.visible=i<tier)
+}
+const dress=[armour(hero),armour(rival)]
+// A wool mantle anchored to the gorget. The free edge lags behind the hips.
+for(const k of [hero,rival]){
+ const cloth=new T.PlaneGeometry(1,1,12,16)
+ const tabard=new T.Mesh(cloth,k.team.clone())
+ tabard.material.side=T.DoubleSide
+ tabard.castShadow=tabard.receiveShadow=true
+ k.body.add(tabard);k.cloth=tabard
+}
+function mantle(k,stride,shock,angle){
+ const geo=k.cloth.geometry,attr=geo.attributes.position
+ for(let row=0;row<=16;row++)for(let col=0;col<=12;col++){
+  const u=(col-6)/6,v=row/16
+  const flutter=sin(clock*4.3+u*3-v*5+angle)*.027*v
+  const sweep=stride*.255+shock*.12
+  attr.setXYZ(row*13+col,u*(.158+v*.132)+v*v*(.05*sin(clock*2+angle)+sweep*.3),
+   .603-v*(.81-sweep*.4)+flutter+.033*u*u*v,
+   -.168-.166*v-.024*cos(u*13)-v*v*sweep+flutter*1.6)
+ }
+ attr.needsUpdate=true;geo.computeVertexNormals()
+}
 const sparks=Array.from({length:18},()=>{const m=box(scene,new T.MeshBasicMaterial({color:rand()<.5?0xffdb73:0xff6f12}),0,0,0,.009,.055,.009);m.visible=false;m.castShadow=false;return [m,rand()*8-4,rand()*6-1,rand()*5-2]})
 const flash=new T.PointLight(0xffb541,0,4);flash.position.set(0,1.43,.5);scene.add(flash)
 const arena=document.querySelector('.arena')
+scene.environmentIntensity=1.28
+const lights=[
+ [0xffeed7,2.1,0xe0efff,2.3,1.28],
+ [0xffe6bc,2.5,0xf5ebca,2.6,1.15],
+ [0xd6ecff,1.85,0xf4f8ff,2.65,1.15],
+ [0xffe4bc,2.45,0xffddb5,2.6,1.32],
+ [0xffd69a,1.72,0xffdfae,2.88,1.19],
+ [0xacd3ff,1.18,0xff9d49,3.8,.78],
+ [0xffc690,2.05,0xff9053,3.2,1.05],
+ [0xffe0b0,1.76,0xffbd66,2.33,1.48]
+]
+let setting=0,reflection,enterAt=-10
+const air=new T.BufferGeometry(),flecks=new Float32Array(54*3)
+air.setAttribute('position',new T.BufferAttribute(flecks,3))
+const floating=new T.Points(air,new T.PointsMaterial({size:.012,color:0xffb455,transparent:true,opacity:.72,depthWrite:false}))
+floating.frustumCulled=false;scene.add(floating)
+arena.addEventListener('salute',()=>{enterAt=clock})
+const brazier=new T.PointLight(0xff9f40,0,6)
+brazier.position.set(-2,1.2,1.7);scene.add(brazier)
+function changePlace(n){
+ if(setting===n||!lights[n])return
+ setting=n
+ const src=n?new URL('../../arena/place-'+n+'.png',import.meta.url).href:new URL('yard.png',import.meta.url).href
+ canvas.style.backgroundImage='url("'+src+'")'
+ const [sun,power,back,power2,ambient]=lights[n]
+ daylight.color.set(sun);daylight.intensity=power
+ rim.color.set(back);rim.intensity=power2
+ scene.environmentIntensity=ambient
+ if(reflection){reflection.dispose();reflection=null}
+ scene.environment=plate
+ if(n)new T.TextureLoader().load(src,tex=>{
+  if(n!==setting){tex.dispose();return}
+  tex.colorSpace=T.SRGBColorSpace;tex.mapping=T.EquirectangularReflectionMapping
+  reflection=tex;scene.environment=tex
+ })
+}
+arena.addEventListener('place',e=>changePlace(e.detail))
+changePlace(Number(arena.dataset.place||0))
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const up=new T.Vector3(0,1,0),V=T.Vector3
 const S=x=>Math.max(0,Math.min(1,x))
@@ -255,7 +336,10 @@ function pose(k,i,t,a){
  const sway=reduced.matches?0:sin(clock*2.7+i*2.9)
  const shuffle=reduced.matches?0:pulse((clock+i*2.7)%6,.3,1,1.9,2.7)
  const brace=guard?pulse(t,-.38,-.045,.13,.61):0
- const feint=0
+ const feint=active&&a?.tech==='feint'?pulse(t,-.6,-.38,-.3,-.08):0
+ const slip=active&&a?.tech==='riposte'?pulse(t,-.54,-.265,-.17,.085):0
+ const braceStep=active&&a?.tech==='press'?pulse(t,-.485,-.265,-.15,.025):0
+ const pivot=active?pulse(t,-.4,-.115,.1,.61):0
  const wind=active?pulse(t,-.52,-.245,-.205,-.015):0
  const drive=active?pulse(t,-.295,-.005,.112,.72):0
  const recover=active?pulse(t,.055,.18,.21,.6):0
@@ -266,9 +350,10 @@ function pose(k,i,t,a){
  const base=1.145-.077*shuffle
  const center=drive*reach-wind*.136+feint*.295-recoil*.31
  k.g.position.x=direction*(center-base)
- k.g.position.z=.06*sin(clock*1.52+i)*Number(!reduced.matches)
- k.g.rotation.y=direction*1.23
- k.body.position.y=.883+.018*sway-.092*drive-.042*wind-.09*recoil-.035*feint-.36*stagger
+ k.g.position.z=.06*sin(clock*1.52+i)*Number(!reduced.matches)+.185*pivot-.32*slip+.09*recoil
+ k.g.rotation.y=direction*(1.23+.23*pivot-.22*slip+.09*recoil)
+ k.body.position.y=.883+.018*sway-.092*drive-.042*wind-.09*recoil-.138*feint-.158*slip-.36*stagger
+ mantle(k,drive+.7*feint,stagger+recoil,i)
  k.body.rotation.set(.135+.043*sway+.29*drive-.195*wind-.55*recoil+.24*feint+.6*stagger,
    direction*.19+.08*sway-.73*wind+.52*drive-.46*brace-.48*recoil,
    -.035*sway+.17*wind-.16*drive+.18*recoil)
@@ -294,6 +379,12 @@ function pose(k,i,t,a){
  k.shield.rotation.z=0
  k.shield.rotation.y=(i?1.92:-.24)*(1-brace)
  k.shield.rotation.x=.18*recoil-.06*sway
+ left.rotation.x-=1.17*braceStep
+ k.shield.rotation.y*=1-braceStep
+ if(guard&&a?.tech==='guard'){
+  k.body.position.y-=.036*brace
+  k.body.rotation.y-=.33*brace
+ }
  k.weapon.rotation.set(1.02+.18*sway-(thrust?.4:1.59)*wind+.35*feint+.45*recoil+.6*stagger-.2*win,
    .06,.09+.48*wind-.36*drive)
  if(active){
@@ -318,6 +409,20 @@ function animate(ms){
  if(document.hidden||ms-last<(motion?10:24))return
  const dt=Math.max(0,Math.min(.051,(ms-last)/1000))
  last=ms;clock+=dt
+ brazier.intensity=[5,6,7].includes(setting)?3+.32*sin(clock*11)+.24*cos(clock*27):0
+ floating.visible=!reduced.matches&&setting>=4
+ if(floating.visible){
+  const warm=setting===5||setting===6
+  floating.material.color.set(warm?0xff9838:0xffdf8d)
+  floating.material.size=warm?.013:.007
+  for(let j=0;j<54;j++){
+   const y=((clock*(warm?.44:.08)+j*3.13)%2.9)
+   flecks[3*j]=(j%2?1:-1)*(warm?1.95:.3)+sin(17*j+clock*.69)*.46+cos(j*3)*.51
+   flecks[3*j+1]=warm?y:2.9-y
+   flecks[3*j+2]=.87*cos(j*.33)-.19
+  }
+  air.attributes.position.needsUpdate=true
+ }
  if(winner!==null)fall=ramp(clock-ready,0,.71)
  let a=motion
  if(a){
@@ -325,7 +430,8 @@ function animate(ms){
    motion=a=a.next; a.t=-.43
   }
   const prev=a.t
-  a.t+=dt*(a.heavy?.86:1)
+  const slow=a.lethal&&a.t>-.17&&a.t<.15&&!a.pre
+  a.t+=dt*(slow?.48:a.heavy?.86:1)
   if(prev<0&&a.t>=0)a.t=0
  }
  const freeze=a?.heavy?.132:.077
@@ -383,9 +489,11 @@ function animate(ms){
  const zoom=a?pulse(t,-.42,-.01,.082,.685):0
  const drift=reduced.matches?0:sin(clock*.52)*.22
  const focus=blue?1:-1
- camera.position.set((reduced.matches?0:pan)+drift+focus*.36*zoom+.046*kick*sin(clock*130),
+ const intro=reduced.matches||a?0:1-ramp(clock-enterAt,0,2.1)
+ camera.position.set((reduced.matches?0:pan)+drift+focus*(a?.lethal?.85:.42)*zoom+.046*kick*sin(clock*130),
    1.24-.245*zoom+.039*kick*cos(clock*156),Math.max(4.14,6.32/camera.aspect)-zoom*(a?.heavy?.68:.53))
- camera.lookAt(.32*focus*zoom,1.052+.05*zoom,0)
+ camera.position.x-=intro*1.14;camera.position.y-=intro*.61;camera.position.z-=intro*.7
+ camera.lookAt(.32*focus*zoom-.8*intro,1.052+.05*zoom+.13*intro,0)
  renderer.render(scene,camera)
  if(a&&t>=.715){motion=null;a.finish()}
 }
@@ -393,15 +501,22 @@ arena.addEventListener('exchange',e=>{
  if(renderer.getContext().isContextLost()||reduced.matches)return
  const spec=e.detail
  spec.claimed=true
- motion={...spec,t:spec.heavy?-.63:-.54}
- if(spec.kind==='counter'||spec.heavy){
+ motion={...spec,t:spec.heavy||spec.tech==='feint'?-.63:-.54}
+ if(spec.kind==='counter'||spec.heavy||spec.tech==='riposte'){
   const next=motion
-  motion={...spec,kind:'attack',pre:true,next,t:-.45,style:0,heavy:false,impact(){
-   arena.querySelector('#banner').textContent=spec.heavy?'Смена удара':'Соперник отбил клинок'
+  motion={...spec,kind:spec.tech==='riposte'&&spec.kind==='attack'?'hit':'attack',pre:true,next,t:-.45,style:0,heavy:false,impact(){
+   arena.querySelector('#banner').textContent=spec.tech==='riposte'?'Отбив клинка':spec.heavy?'Смена удара':'Соперник отбил клинок'
   }}
  }
 })
 arena.addEventListener('rival',e=>{const i=e.detail;winner=null;rival.team.color.set([0x772419,0x324331,0x2b313c,0x551726][i])})
+arena.addEventListener('livery',e=>{
+ for(const [i,k] of [hero,rival].entries()){
+  k.team.color.set([0x205861,0x954531,0x545584,0x536329,0x772945,0x395680][e.detail[i]])
+  k.cloth.material.color.copy(k.team.color)
+ }
+})
+arena.addEventListener('kit',e=>dress.forEach((fn,i)=>fn(e.detail[i]||0)))
 arena.addEventListener('victor',e=>{winner=e.detail?0:1;ready=clock})
 canvas.addEventListener('webglcontextlost',()=>{canvas.hidden=true;host.style.display='block';motion?.finish();motion=null})
 host.after(canvas);host.style.display='none'

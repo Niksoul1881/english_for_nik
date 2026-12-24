@@ -3,7 +3,7 @@ export function exchange(arena,action,onHit){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  const {kind,damage,heavy,lethal}=action
  const block=kind==='block',blue=kind==='attack'
- const style=heavy||lethal?1:kind==='counter'?2:(action.round+(blue?2:0))%3
+ const style=({press:1,feint:0,riposte:2})[action.tech]??(heavy||lethal?1:kind==='counter'?2:(action.round+(blue?2:0))%3)
  const move=['Боковой с разворота','Удар сверху','Прямой выпад'][style]
  const caption=block?'Отбив щитом':kind==='counter'?'Отбив и выпад':blue?move:'Враг · '+move
  const meter=arena.querySelector(blue?'#enemy-hp':'#player-hp')
@@ -23,7 +23,7 @@ export function exchange(arena,action,onHit){
    landed=true
    arena.dataset.pose=blue?'attack':block?'block':'hit'
    onHit()
-   banner.textContent=caption+(lethal?' · Бой решён':'')
+   banner.textContent=({press:'Натиск',guard:'Заслон щитом',feint:'Обманный замах',riposte:'Контратака'})[action.tech]||caption+(lethal?' · Бой решён':'')
    arena.append(tag)
    meter.closest('.vital').animate?.([{filter:'brightness(2)'},{filter:'none'}],{duration:reduced?0:450})
   }
