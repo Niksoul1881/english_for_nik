@@ -58,3 +58,9 @@ input{accent-color:#ffc56e}
 @keyframes shock{from{box-shadow:inset 0 0 60px 20px #c33324b0}to{box-shadow:inset 0 0 5px 0 transparent}}
 @keyframes parry{from{box-shadow:inset 0 0 54px 12px #80cfea99}to{box-shadow:inset 0 0 4px 0 transparent}}
 @media(prefers-reduced-motion:reduce){.arena::after,.hit-number{animation:none!important}}
+
+.answer-result .mistake,.answer-result .solution {font-size:1.13rem;line-height:1.55;overflow-wrap:anywhere;margin:10px 0}
+.answer-result small {display:block;font:600 .78rem/1.6 system-ui;color:#c3d1d8}
+.answer-result mark {background:#642f34;color:#ffe1db;padding:1px 4px;border-radius:4px}
+.answer-result .solution mark {background:#15534a;color:#caffee}
+.answer-result .diagnosis {border-top:1px solid #ffffff24;padding-top:12px;line-height:1.5}
