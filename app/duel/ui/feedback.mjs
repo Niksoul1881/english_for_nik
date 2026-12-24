@@ -1,3 +1,4 @@
+import {guide} from './guide.mjs'
 import {normalize} from '../engine/checker.mjs'
 
 const pairs = {cat:'кошка',dog:'собака',cake:'торт',hat:'шляпа',ship:'корабль',sheep:'овца',analyst:'аналитик',developer:'разработчик',student:'студент',engineer:'инженер',teacher:'преподаватель'}
@@ -81,4 +82,5 @@ export function feedback(root,{item,answer,target}){
  why.className='diagnosis'
  why.textContent=reason
  root.append(why)
+ guide(root,item)
 }

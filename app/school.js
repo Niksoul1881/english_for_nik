@@ -229,7 +229,7 @@ function course(){
  S.names.map((name,n)=>{
  const selected=position()<=27?1:position()<=52?2:3
  return `<details class="sheet" ${n===selected?'open':''}><summary>${n===0?'Диагностика · по желанию':n+' · '+name}</summary>`+(n===0?(db.stage?'Диагностика пройдена':btn('Пройти диагностику',checkpoint)):'<div class="map-grid">'+syllabus.slice(n===1?0:n===2?27:52,n===1?27:n===2?52:70).map(([id,title,goal])=>Number(id)<=70?btn(id+'　'+title,()=>lesson(+id)):`<p>${id}. ${h(title)} · в подготовке</p>`).join('')+'</div>')+'</details>'
- }).join('')+panel('Библиотека 01–70','<p>Все уроки доступны для самостоятельной практики.</p>'+btn('Открыть уроки',()=>lesson(position(),point().block)))+lifeLinks()+btn('Дуэль слов',()=>location.assign('./duel/?v=32'))+btn('Карта грамматики',grammar)+btn('Все боевые задачи',missions)+btn('Дополнительные занятия по неделям',()=>legacy('year',5)))
+ }).join('')+panel('Библиотека 01–70','<p>Все уроки доступны для самостоятельной практики.</p>'+btn('Открыть уроки',()=>lesson(position(),point().block)))+lifeLinks()+btn('Дуэль слов',()=>location.assign('./duel/?v=33'))+btn('Карта грамматики',grammar)+btn('Все боевые задачи',missions)+btn('Дополнительные занятия по неделям',()=>legacy('year',5)))
 }
 function legacy(id,track,fn){
  reset();tab(id);if(fn)fn()
@@ -237,7 +237,7 @@ function legacy(id,track,fn){
 }
 function review(){legacy('sounds',3,()=>openReview(()=>go(2)))}
 function practiceHub(){
- render('Практика',()=>panel('Выбери занятие',btn('Звуки · 44',()=>{bankSection=1;legacy('sounds',0)})+btn('Карточки · '+repeatCount(),review)+btn('Слова и разговорники',()=>{bankSection=0;legacy('sounds',3)})+btn('Аудирование',()=>lesson(position(),4))+btn('Письмо и речь',()=>lesson(position(),6))+btn('Видео и субтитры',video)+btn('Живой разговор',meeting)+btn('Архив записей',()=>legacy('sounds',2,()=>openVoiceArchive(()=>go(2))))+btn('Дуэль слов',()=>location.assign('./duel/?v=32'))+btn('SOS-фразы',()=>sosBtn.click()))+btn('Грамматика',grammar)+btn('Боевые задачи',missions))
+ render('Практика',()=>panel('Выбери занятие',btn('Звуки · 44',()=>{bankSection=1;legacy('sounds',0)})+btn('Карточки · '+repeatCount(),review)+btn('Слова и разговорники',()=>{bankSection=0;legacy('sounds',3)})+btn('Аудирование',()=>lesson(position(),4))+btn('Письмо и речь',()=>lesson(position(),6))+btn('Видео и субтитры',video)+btn('Живой разговор',meeting)+btn('Архив записей',()=>legacy('sounds',2,()=>openVoiceArchive(()=>go(2))))+btn('Дуэль слов',()=>location.assign('./duel/?v=33'))+btn('SOS-фразы',()=>sosBtn.click()))+btn('Грамматика',grammar)+btn('Боевые задачи',missions))
 }
 function hours(){
  const from=nowWeek()
@@ -253,7 +253,7 @@ function progressView(){
  const d=db.diagnostic
  const graded=attempts().filter(a=>typeof a.correct==='boolean'),success=graded.filter(a=>a.correct).length
  const totals='<div class="scoreline">'+[[graded.length,'Проверено ответов'],[success,'Верных'],[graded.length-success,'Ошибок'],[graded.length?Math.round(success*100/graded.length)+'%':'—','Точность']].map(([n,t])=>'<div><strong>'+n+'</strong>'+t+'</div>').join('')+'</div>'
- render('Прогресс',()=>totals+btn('Устройства и синхронизация',devices)+panel('Этап '+db.stage+' · '+S.names[db.stage],(d.at?`<p>Старт ${dt(d.at)} · EF SET ${h(d.ef)}</p>`+S.skills.map(k=>h(k)+' · '+h(d[k])).join('<br>'):'Проверь четыре навыка, чтобы увидеть стартовый уровень.')+'<p>Боевые задачи · '+S.tasksDone()+' из 5</p>'+btn('Итоги недели',weekly)+btn('Мои задачи',missions)+btn('Ошибки недели · '+errors().length,()=>legacy('sounds',7,()=>openErrorLog(()=>go(3))))+btn('Обмен с репетитором',tutor)+btn('Настройки',settings))+history()+backupPanel()+hours())
+ render('Прогресс',()=>totals+btn('Личный аккаунт и устройства',devices)+panel('Этап '+db.stage+' · '+S.names[db.stage],(d.at?`<p>Старт ${dt(d.at)} · EF SET ${h(d.ef)}</p>`+S.skills.map(k=>h(k)+' · '+h(d[k])).join('<br>'):'Проверь четыре навыка, чтобы увидеть стартовый уровень.')+'<p>Боевые задачи · '+S.tasksDone()+' из 5</p>'+btn('Итоги недели',weekly)+btn('Мои задачи',missions)+btn('Ошибки недели · '+errors().length,()=>legacy('sounds',7,()=>openErrorLog(()=>go(3))))+btn('Обмен с репетитором',tutor)+btn('Настройки',settings))+history()+backupPanel()+hours())
 }
 function backupPanel(){
  return panel('Резервная копия',`<p>${Date.now()-db.backup>604800000?'Сохрани копию на этой неделе.':'Последняя выгрузка '+dt(db.backup)} Включает записи и ответы. При очистке браузера восстановить данные можно только из файла.</p>`+
@@ -320,7 +320,7 @@ function welcome(i=0){
  },true)+btn('Начать с уроков',()=>{db.ready=true;save();go(1)})))
 }
 function devices(){
- render('Устройства',()=>panel('Синхронизация','<div id="pair"></div>')+backupPanel())
+ render('Аккаунт',()=>panel('Личный прогресс','<div id="pair"></div>')+backupPanel())
  if(window.mountPair)mountPair(q('#pair'))
 }
 const desk=fieldDesktop({pos:position,point,blocks,render,button:btn,lesson,settings,start:startBlock,short:shortBlock,repeat:repeatCount,review,mission:()=>mission((weekNumber()-1)%5),route(i){
@@ -329,7 +329,7 @@ const desk=fieldDesktop({pos:position,point,blocks,render,button:btn,lesson,sett
  active=i===7?3:2
  if(i===3){bankSection=1;legacy('sounds',0)}
  if(i===4)review()
- if(i===5)location.assign('./duel/?v=32')
+ if(i===5)location.assign('./duel/?v=33')
  if(i===7)devices()
 }})
 function go(i){active=i;desk.select([0,1,2,6][i]);[home,course,practiceHub,progressView][i]();clock()}
@@ -338,6 +338,6 @@ document.addEventListener('play',e=>{if(e.target.closest?.('#school')&&screen!==
 document.addEventListener('ended',e=>{if(e.target.closest?.('#school')&&screen!=='Диагностика'&&!screen.startsWith('Проверка'))L.scope(2,'Сцена')},true)
 document.querySelector('#route-exit').removeAttribute('autofocus')
 window.schoolGo=go
-if(db.ready||desk.wide.matches)go(0);else welcome(db.welcome||0)
+if(new URLSearchParams(location.search).has("account"))devices();else if(db.ready||desk.wide.matches)go(0);else welcome(db.welcome||0)
 clock()
 })()

@@ -3,7 +3,9 @@ export function exchange(arena,action,onHit){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  const {kind,damage,heavy,lethal}=action
  const block=kind==='block',blue=kind==='attack'
- const caption=block?'Блок':blue?(heavy?'Мощный удар':'Попадание'):kind==='counter'?'Контрудар':'Пропущен удар'
+ const style=heavy||lethal?1:kind==='counter'?2:(action.round+(blue?2:0))%3
+ const move=['Боковой с разворота','Удар сверху','Прямой выпад'][style]
+ const caption=block?'Отбив щитом':kind==='counter'?'Отбив и выпад':blue?move:'Враг · '+move
  const meter=arena.querySelector(blue?'#enemy-hp':'#player-hp')
  const side=blue?'enemy':'player'
  const tag=document.createElement('span')
@@ -32,7 +34,7 @@ export function exchange(arena,action,onHit){
    setTimeout(()=>tag.remove(),530)
    resolve()
   }
-  const motion={...action,impact,finish,claimed:false}
+  const motion={...action,style,impact,finish,claimed:false}
   if(!reduced)arena.dispatchEvent(new CustomEvent('exchange',{detail:motion}))
   if(!motion.claimed){
    const el=arena.querySelector(blue?'#player-art':'#enemy-art')

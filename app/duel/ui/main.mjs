@@ -1,5 +1,6 @@
-import {feedback} from './feedback.mjs'
-import {exchange} from './combat.mjs?v=31'
+import {guide} from './guide.mjs'
+import {feedback} from './feedback.mjs?v=33'
+import {exchange} from './combat.mjs?v=33'
 export function updateArena(state, enemy) {
   for (const [name,value,max] of [['player',state.playerHp,100],['enemy',state.enemyHp,enemy.hp]]) {
     const meter = document.getElementById(name+'-hp');
@@ -45,7 +46,7 @@ const xp=()=>Number(localStorage.getItem('field-duel-honour')||0)
 function medal(){score.textContent=['Оруженосец','Страж','Рыцарь','Маршал'][Math.min(3,Math.floor(xp()/150))]+'  ·  '+xp()+' XP'}
 medal()
 if(practice)document.querySelector('#start').textContent='Начать тренировочный бой'
-import('./keep.mjs?v=31').catch(e=>console.warn('2D mode',e.message))
+import('./keep.mjs?v=33').catch(e=>console.warn('2D mode',e.message))
 
 let enemy, enemies, enemyIndex=0, state, bank, config, question, used, errors=[], retry=[], previous=[];
 const listening = new Audio();
@@ -193,12 +194,12 @@ function draw(skipSpecial = false) {
     status.setAttribute('role','status');
   }else if(attack)panel=renderBuild(task,question,answer);
   else panel=renderChoices(task,question,answer);
-  if(!special){
+  {
     const hint=button(state.help?'Раунд помощи':'Подсказка',()=>{
-      state=useHint(state);panel.hint();hint.disabled=true;updateArena(state,enemy);
+      state=useHint(state);if(!special)panel.hint();hint.disabled=true;guide(task,question,true);updateArena(state,enemy);
     },'duel-hint');
-    if(state.help){panel.hint();hint.disabled=true;}
     task.append(hint);
+    if(state.help){if(!special)panel.hint();hint.disabled=true;guide(task,question,true);}
   }
   const remaining=battleOptions.timer?config.timeLimits[state.level-1]:0;
   if(remaining>0){
@@ -209,8 +210,9 @@ function draw(skipSpecial = false) {
     let ms=remaining*1000,last=performance.now();
     const tick=setInterval(()=>{
       const now=performance.now();
-      if(!document.hidden)ms-=now-last;
+      if(!document.hidden&&!task.querySelector(".rule-card"))ms-=now-last;
       last=now;
+      if(task.querySelector('.rule-card')){timer.textContent='Пауза';return}
       timer.textContent=Math.max(0,Math.ceil(ms/1000))+' с';
       if(ms<=0)respond(item,null,true);
     },200);

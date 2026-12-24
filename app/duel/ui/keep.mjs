@@ -197,7 +197,7 @@ const S=x=>Math.max(0,Math.min(1,x))
 const ramp=(t,a,b)=>{const x=S((t-a)/(b-a));return x*x*(3-2*x)}
 const pulse=(t,a,b,c,d)=>ramp(t,a,b)-ramp(t,c,d)
 const touch=new V(),aim=new V(),grip=new V(),q=new T.Quaternion(),mixQ=new T.Quaternion()
-let motion=null,last=0,pan=0,winner=null,fall=0,variant=0,clock=0,ready=0
+let motion=null,last=0,pan=0,winner=null,fall=0,clock=0,ready=0
 function resize(){
  const w=canvas.clientWidth,h=canvas.clientHeight
  if(!w||!h)return
@@ -247,8 +247,7 @@ function streak(k,visible){
 function pose(k,i,t,a){
  const active=a&&(i===0)===(a.kind==='attack')
  const direction=-k.side
- const guard=a?.kind==='block'&&!active
- const miss=a?.kind==='counter'&&!active
+ const guard=(a?.kind==='block'||a?.pre)&&!active
  const heavy=a?.heavy
  const high=a?.style===1
  const thrust=a?.style===2
@@ -256,7 +255,7 @@ function pose(k,i,t,a){
  const sway=reduced.matches?0:sin(clock*2.7+i*2.9)
  const shuffle=reduced.matches?0:pulse((clock+i*2.7)%6,.3,1,1.9,2.7)
  const brace=guard?pulse(t,-.38,-.045,.13,.61):0
- const feint=miss?pulse(t,-.94,-.64,-.56,-.21):0
+ const feint=0
  const wind=active?pulse(t,-.52,-.245,-.205,-.015):0
  const drive=active?pulse(t,-.295,-.005,.112,.72):0
  const recover=active?pulse(t,.055,.18,.21,.6):0
@@ -292,10 +291,26 @@ function pose(k,i,t,a){
  left.rotation.set(.16+.075*sway-.97*brace+.32*drive+.55*recoil+.41*stagger,
    -.1+.58*brace-.55*drive-.72*recoil,-.08-.41*drive)
  k.elbows[0].rotation.x=-.12+.55*brace+.24*recoil
+ k.shield.rotation.z=0
  k.shield.rotation.y=(i?1.92:-.24)*(1-brace)
  k.shield.rotation.x=.18*recoil-.06*sway
  k.weapon.rotation.set(1.02+.18*sway-(thrust?.4:1.59)*wind+.35*feint+.45*recoil+.6*stagger-.2*win,
    .06,.09+.48*wind-.36*drive)
+ if(active){
+  const cut=high?0:thrust?0:wind
+  k.body.rotation.y-=.53*cut
+  right.rotation.z+=.84*cut
+  right.rotation.x-=high?.91*wind:0
+  k.weapon.rotation.x-=high?.36*wind:0
+  if(thrust){
+   k.body.position.y-=.095*drive
+   right.rotation.y+=.36*wind
+   k.elbows[1].rotation.x-=.42*wind
+  }
+ }else if(guard){
+  k.shield.rotation.z=.42*brace
+  left.rotation.x-=.34*pulse(t,-.12,.025,.08,.28)
+ }
  return {drive,brace,wind}
 }
 function animate(ms){
@@ -304,15 +319,18 @@ function animate(ms){
  const dt=Math.max(0,Math.min(.051,(ms-last)/1000))
  last=ms;clock+=dt
  if(winner!==null)fall=ramp(clock-ready,0,.71)
- const a=motion
+ let a=motion
  if(a){
+  if(a.pre && a.t>.62){
+   motion=a=a.next; a.t=-.43
+  }
   const prev=a.t
   a.t+=dt*(a.heavy?.86:1)
   if(prev<0&&a.t>=0)a.t=0
  }
  const freeze=a?.heavy?.132:.077
  const t=a?Math.min(0,a.t)+Math.max(0,a.t-freeze):2
- const blue=a?.kind==='attack',block=a?.kind==='block'
+ const blue=a?.kind==='attack',block=a?.kind==='block'||a?.pre
  const attacker=blue?hero:rival,defender=blue?rival:hero
  const left=pose(hero,0,t,a),right=pose(rival,1,t,a)
  const {drive}=blue?left:right
@@ -328,6 +346,10 @@ function animate(ms){
   aim.copy(touch).sub(grip)
   const arc=pulse(t,-.21,-.006,.17,.57)
   if(t>0){aim.y+=(block?.66:-.46)*ramp(t,0,.21);aim.z+=.24*ramp(t,0,.25)}
+  const path=sin(pi*ramp(t,-.21,0))
+  if(a.style===0){aim.z+=.83*path;aim.y+=.14*path}
+  if(a.style===1)aim.y+=1.38*path
+  if(a.style===2&&t>0&&!block)aim.y+=.46*ramp(t,0,.21)
   const len=aim.length()
   mixQ.setFromUnitVectors(up,aim.normalize())
   weapon.parent.getWorldQuaternion(q)
@@ -347,7 +369,7 @@ function animate(ms){
   m.position.copy(touch);m.position.x+=vx*elapsed*.53;m.position.y+=vy*elapsed*.52-5*elapsed**2;m.position.z+=vz*elapsed*.48
   m.rotation.z=vx*elapsed*4;m.scale.setScalar(1-elapsed/.32)
  }
- flash.position.copy(touch);flash.position.z+=.18;flash.intensity=.7*kick
+ flash.position.copy(touch);flash.position.z+=.18;flash.intensity=(a?.heavy?2.1:1.1)*kick
  motes.visible=!!a&&t>-.1&&t<.56
  if(motes.visible){
   const d=t+.1
@@ -371,7 +393,13 @@ arena.addEventListener('exchange',e=>{
  if(renderer.getContext().isContextLost()||reduced.matches)return
  const spec=e.detail
  spec.claimed=true
- motion={...spec,t:spec.kind==='counter'?-.96:spec.heavy?-.63:-.54,style:spec.heavy?1:variant++%3}
+ motion={...spec,t:spec.heavy?-.63:-.54}
+ if(spec.kind==='counter'||spec.heavy){
+  const next=motion
+  motion={...spec,kind:'attack',pre:true,next,t:-.45,style:0,heavy:false,impact(){
+   arena.querySelector('#banner').textContent=spec.heavy?'Смена удара':'Соперник отбил клинок'
+  }}
+ }
 })
 arena.addEventListener('rival',e=>{const i=e.detail;winner=null;rival.team.color.set([0x772419,0x324331,0x2b313c,0x551726][i])})
 arena.addEventListener('victor',e=>{winner=e.detail?0:1;ready=clock})

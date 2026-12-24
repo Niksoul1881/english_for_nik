@@ -64,3 +64,8 @@ input{accent-color:#ffc56e}
 .answer-result mark {background:#642f34;color:#ffe1db;padding:1px 4px;border-radius:4px}
 .answer-result .solution mark {background:#15534a;color:#caffee}
 .answer-result .diagnosis {border-top:1px solid #ffffff24;padding-top:12px;line-height:1.5}
+
+.rule-card{border:1px solid #c9ab6a59;border-radius:12px;padding:14px 16px;margin:12px 0;background:#101e28;color:#f4ead7;font-size:16px;line-height:1.5;text-align:left;overflow-wrap:anywhere}
+.rule-card strong{color:#ffce85}
+.rule-card p{margin:8px 0 12px}
+.rule-card div{border-top:1px solid #ffffff1f;padding:5px 0;color:#a6eee0}
