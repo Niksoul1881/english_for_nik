@@ -1,6 +1,6 @@
 import {guide} from './guide.mjs'
 import {feedback} from './feedback.mjs?v=33'
-import {exchange} from './combat.mjs?v=33'
+import {exchange} from './combat.mjs?v=34'
 export function updateArena(state, enemy) {
   for (const [name,value,max] of [['player',state.playerHp,100],['enemy',state.enemyHp,enemy.hp]]) {
     const meter = document.getElementById(name+'-hp');
@@ -46,7 +46,7 @@ const xp=()=>Number(localStorage.getItem('field-duel-honour')||0)
 function medal(){score.textContent=['Оруженосец','Страж','Рыцарь','Маршал'][Math.min(3,Math.floor(xp()/150))]+'  ·  '+xp()+' XP'}
 medal()
 if(practice)document.querySelector('#start').textContent='Начать тренировочный бой'
-import('./keep.mjs?v=33').catch(e=>console.warn('2D mode',e.message))
+import('./keep.mjs?v=34').catch(e=>console.warn('2D mode',e.message))
 
 let enemy, enemies, enemyIndex=0, state, bank, config, question, used, errors=[], retry=[], previous=[];
 const listening = new Audio();

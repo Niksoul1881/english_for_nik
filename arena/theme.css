@@ -1,0 +1,27 @@
+body{background:radial-gradient(ellipse at 29% 15%,#263d3d,transparent 64%),#0e1618;min-height:100dvh;color:#f8eed9}
+#court{margin:auto;max-width:1550px;padding:12px clamp(14px,4vw,70px) max(42px,env(safe-area-inset-bottom))}
+#court header,#titles,#user,.row,.crests{display:flex;align-items:center;gap:12px}
+#court header{border-bottom:1px solid #ffffff24;padding-bottom:10px}
+#user{margin-left:auto;border-radius:28px;background:#102123;max-width:48%;overflow-wrap:anywhere}
+.shield{height:30px;width:auto;flex-shrink:0}
+#titles{justify-content:space-between;margin:22px 0}
+#titles h1{margin-top:5px}
+#court small{display:block;color:#ffca81;font:700 11px/1.5 system-ui;letter-spacing:.13em;text-transform:uppercase}
+a{color:#fbd492;text-underline-offset:4px}
+header a{display:flex;align-items:center;min-height:44px;font-size:14px;text-decoration:none}
+#panel,.view,.ring{min-width:0}
+#panel{margin:0;grid-area:auto;align-self:start;overflow-wrap:anywhere;background:linear-gradient(145deg,#223135,#141f24)}
+#panel h2{font-size:clamp(25px,2.4vw,38px)}
+#court p{color:#cad5d6;font-size:15px;line-height:1.55}
+#court input:not([type=radio]),#court select{display:block;width:100%;margin:7px 0 14px;padding:13px;border:1px solid #4d696a;background:#0d191e;border-radius:9px;color:#ffefcd;font:inherit;min-width:0}
+.crests{justify-content:space-between;margin:14px 0;gap:4px}
+.crests label{position:relative;cursor:pointer;flex:1}
+.crests svg{height:auto;max-height:62px;width:100%;padding:7px;opacity:.65}
+.crests input{position:absolute;opacity:0}
+.crests input:checked+svg,.crests input:focus-visible+svg{background:#ffcf7619;outline:1px solid #ffa;border-radius:7px;opacity:1}
+.ring{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(355px,1fr);gap:22px}
+.view .arena{grid-area:auto}
+#under{margin-top:14px}
+#toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#fff0d4;color:#341c0c;z-index:20;padding:14px 20px;box-shadow:0 6px 20px #0006;max-width:90vw;border-radius:10px;width:max-content}
+#court button{touch-action:manipulation}
+@media(max-width:940px){.ring{display:block}.view{margin-bottom:12px}#titles{margin:12px 0}#titles h1{font-size:31px}#court header{gap:9px}#court header a,#user{font-size:13px}#user{gap:5px;padding:3px 8px}#user svg{height:22px}#court{padding-top:6px}.keep{height:clamp(160px,24vh,280px)}.task{padding:16px}}

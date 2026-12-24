@@ -1,0 +1,125 @@
+let sound,animated='',received=0
+const moves={press:'Натиск',guard:'Щит',feint:'Финт',riposte:'Контратака'}
+function tactics(s){
+ if(s.energy[s.i]<2)return '<p>Инициатива　'+(s.energy[s.i]?'◆ ◇':'◇ ◇')+'　Два верных ответа откроют приём.</p>'
+ return '<label>Приём · соперник видит после удара<select id="move"><option value="">Сберечь инициативу</option><option value="press">Натиск · +5 урона</option><option value="guard">Щит · защита на 10 HP</option><option value="feint">Финт · пробить щит и +5</option><option value="riposte">Контратака · +15 против натиска, риск 5</option></select></label>'
+}
+function clockLabel(s){
+ const left=(s.phase==='break'?s.until:s.end)-s.now-(performance.now()-received)
+ return Math.max(0,Math.ceil(left/1000))
+}
+setInterval(()=>{
+ if(!code||!last||!$('#clock'))return
+ const before=Math.ceil((last.start-last.now-performance.now()+received)/1000)
+ $('#clock').textContent=before>0?'Старт через '+before:clockLabel(last)+' с'
+},120)
+function vitals(s){
+ $('.vitals').hidden=false
+ for(const [j,id] of ['player','enemy'].entries()){
+  const idx=j?1-s.i:s.i
+  $('#'+id+'-hp').value=s.hp[idx]
+  $('#'+id+'-value').textContent=s.hp[idx]+' / 100'
+  $('#'+id+'-hp').previousElementSibling.textContent=s.players[idx].nick
+ }
+ $('#round').textContent='Ход '+s.seq+' / 10'
+ $('#combo').textContent='Серия '+s.combo[s.i]
+}
+function explanation(l){
+ const q=l.question,wrong=!l.ok[last.i]
+ const fixed=q.type==='g'?q.prompt.replace('___',q.target):q.target
+ const why=wrong&&l.mine&&q.type==='g'?
+  ({'is':'Форма is подходит для одного человека или предмета, например She is Lena — «Она Лена».',
+    'are':'Форма are подходит к you, we, they — «ты или вы», «мы», «они».',
+    'am':'Форма am используется только с I — «я».',
+    'a':'Артикль a ставят перед согласным звуком, например a student — «студент».',
+    'an':'Артикль an ставят перед гласным звуком, например an engineer — «инженер».'})[l.mine]:''
+ return '<div class="result"><small>'+(wrong?'Где ошибка':'Верно')+'</small>'+
+ (wrong?'<p class="bad">'+esc(!l.mine?'Время вышло':q.type==='g'?q.prompt.replace('___',l.mine):'Твой выбор — '+l.mine)+'</p>':'')+
+ '<strong>'+esc(fixed)+'</strong><p>'+esc(q.why)+'</p>'+(why?'<p>'+esc(why)+'</p>':'')+
+ (q.audio?'<audio controls preload="none" src="../audio/'+encodeURIComponent(q.audio)+'.mp3"></audio>':'')+'</div>'
+}
+async function fight(s,n){
+ received=performance.now()
+ const {i,phase,seq}=s,enemy=1-i
+ const k=[code,phase,seq,s.sent,!!s.q,s.ready[i]].join('/')
+ if(scene===k)return phase==='done'?0:920
+ scene=k
+ sound?.pause()
+ document.body.classList.add('live')
+ backdrop(s.place)
+ suit(s.players[i].kit,s.players[enemy].kit)
+ arena.dispatchEvent(new CustomEvent('livery',{detail:[s.players[i].crest,s.players[enemy].crest]}))
+ $('#brand').innerHTML=phase==='done'?'': '<b id="clock"></b>'
+ $('h1').textContent=types[s.mode]
+ $('#banner').textContent=places[s.place]
+ under.innerHTML=phase==='done'?'':btn('giveup','Сдаться')
+ const l=s.log?.at(-1)
+ if(l&&animated!==code+seq){
+  animated=code+seq
+  const won=l.win===i,draw=l.damage===0
+  panel.innerHTML=title('Обмен '+seq,draw?'Клинки скрестились':won?'Твой удар':'Удар соперника')
+  if(seq===1)vitals({...s,hp:[100,100]})
+  const tech=draw?'guard':l.moves[l.win]||(['','','feint','riposte','press'][s.combo[l.win]%5])
+  await exchange(arena,{round:seq,tech,kind:draw?'block':won?'attack':l.ok[i]?'hit':'counter',damage:l.damage,heavy:won&&s.combo[i]>=3,lethal:s.phase==='done'&&s.hp.includes(0)},()=>{
+   vitals(s)
+   if(localStorage.arenaBuzz==='on'&&!draw)try{navigator.vibrate?.(won?18:[28,28,45])}catch{}
+  })
+  if(n!==serial)return 0
+ }
+ vitals(s)
+ if(phase==='done'){
+  const draw=s.outcome===2,won=s.outcome===i
+  if(!draw)arena.dispatchEvent(new CustomEvent('victor',{detail:won}))
+  const mistakes=s.log.filter(x=>!x.ok[i])
+  const topics={g:'Грамматика',r:'Русский → английский',s:'Слух',w:'Английский → русский'}
+  const loss=Object.entries(topics).map(([k,t])=>{
+   const group=mistakes.filter(x=>x.question.type===k)
+   return group.length?'<p>'+t+' · ошибок '+group.length+' · −'+group.reduce((v,x)=>v+x.damage,0)+' HP</p>':''
+  }).join('')
+  panel.innerHTML=title('Итог · '+(s.delta>0?'+':'')+s.delta+' RP',draw?'Ничья':won?'Победа':'Поражение')+
+   '<p>'+esc(s.players[i].nick)+' · '+s.hp[i]+' HP　/　'+esc(s.players[enemy].nick)+' · '+s.hp[enemy]+' HP</p>'+
+   '<p>Верных ответов '+s.log.filter(x=>x.ok[i]).length+' из '+s.log.length+'</p>'+
+   (s.cup?btn('cupView:'+s.cup,'В турнир','primary'):btn('again','Реванш','primary'))+(s.log.length?btn('ghost','Бой с призраком'):'')+btn('study','Повтор ошибок')+btn('home','В зал')+
+   loss+(mistakes.length?btn('fix','Исправить ошибки этого боя','primary'):'')+
+   '<h3>Разбор по ходам</h3>'+s.log.map((x,j)=>'<details><summary>'+(j+1)+'　'+esc(x.question.prompt)+'　'+(x.ok[i]?'✓':'×')+'</summary>'+explanation(x)+btn('flag:'+j,'Вопрос неправильный')+'</details>').join('')
+  return 0
+ }
+ if(phase==='break'){
+  panel.innerHTML=title(l.win===2?'Без урона':l.win===i?'Соперник −'+l.damage+' HP':'Ты −'+l.damage+' HP',s.rescue!=null?'Последний шанс':l.ok[i]?'Верно':'Разбор')+
+   (s.rescue!=null?'<p>Сейчас '+(s.rescue===i?'тебе':'сопернику')+' нужно напечатать слово, чтобы остаться в бою.</p>':'')+
+   (l.moves.some(Boolean)?'<p>Ты · '+(moves[l.moves[i]]||'обычный ход')+'<br>Соперник · '+(moves[l.moves[enemy]]||'обычный ход')+'</p>':'')+
+   (s.ready[i]?'<p>Ждём соперника…</p>':btn('next','Дальше','primary'))+explanation(l)+btn('flag:'+(seq-1),'Вопрос неправильный')
+  return 850
+ }
+ if(s.sent||phase==='save'&&s.rescue!==i){
+  panel.innerHTML=title('Ход '+seq,s.sent?'Ответ принят':'Соперник спасается')+'<p>Ждём завершения хода…</p>'
+  return 830
+ }
+ if(!s.q){
+  if(innerWidth<941)window.scrollTo(0,0)
+  if(seq===1)arena.dispatchEvent(new Event('salute'))
+  panel.innerHTML=title('Оба на арене',phase==='save'?'Последний шанс':'Приготовься')
+  return Math.min(1200,Math.max(120,s.start-s.now+40))
+ }
+ const q=s.q
+ panel.innerHTML=title(({g:'Заполни пропуск',w:'Выбери перевод',r:'Выбери слово',text:'Последний шанс · введи ответ',s:'Слух'})[q.type],q.prompt)+
+ (q.audio?btn('listen','▶ Слушать'):'')+
+ (q.type==='text'?'<form id="rescue"><input id="typed" required maxlength="120" spellcheck="false" autocomplete="off" autocorrect="off" placeholder="Ответ по-английски"><button class="primary">Отбить удар</button></form>':
+ '<div class="answers">'+q.choices.map((x,j)=>btn('pick:'+j,x)).join('')+'</div>')
+ if(q.type!=='text')panel.insertAdjacentHTML('beforeend',tactics(s))
+ if(q.audio){sound=new Audio('../audio/'+encodeURIComponent(q.audio)+'.mp3');sound.play().catch(()=>{})}
+ if($('#rescue'))$('#rescue').onsubmit=e=>{e.preventDefault();send($('#typed').value)}
+ return Math.min(1600,Math.max(250,s.end-s.now+60))
+}
+async function send(value){
+ if(posting||!last?.q)return
+ posting=true
+ panel.querySelectorAll('button').forEach(b=>b.disabled=true)
+ try{await refresh('answer',{seq:last.seq,phase:last.phase,value,move:$('#move')?.value})}
+ finally{posting=false;if(last?.q)panel.querySelectorAll('button').forEach(b=>b.disabled=false)}
+}
+actions.listen=()=>sound.play()
+actions.pick=j=>send(last.q.choices[j])
+actions.next=()=>refresh('next',{seq:last.seq})
+actions.giveup=()=>{if(confirm('Засчитать поражение и завершить бой?'))return refresh('giveup')}
+actions.again=()=>refresh('again')
