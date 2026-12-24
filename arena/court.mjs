@@ -1,5 +1,5 @@
 import {exchange} from '../duel/ui/combat.mjs?v=34'
-import('../duel/ui/keep.mjs?v=34').catch(()=>{})
+import('../duel/ui/keep.mjs?v=37').catch(()=>{})
 const $=s=>document.querySelector(s), panel=$('#panel'),under=$('#under'),arena=$('.arena')
 const esc=x=>String(x??'').replace(/[<>&"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const btn=(action,text,style='')=>'<button class="'+style+'" data-act="'+action+'">'+esc(text)+'</button>'
@@ -19,12 +19,15 @@ try{
 const completed=Array.from({length:70},(_,n)=>n+1).filter(n=>Array.from({length:24},(_,j)=>'l'+String(n).padStart(2,'0')+'-e'+String(j+1).padStart(2,'0')).every(id=>solved.has(id))).length
 const unlocked=levels.filter(v=>v<=completed).length-1
 let equipped=Math.max(0,Math.min(unlocked,Number(localStorage.arenaKit??unlocked)||0))
-function suit(own=equipped,enemy=0){arena.dispatchEvent(new CustomEvent('kit',{detail:[own,enemy]}))}
+function suit(own=equipped,enemy=0,marks=homeData?.marks||0,other=0){
+ arena.dispatchEvent(new CustomEvent('kit',{detail:[own,enemy]}))
+ arena.dispatchEvent(new CustomEvent('honours',{detail:[marks,other]}))
+}
 arena.addEventListener('ready3d',()=>{
  suit()
  if(last?.players){
   const i=last.i||0
-  suit(last.players[i]?.kit,last.players[1-i]?.kit)
+  suit(last.players[i]?.kit,last.players[1-i]?.kit,last.players[i]?.marks,last.players[1-i]?.marks)
   arena.dispatchEvent(new CustomEvent('livery',{detail:[last.players[i]?.crest||0,last.players[1-i]?.crest??1]}))
  }
 })
@@ -70,7 +73,7 @@ async function boot(op='me',params={}){
 actions.reload=()=>location.reload()
 boot().catch(err=>{panel.innerHTML=title('Связь с ареной',err.message)+btn('reload','Повторить','primary')})
 
-const types={casual:'Дружеский',rank:'Рейтинговый',grammar:'Грамматика',words:'Словарь',sound:'На слух'}
+const types={casual:'Дружеский',rank:'Рейтинговый',grammar:'Грамматика',words:'Словарь',sound:'На слух',build:'Собрать фразу',phonetics:'Фонетика'}
 const places=['Двор стражи','Королевский турнир','Мост крепости','Деревня','Лесная дорога','Ночная стража','После битвы','Тронный зал']
 let code='',timer,serial=0,scene='',homeData=null,level=1,last=null,posting=false
 try{level=Number(JSON.parse(localStorage.fullCoursePoint).lesson)||1}catch{}
@@ -140,7 +143,13 @@ async function hall(){
    ('vibrate' in navigator?'<label><input id="buzz" type="checkbox" '+(localStorage.arenaBuzz==='on'?'checked':'')+'> Вибрация при ударе</label>':'')+
  '<div class="actions">'+btn('board','Соперники')+btn('recap','История')+btn('cup','Турнир')+btn('study','Ошибки')+'</div>'
  const describe=()=>$('#explain').textContent=({casual:'Каждому свой уровень. Побеждай за счёт точности, комбо меняет только приём.',rank:'Одинаковые вопросы из общего курса. Победа даёт 16 RP, поражение снимает 16 RP.',grammar:'Вставляй слова в предложения. У каждого свой уровень.',words:'Два направления перевода. У каждого свой уровень.',sound:'Слушай слово и выбирай перевод. Подготовь наушники. Бонуса за скорость нет.'})[$('#mode').value]
- $('#mode').onchange=describe;describe()
+ $('#mode').onchange=()=>{
+  const m=$('#mode').value
+  if(m==='phonetics')$('#explain').textContent='Различай близкие звуки по записям урока 1. В этом режиме нет бонуса за скорость.'
+  else if(m==='build')$('#explain').textContent='Собери английское предложение по русскому переводу. На ход — 20 секунд.'
+  else describe()
+ }
+ describe()
  panel.insertAdjacentHTML('beforeend',btn('armour','Оружейная · '+solved.size*10+' XP')+
  '<details><summary>Есть приглашение?</summary><label>Ссылка или код комнаты<input id="joinCode" autocomplete="off"></label>'+btn('fromCode','Открыть приглашение')+'</details>')
  arena.dispatchEvent(new CustomEvent('livery',{detail:[me.crest,me.crest===1?0:1]}));suit()
@@ -178,7 +187,8 @@ actions.fromCode=()=>{
 }
 actions.armour=()=>{
  panel.innerHTML=title(completed+' / 70 уроков · '+solved.size*10+' XP','Оружейная')+'<p>За каждое выполненное задание курса — 10 XP один раз. В уроке 24 задания. Экипировка меняет внешний вид, урон у всех равный.</p>'+
- gear.map((name,i)=>'<div class="line">'+name+(i>unlocked?' · '+levels[i]+' ур.':btn('dress:'+i,i===equipped?'Надето':'Надеть'))+'</div>').join('')+btn('home','В зал')
+  '<p>Знаков за повторение — '+homeData.marks+'. На щите видно до восьми. Каждый знак даётся за три повтора по расписанию.</p>'+
+  gear.map((name,i)=>'<div class="line">'+name+(i>unlocked?' · '+levels[i]+' ур.':btn('dress:'+i,i===equipped?'Надето':'Надеть'))+'</div>').join('')+btn('home','В зал')
 }
 actions.dress=j=>{if(+j<=unlocked){equipped=+j;localStorage.arenaKit=j;suit();actions.armour()}}
 const rank=rp=>['Оруженосец','Стражник','Воин','Рыцарь','Барон','Граф','Герцог','Король'][Math.max(0,Math.min(7,Math.floor(rp/200)-3))]
@@ -249,6 +259,23 @@ actions.copy=async()=>{const el=$('#invite');el.select();try{await navigator.cli
 for(const op of ['ready','join','leave'])actions[op]=()=>refresh(op,{level:selected()})
 
 let sound,animated='',received=0
+function tiles(q,submit){
+ const pool=$('#tokens'),order=[]
+ const redraw=()=>{
+  const word=(idx,selected)=>'<button data-idx="'+idx+'" type="button" class="'+(selected?'chosen':'')+'">'+esc(q.choices[idx])+'</button>'
+  pool.innerHTML='<div class="arrange">'+(order.map(n=>word(n,true)).join('')||'Нажимай слова по порядку')+'</div><div class="loose">'+q.choices.map((_,n)=>order.includes(n)?'':word(n,false)).join('')+'</div><button class="primary" '+(order.length===q.choices.length?'':'disabled')+'>Ответить</button>'
+ }
+ pool.onclick=e=>{
+  const b=e.target.closest('button')
+  if(!b||b.disabled)return
+  if(b.classList.contains('primary'))return submit(order.map(n=>q.choices[n]).join(' '))
+  const j=Number(b.dataset.idx),k=order.indexOf(j)
+  if(k<0)order.push(j);else order.splice(k,1)
+  redraw()
+ }
+ redraw()
+}
+const answers=(q,action)=>q.type==='b'?'<div id="tokens"></div>':'<div class="answers">'+q.choices.map((x,j)=>btn(action+':'+j,x)).join('')+'</div>'
 const moves={press:'Натиск',guard:'Щит',feint:'Финт',riposte:'Контратака'}
 function tactics(s){
  if(s.energy[s.i]<2)return '<p>Инициатива　'+(s.energy[s.i]?'◆ ◇':'◇ ◇')+'　Два верных ответа откроют приём.</p>'
@@ -297,7 +324,7 @@ async function fight(s,n){
  sound?.pause()
  document.body.classList.add('live')
  backdrop(s.place)
- suit(s.players[i].kit,s.players[enemy].kit)
+ suit(s.players[i].kit,s.players[enemy].kit,s.players[i].marks,s.players[enemy].marks)
  arena.dispatchEvent(new CustomEvent('livery',{detail:[s.players[i].crest,s.players[enemy].crest]}))
  $('#brand').innerHTML=phase==='done'?'': '<b id="clock"></b>'
  $('h1').textContent=types[s.mode]
@@ -321,7 +348,7 @@ async function fight(s,n){
   const draw=s.outcome===2,won=s.outcome===i
   if(!draw)arena.dispatchEvent(new CustomEvent('victor',{detail:won}))
   const mistakes=s.log.filter(x=>!x.ok[i])
-  const topics={g:'Грамматика',r:'Русский → английский',s:'Слух',w:'Английский → русский'}
+  const topics={g:'Грамматика',r:'Русский → английский',s:'Слух',w:'Английский → русский',b:'Порядок слов',f:'Фонетика'}
   const loss=Object.entries(topics).map(([k,t])=>{
    const group=mistakes.filter(x=>x.question.type===k)
    return group.length?'<p>'+t+' · ошибок '+group.length+' · −'+group.reduce((v,x)=>v+x.damage,0)+' HP</p>':''
@@ -352,10 +379,11 @@ async function fight(s,n){
   return Math.min(1200,Math.max(120,s.start-s.now+40))
  }
  const q=s.q
- panel.innerHTML=title(({g:'Заполни пропуск',w:'Выбери перевод',r:'Выбери слово',text:'Последний шанс · введи ответ',s:'Слух'})[q.type],q.prompt)+
+ panel.innerHTML=title(({g:'Заполни пропуск',w:'Выбери перевод',r:'Выбери слово',text:'Последний шанс · введи ответ',s:'Слух',b:'Собери предложение',f:'Фонетика'})[q.type],q.prompt)+
  (q.audio?btn('listen','▶ Слушать'):'')+
  (q.type==='text'?'<form id="rescue"><input id="typed" required maxlength="120" spellcheck="false" autocomplete="off" autocorrect="off" placeholder="Ответ по-английски"><button class="primary">Отбить удар</button></form>':
- '<div class="answers">'+q.choices.map((x,j)=>btn('pick:'+j,x)).join('')+'</div>')
+ answers(q,'pick'))
+ if(q.type==='b')tiles(q,send)
  if(q.type!=='text')panel.insertAdjacentHTML('beforeend',tactics(s))
  if(q.audio){sound=new Audio('../audio/'+encodeURIComponent(q.audio)+'.mp3');sound.play().catch(()=>{})}
  if($('#rescue'))$('#rescue').onsubmit=e=>{e.preventDefault();send($('#typed').value)}
@@ -363,10 +391,11 @@ async function fight(s,n){
 }
 async function send(value){
  if(posting||!last?.q)return
+ const seqAtSend=last.seq
  posting=true
  panel.querySelectorAll('button').forEach(b=>b.disabled=true)
  try{await refresh('answer',{seq:last.seq,phase:last.phase,value,move:$('#move')?.value})}
- finally{posting=false;if(last?.q)panel.querySelectorAll('button').forEach(b=>b.disabled=false)}
+ finally{posting=false;if(last?.q&&last.seq===seqAtSend)panel.querySelectorAll('button').forEach(b=>b.disabled=false)}
 }
 actions.listen=()=>sound.play()
 actions.pick=j=>send(last.q.choices[j])
@@ -387,6 +416,7 @@ actions.recap=()=>{
 }
 let card
 let redo=[]
+const replayOK=(q,v)=>[q.target,...(q.variants||[])].some(a=>a.toLowerCase()===v?.toLowerCase())
 actions.fix=()=>{
  redo=last.log.filter(l=>!l.ok[last.i])
  actions.revise()
@@ -398,17 +428,20 @@ actions.revise=()=>{
  }
  const q=redo[0].question
  panel.innerHTML=title('Осталось · '+redo.length,q.prompt)+(q.audio?'<audio controls src="../audio/'+encodeURIComponent(q.audio)+'.mp3"></audio>':'')+
- '<div class="answers">'+q.choices.map((x,j)=>btn('redo:'+j,x)).reverse().join('')+'</div>'+btn('home','В зал')
+ answers(q,'redo')+btn('home','В зал')
+ if(q.type==='b')tiles(q,v=>actions.redo(-1,v))
 }
-actions.redo=j=>{
- const item=redo.shift(),value=item.question.choices[j],ok=value===item.question.target
+actions.redo=(j,input)=>{
+ const item=redo.shift(),value=j===-1?input:item.question.choices[j],ok=replayOK(item.question,value)
  if(!ok)redo.push(item)
  const flags=item.ok.slice();flags[last.i]=ok
  panel.innerHTML=explanation({...item,mine:value,ok:flags})+btn('revise','Дальше','primary')+btn('home','В зал')
 }
-actions.study=async()=>{
+actions.study=async(after='')=>{
  stop();code='';hash('');resetBoard();under.innerHTML=''
- card=await api('drill')
+ const n=serial,data=await api('drill',{after})
+ if(n!==serial)return
+ card=data
  panel.innerHTML=title('Отметки на щите · '+card.stars,card.count?'Возврат ошибок':'Нет ошибок на повтор')+
  (card.count?'<p>Осталось тем — '+card.count+'. '+(card.due?'Повтор '+(card.stage+1)+' из 3':'Ближайший повтор '+new Date(card.date).toLocaleString('ru-RU')+'. Сейчас можно поупражняться без изменения расписания.')+'</p><strong>'+esc(card.prompt)+'</strong><div class="answers">'+card.choices.map((x,j)=>btn('learn:'+j,x)).join('')+'</div>':'')+'<p>Вернись к ошибке через день, на третий и седьмой день. Три успешных повтора дают отметку на щите.</p>'+btn('home','В зал')
 }
@@ -416,8 +449,10 @@ actions.learn=async j=>{
  if(posting)return
  posting=true
  try{
-  const a=await api('learn',{problem:card.problem,stage:card.stage,value:card.choices[j]})
-  panel.innerHTML=title(a.ok?'Верно':'Правильный ответ',a.target)+'<p>'+esc(a.why)+'</p>'+btn('study','К повторам')+btn('home','В зал')
+  const n=serial,a=await api('learn',{problem:card.problem,stage:card.stage,revision:card.revision,value:card.choices[j]})
+  if(n!==serial)return
+  const label=!a.due?'Разминка · расписание сохранено':!a.ok?'Повтор завтра':card.stage===2?'Новая отметка на щите':'Повтор '+(card.stage+1)+' из 3 засчитан'
+  panel.innerHTML=title(a.ok?'Верно':'Правильный ответ',a.target)+'<p>'+esc(a.why)+'</p><p>'+label+'</p>'+btn('study:'+card.problem,'Следующая карточка')+btn('home','В зал')
  }finally{posting=false}
 }
 let ghost
@@ -425,14 +460,17 @@ actions.ghost=()=>{
  const s=last
  stop();code='';hash('');resetBoard();under.innerHTML=''
  $('h1').textContent='Призрак'
- ghost={log:s.log,i:s.i,hp:[100,100],players:s.players,combo:[0,0],index:0}
+ ghost={log:s.log,i:s.i,hp:[100,100],players:s.players,combo:[0,0],index:0,source:s.cup?null:s.code}
+ backdrop(s.place);suit(s.players[s.i].kit,s.players[1-s.i].kit,s.players[s.i].marks,s.players[1-s.i].marks)
+ arena.dispatchEvent(new CustomEvent('livery',{detail:[s.players[s.i].crest,s.players[1-s.i].crest]}))
  ghostTurn()
 }
 function ghostTurn(){
  const g=ghost,h=g.log[g.index]
  if(!h||g.hp.includes(0)){
   const a=g.hp[g.i]-g.hp[1-g.i]
-  panel.innerHTML=title('Тренировка · без RP',a>0?'Победа над записью':a<0?'Победила запись':'Ничья')+btn('recapEnd','К истории')+btn('home','В зал')
+  panel.innerHTML=title('Тренировка · без RP',a>0?'Победа над записью':a<0?'Победила запись':'Ничья')+
+   (g.source?btn('returnFight','Вызвать на реванш · '+g.players[1-g.i].nick,'primary'):'')+btn('recapEnd','К истории')+btn('home','В зал')
   return
  }
  const q=h.question
@@ -442,17 +480,18 @@ function ghostTurn(){
  $('#banner').textContent='Запись соперника'
  panel.innerHTML=title('Без рейтинга · ход '+(g.index+1),q.prompt)+
  (q.audio?'<audio controls autoplay src="../audio/'+encodeURIComponent(q.audio)+'.mp3"></audio>':'')+
- '<div class="answers">'+q.choices.map((x,j)=>btn('echo:'+j,x)).join('')+'</div><p>У тебя исходное задание. У записи сохранены точность и время соперника.</p>'+btn('home','Закончить')
+ answers(q,'echo')+'<p>У тебя исходное задание. У записи сохранены точность и время соперника.</p>'+btn('home','Закончить')
+ if(q.type==='b')tiles(q,v=>actions.echo(-2,v))
  g.at=performance.now()
- timer=setTimeout(()=>actions.echo(-1),q.type==='s'?20000:q.type==='g'?16000:13500)
+ timer=setTimeout(()=>actions.echo(-1),['s','b','f'].includes(q.type)?20000:q.type==='g'?16000:13500)
 }
 actions.recapEnd=async()=>{await hall();actions.recap()}
-actions.echo=async j=>{
+actions.echo=async(j,v)=>{
  const g=ghost,i=g.i,b=1-i,h=g.log[g.index],q=h.question
  if(g.sealed)return
  g.sealed=true;clearTimeout(timer)
- const mine=q.choices[j],ok=mine===q.target,other=h.ok[b],diff=performance.now()-g.at-h.ms[b]
- const speed=ok&&other&&Math.abs(diff)>=1000&&q.type!=='s'
+ const mine=j===-2?v:q.choices[j],ok=replayOK(q,mine),other=h.ok[b],diff=performance.now()-g.at-h.ms[b]
+ const speed=ok&&other&&Math.abs(diff)>=1000&&!q.audio
  const win=ok!==other?(ok?i:b):speed?(diff<0?i:b):2
  const damage=win===2?0:speed?5:20
  if(damage)g.hp[1-win]=Math.max(0,g.hp[1-win]-damage)
@@ -464,14 +503,18 @@ actions.echo=async j=>{
  panel.innerHTML+='<p>'+esc(mine||'Время вышло')+' · '+(ok?'верно':'нужно '+esc(q.target))+'</p><p>'+esc(q.why)+'</p>'+btn('ghostNext','Дальше','primary')
 }
 actions.ghostNext=ghostTurn
+actions.returnFight=async()=>openRoom((await api('again',{code:ghost.source})).goto)
 
 actions.cup=async()=>{
  const {list}=await api('cupList')
  panel.innerHTML=title('Четыре участника','Кубок короны')+
  '<p>Два полуфинала до победы. Финал до двух побед. При ничьей играете ещё раз. У каждого свои темы, рейтинг сохраняется.</p>'+
- btn('cupCreate','Создать турнир','primary')+
- list.map(c=>btn('cupView:'+c.id,new Date(c.opened).toLocaleDateString('ru-RU')+' · '+(c.winner?'Чемпион — '+c.winner:c.n+' / 4'))).join('')+btn('home','В зал')
+ btn('weekly','Мой кубок недели','primary')+
+ '<p>По понедельникам открывается новый кубок. Выберите одного ведущего, он отправит ссылку остальным. Старый турнир можно доиграть.</p>'+
+ btn('cupCreate','Отдельный турнир')+
+ '<h3>Мои турниры</h3>'+list.map(c=>btn('cupView:'+c.id,(c.week?'Кубок недели · ':'')+new Date(c.opened).toLocaleDateString('ru-RU')+' · '+(c.winner?'Чемпион — '+c.winner:c.n+' / 4'))).join('')+btn('home','В зал')
 }
+actions.weekly=async()=>openCup((await api('weekly')).id)
 actions.cupCreate=async()=>openCup((await api('cupCreate')).id)
 actions.cupView=id=>openCup(id)
 actions.cupJoin=id=>openCup(id,'cupJoin')
@@ -490,13 +533,13 @@ async function openCup(id,op='cupView'){
     scene=key
     const ix=c.members.findIndex(x=>x.id===me.id)
     under.innerHTML=title('Участники · '+c.members.length+' из 4','Состав')+c.members.map(person).join(' ')
-    panel.innerHTML=title('Турнир друзей',c.winner?'Чемпион — '+c.winner.nick:c.ties.length?'Турнирная сетка':'Собери четвёрку')+
+    panel.innerHTML=title(c.week?'Кубок недели':'Турнир друзей',c.winner?(c.week?'Обладатель короны недели · ':'Чемпион — ')+c.winner.nick:c.ties.length?'Турнирная сетка':'Собери четвёрку')+
     (!c.joined?btn('cupJoin:'+id,'Занять место','primary'):c.members.length<4?'<label>Ссылка для друзей<input readonly id="invite"></label>'+btn('copy','Скопировать ссылку'):'')+
     c.ties.map((t,j)=>{
      const stat=c.stats[j]
      return '<section class="result"><small>'+(j===2?'Финал до двух побед':'Полуфинал '+(j+1))+'</small><p>'+t.pair.map(k=>esc(c.members[k].nick)).join(' — ')+'</p><strong>'+t.score.join(' : ')+'</strong>'+
      (stat?'<p>Ход '+stat.seq+' · '+stat.hp.join(' / ')+' HP</p>':'')+
-     (t.current&&t.pair.includes(ix)?btn('open:'+t.current,'В бой','primary'):'')+
+     (t.current?(t.pair.includes(ix)?btn('open:'+t.current,'В бой','primary'):btn('watch:'+t.current,'Смотреть бой')):'')+
      (t.winner!=null?'<p>Победитель — '+esc(c.members[t.winner].nick)+'</p>':'')+'</section>'
     }).join('')+btn('home','В зал')
     if($('#invite'))$('#invite').value=location.href
@@ -505,5 +548,41 @@ async function openCup(id,op='cupView'){
   }catch(e){if(n===serial)panel.innerHTML=title('Турнир',e.message)+btn('cupView:'+id,'Обновить')+btn('home','В зал')}
  }
  await poll()
+}
+actions.watch=async roomCode=>{
+ const id=location.hash.slice(5)
+ stop();resetBoard();under.innerHTML=''
+ const n=serial
+ let seen=null
+ $('h1').textContent='Трибуны'
+ panel.innerHTML=title('Наблюдение','Подключаемся к бою')
+ async function watch(){
+  try{
+   const s=await api('cupWatch',{id,code:roomCode})
+   if(n!==serial)return
+   backdrop(s.place);suit(s.players[0].kit,s.players[1].kit,s.players[0].marks,s.players[1].marks)
+   arena.dispatchEvent(new CustomEvent('livery',{detail:s.players.map(x=>x.crest)}))
+   const end=s.phase==='done'||s.phase==='closed'
+   if(seen===null)seen=s.log.length
+   while(seen<s.log.length){
+    const h=s.log[seen++]
+    await exchange(arena,{round:seen,kind:!h.damage?'block':h.win===0?'attack':'counter',tech:h.moves[h.win],damage:h.damage,lethal:end&&seen===s.log.length},()=>{if(n===serial)vitals({...s,...h,i:0})})
+    if(n!==serial)return
+   }
+   vitals({...s,i:0})
+   $('#combo').textContent='Серии '+s.combo.join(' / ')
+   $('#banner').textContent=end?'Завершён':'В эфире'
+   const label=s.phase==='closed'?'Бой отменён':s.outcome===2?'Ничья':end?'Победа · '+s.players[s.outcome].nick:s.phase==='wait'?'Ждём участников':s.phase==='save'?'Последний шанс':'Ход '+s.seq
+   const key=s.phase+'/'+s.seq
+   if(key!==scene){
+    scene=key
+    panel.innerHTML=title('Турнир · наблюдение',label)+s.players.map((m,i)=>'<div class="line">'+person(m)+'<b>'+s.hp[i]+' HP</b></div>').join('')+
+    '<p>Видны удары и здоровье. Вопросы видят только бойцы.</p>'+btn('cupView:'+id,'Вернуться в турнир','primary')
+   }
+   if(end&&s.outcome<2)arena.dispatchEvent(new CustomEvent('victor',{detail:s.outcome===0}))
+   if(!end)timer=setTimeout(watch,1500)
+  }catch(e){if(n===serial)panel.innerHTML=title('Турнир',e.message)+btn('watch:'+roomCode,'Переподключиться')+btn('cupView:'+id,'В турнир')}
+ }
+ return watch()
 }
 

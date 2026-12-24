@@ -211,6 +211,14 @@ function armour(k){
  return tier=>gear.forEach((g,i)=>g.visible=i<tier)
 }
 const dress=[armour(hero),armour(rival)]
+const honours=[hero,rival].map(k=>Array.from({length:8},(_,j)=>{
+ const a=pi*(j+.5)/4
+ const mark=group(k.shield,.196*sin(a),.196*cos(a),.048)
+ box(mark,brass,0,0,.01,.048,.048,.008).rotation.z=pi/4
+ stud(mark,0,0,.017,.013)
+ mark.visible=false
+ return mark
+}))
 // A wool mantle anchored to the gorget. The free edge lags behind the hips.
 for(const k of [hero,rival]){
  const cloth=new T.PlaneGeometry(1,1,12,16)
@@ -517,6 +525,7 @@ arena.addEventListener('livery',e=>{
  }
 })
 arena.addEventListener('kit',e=>dress.forEach((fn,i)=>fn(e.detail[i]||0)))
+arena.addEventListener('honours',e=>honours.forEach((marks,i)=>marks.forEach((m,j)=>m.visible=j<e.detail[i])))
 arena.addEventListener('victor',e=>{winner=e.detail?0:1;ready=clock})
 canvas.addEventListener('webglcontextlost',()=>{canvas.hidden=true;host.style.display='block';motion?.finish();motion=null})
 host.after(canvas);host.style.display='none'
