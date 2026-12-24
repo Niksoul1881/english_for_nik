@@ -46,3 +46,15 @@ input{accent-color:#ffc56e}
 }
 @media(max-width:480px){.game-title small,.duel-bar span{display:none}.duel-bar{min-height:34px}.game-title{margin:0}.duel-bar a{min-height:36px}.task{padding:14px}.task h2{font-size:23px}.route i{font-size:10px}.vital{font-size:12px}.route{margin:5px 0}.task-label{font-size:10px}}
 .keep{background:#998970 url(./yard.png) center 55% / cover no-repeat} @media(min-width:1000px){.keep{height:clamp(345px,44vh,42vw)}.duel{grid-template-columns:minmax(0,2.2fr) minmax(340px,1fr)}}
+.arena{position:relative;isolation:isolate;scroll-margin:8px}
+.hit-number{position:absolute;z-index:5;pointer-events:none;top:35%;font:bold clamp(18px,2.1vw,36px)/1 system-ui;padding:.3em .51em;border-radius:8px;box-shadow:0 6px 15px #0004;color:#fff4db;background:#84251eee;animation:floatHP 1.26s both}
+.hit-number.player,.hit-number.parry{left:16%}
+.hit-number.enemy{right:16%}
+.hit-number.parry{background:#124d59}
+.arena::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:2}
+.arena[data-pose=hit]::after{animation:shock .56s ease-out}
+.arena[data-pose=block]::after{animation:parry .42s ease-out}
+@keyframes floatHP{0%{opacity:0;transform:scale(.6)}12%{opacity:1;transform:scale(1.13)}26%,67%{opacity:1;transform:translateY(-12px)}100%{opacity:0;transform:translateY(-45px)}}
+@keyframes shock{from{box-shadow:inset 0 0 60px 20px #c33324b0}to{box-shadow:inset 0 0 5px 0 transparent}}
+@keyframes parry{from{box-shadow:inset 0 0 54px 12px #80cfea99}to{box-shadow:inset 0 0 4px 0 transparent}}
+@media(prefers-reduced-motion:reduce){.arena::after,.hit-number{animation:none!important}}

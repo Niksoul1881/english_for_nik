@@ -229,7 +229,7 @@ function course(){
  S.names.map((name,n)=>{
  const selected=position()<=27?1:position()<=52?2:3
  return `<details class="sheet" ${n===selected?'open':''}><summary>${n===0?'Диагностика · по желанию':n+' · '+name}</summary>`+(n===0?(db.stage?'Диагностика пройдена':btn('Пройти диагностику',checkpoint)):'<div class="map-grid">'+syllabus.slice(n===1?0:n===2?27:52,n===1?27:n===2?52:70).map(([id,title,goal])=>Number(id)<=70?btn(id+'　'+title,()=>lesson(+id)):`<p>${id}. ${h(title)} · в подготовке</p>`).join('')+'</div>')+'</details>'
- }).join('')+panel('Библиотека 01–70','<p>Все уроки доступны для самостоятельной практики.</p>'+btn('Открыть уроки',()=>lesson(position(),point().block)))+lifeLinks()+btn('Дуэль слов',()=>location.assign('./duel/'))+btn('Карта грамматики',grammar)+btn('Все боевые задачи',missions)+btn('Дополнительные занятия по неделям',()=>legacy('year',5)))
+ }).join('')+panel('Библиотека 01–70','<p>Все уроки доступны для самостоятельной практики.</p>'+btn('Открыть уроки',()=>lesson(position(),point().block)))+lifeLinks()+btn('Дуэль слов',()=>location.assign('./duel/?v=31'))+btn('Карта грамматики',grammar)+btn('Все боевые задачи',missions)+btn('Дополнительные занятия по неделям',()=>legacy('year',5)))
 }
 function legacy(id,track,fn){
  reset();tab(id);if(fn)fn()
@@ -237,7 +237,7 @@ function legacy(id,track,fn){
 }
 function review(){legacy('sounds',3,()=>openReview(()=>go(2)))}
 function practiceHub(){
- render('Практика',()=>panel('Выбери занятие',btn('Звуки · 44',()=>{bankSection=1;legacy('sounds',0)})+btn('Карточки · '+repeatCount(),review)+btn('Слова и разговорники',()=>{bankSection=0;legacy('sounds',3)})+btn('Аудирование',()=>lesson(position(),4))+btn('Письмо и речь',()=>lesson(position(),6))+btn('Видео и субтитры',video)+btn('Живой разговор',meeting)+btn('Архив записей',()=>legacy('sounds',2,()=>openVoiceArchive(()=>go(2))))+btn('Дуэль слов',()=>location.assign('./duel/'))+btn('SOS-фразы',()=>sosBtn.click()))+btn('Грамматика',grammar)+btn('Боевые задачи',missions))
+ render('Практика',()=>panel('Выбери занятие',btn('Звуки · 44',()=>{bankSection=1;legacy('sounds',0)})+btn('Карточки · '+repeatCount(),review)+btn('Слова и разговорники',()=>{bankSection=0;legacy('sounds',3)})+btn('Аудирование',()=>lesson(position(),4))+btn('Письмо и речь',()=>lesson(position(),6))+btn('Видео и субтитры',video)+btn('Живой разговор',meeting)+btn('Архив записей',()=>legacy('sounds',2,()=>openVoiceArchive(()=>go(2))))+btn('Дуэль слов',()=>location.assign('./duel/?v=31'))+btn('SOS-фразы',()=>sosBtn.click()))+btn('Грамматика',grammar)+btn('Боевые задачи',missions))
 }
 function hours(){
  const from=nowWeek()
@@ -329,7 +329,7 @@ const desk=fieldDesktop({pos:position,point,blocks,render,button:btn,lesson,sett
  active=i===7?3:2
  if(i===3){bankSection=1;legacy('sounds',0)}
  if(i===4)review()
- if(i===5)location.assign('./duel/')
+ if(i===5)location.assign('./duel/?v=31')
  if(i===7)devices()
 }})
 function go(i){active=i;desk.select([0,1,2,6][i]);[home,course,practiceHub,progressView][i]();clock()}

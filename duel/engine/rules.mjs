@@ -9,7 +9,7 @@ export function advance(s) {
     case Phase.IDLE: return {...s, phase: Phase.INTRO};
     case Phase.INTRO: return {...s, phase: Phase.PLAYER_ATTACK};
     case Phase.RESOLVE:
-      return {...s, phase: s.enemyHp === 0 || s.resolution.phase === Phase.ENEMY_ATTACK ? Phase.CHECK_END : Phase.ENEMY_ATTACK};
+      return {...s, phase: s.playerHp === 0 || s.enemyHp === 0 || s.resolution.phase === Phase.ENEMY_ATTACK ? Phase.CHECK_END : Phase.ENEMY_ATTACK};
     case Phase.CHECK_END: {
       if (s.enemyHp === 0 || s.playerHp === 0 || s.round >= s.maxRounds) {
         return {...s, phase: Phase.RESULT, result: s.enemyHp === 0 || s.playerHp > s.enemyHp ? 'win' : 'loss'};
@@ -30,18 +30,17 @@ export function resolve(s, answer, c) {
   const attack = s.phase === Phase.PLAYER_ATTACK, correct = Boolean(answer.correct) && !answer.timeout;
   const combo = correct ? s.combo + 1 : 0;
   const specialUsed = attack && s.special && answer.type === 'listen';
-  const free = s.help || s.streakWrong >= c.helpAfter || answer.timeout;
-  const damage = attack
-    ? (correct ? attackDamage(combo, specialUsed, c) : 0)
-    : (!correct && !free ? c.damage : 0);
-  const streakWrong = correct || free ? 0 : s.streakWrong + 1;
+  const toEnemy = attack && correct;
+  const damage = toEnemy ? Math.min(s.enemyHp, attackDamage(combo, specialUsed, c))
+    : correct ? 0 : Math.min(s.playerHp,c.damage);
+  const streakWrong = correct ? 0 : s.streakWrong + 1;
   return {...s,
     phase: Phase.RESOLVE, combo, bestCombo: Math.max(s.bestCombo, combo),
     mistakes: s.mistakes + Number(!correct), streakWrong, help: streakWrong >= c.helpAfter,
     special: correct && ((!specialUsed && s.special) || combo % c.specialEvery === 0),
     answered: s.answered + 1, correct: s.correct + Number(correct),
-    enemyHp: attack ? Math.max(0, s.enemyHp - damage) : s.enemyHp,
-    playerHp: attack ? s.playerHp : Math.max(0, s.playerHp - damage),
-    resolution: {phase: s.phase, damage, correct, special: specialUsed, free}
+    enemyHp: s.enemyHp - (toEnemy ? damage : 0),
+    playerHp: s.playerHp - (correct ? 0 : damage),
+    resolution: {phase: s.phase, damage, correct, special: specialUsed, free:false}
   };
 }
