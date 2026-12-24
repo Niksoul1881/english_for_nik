@@ -45,3 +45,4 @@ input{accent-color:#ffc56e}
 #honour{font-size:16px;border:1px solid #796044;background:#271f18;padding:12px 20px;border-radius:50px}
 }
 @media(max-width:480px){.game-title small,.duel-bar span{display:none}.duel-bar{min-height:34px}.game-title{margin:0}.duel-bar a{min-height:36px}.task{padding:14px}.task h2{font-size:23px}.route i{font-size:10px}.vital{font-size:12px}.route{margin:5px 0}.task-label{font-size:10px}}
+.keep{background:#998970 url(./yard.png) center 55% / cover no-repeat} @media(min-width:1000px){.keep{height:clamp(345px,44vh,42vw)}.duel{grid-template-columns:minmax(0,2.2fr) minmax(340px,1fr)}}

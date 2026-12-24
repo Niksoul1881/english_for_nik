@@ -1,18 +1,18 @@
 import * as T from './three.mjs'
 import {mergeGeometries} from './merge.mjs'
 const scene=new T.Scene(), camera=new T.PerspectiveCamera(36,1,.05,110)
-const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})
+const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'})
 const host=document.querySelector('.arena-scene')
 const canvas=renderer.domElement
 canvas.className='keep'
-renderer.setPixelRatio(Math.min(1.65,devicePixelRatio))
+renderer.setPixelRatio(Math.min(2,Math.max(1.2,devicePixelRatio)))
 renderer.shadowMap.enabled=true
 renderer.shadowMap.type=T.PCFSoftShadowMap
 renderer.toneMapping=T.ACESFilmicToneMapping
-renderer.toneMappingExposure=1.28
+renderer.toneMappingExposure=1.04
 const fog=0xeab596
-scene.fog=new T.FogExp2(fog,.036)
-scene.background=new T.Color(fog)
+scene.fog=new T.FogExp2(fog,.007)
+scene.background=null
 const pi=Math.PI,sin=Math.sin,cos=Math.cos
 let seed=2526
 const rand=()=>((seed=seed*16807%2147483647)/2147483647)
@@ -42,162 +42,152 @@ function combine(p){
  }
  for(const [c,gs] of batches){obj(p,mergeGeometries(gs),c,0,0,0);gs.forEach(g=>g.dispose())}
 }
-const sky=obj(scene,new T.SphereGeometry(88,32,24),new T.ShaderMaterial({side:T.BackSide,vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 v;void main(){vec3 p=normalize(v);float a=distance(p,normalize(vec3(-.14,.2,-1.)));vec3 col=mix(vec3(1.,.67,.43),vec3(.125,.22,.35),smoothstep(.01,.56,p.y));col+=vec3(.75,.49,.17)*exp(-a*6.)+vec3(1.,.88,.5)*(1.-smoothstep(.056,.058,a));gl_FragColor=vec4(col,1.);}`}),0,0,0)
-sky.castShadow=false
-const sun=new T.DirectionalLight(0xffda9b,3.8)
-sun.position.set(-5,7,-4);scene.add(sun)
-sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-7,near:.1,far:23})
-sun.shadow.mapSize.set(1024,1024);sun.shadow.normalBias=.018
-scene.add(new T.HemisphereLight(0xc8e3ff,0xd39872,1.65))
-const fill=new T.DirectionalLight(0xaccdff,1.85);fill.position.set(3,5,5);scene.add(fill)
-const stone=[0x635768,0x89787a,0x736477,0x736776,0x948387],dark=0x241e29,wood=0x57342a
-const pick=a=>a[Math.floor(rand()*a.length)]
-for(let i=0;i<55;i++){
- const x=rand()*96-48,z=-22-rand()*34
- const h=5+rand()*9
- tube(world,pick([0x4c556c,0x465564,0x606580]),x,h/2-3,z,.06,6+rand()*7,h,6).rotation.z=rand()*.45-.23
- tube(world,0xe3cdca,x,h*.89-3,z,.01,1.8,h*.22,6)
+const daylight=new T.DirectionalLight(0xffeed7,2.1)
+daylight.position.set(-5,9,3);daylight.castShadow=true
+Object.assign(daylight.shadow.camera,{left:-3,right:3,top:3,bottom:-3,near:.1,far:22})
+daylight.shadow.mapSize.set(1024,1024);daylight.shadow.bias=-.0002;daylight.shadow.normalBias=.004
+scene.add(daylight,new T.HemisphereLight(0xe6efff,0x92745c,1.08))
+const rim=new T.DirectionalLight(0xe0efff,2.3);rim.position.set(1,3,-4);scene.add(rim)
+const floor=obj(scene,new T.PlaneGeometry(18,16),new T.ShadowMaterial({opacity:.4}),0,-.008,0)
+floor.rotation.x=-pi/2;floor.castShadow=false
+const plate=new T.TextureLoader().load(new URL('yard.png',import.meta.url).href,tex=>{
+ tex.colorSpace=T.SRGBColorSpace;tex.mapping=T.EquirectangularReflectionMapping
+ scene.environment=tex;scene.environmentIntensity=1.28
+})
+const rough=new Uint8Array(256*256)
+for(let i=0;i<rough.length;i++)rough[i]=110+rand()*138+7*sin(i/256)
+const texture=new T.DataTexture(rough,256,256,T.RedFormat)
+texture.wrapS=texture.wrapT=T.RepeatWrapping;texture.needsUpdate=true
+const steel=(color,roughness=.29)=>new T.MeshStandardMaterial({color,roughness,metalness:.86,bumpMap:texture,bumpScale:.0011})
+const iron=steel(0x919494),edge=steel(0xe7ebed,.21),gun=steel(0x474441,.43),brass=steel(0xc8a469,.35)
+const gap=0x100e0c,shoe=0x34231d,strap=0x502e18
+const mailTex=document.createElement('canvas');mailTex.width=mailTex.height=256
+const ct=mailTex.getContext('2d')
+ct.fillStyle='#181919';ct.fillRect(0,0,256,256)
+for(let i=0;i<32;i++)for(let j=-1;j<17;j++){
+ ct.beginPath();ct.ellipse(j*16+(i%2)*8,i*8,7,5,.3,.2,6)
+ ct.strokeStyle=i%2?'#73736e':'#91908b';ct.lineWidth=2;ct.stroke()
 }
-const flags=[]
-function banner(x,y,z,color){
- const pole=tube(world,wood,x,y,z,.034,.045,3.3,8)
- ball(world,0xc38942,x,y+1.68,z,.08,.14,.08)
- const cloth=obj(scene,new T.PlaneGeometry(1.8,.72,12,4),new T.MeshStandardMaterial({color,side:T.DoubleSide}),x,y+1.12,z)
- cloth.geometry.translate(.9,0,0);flags.push(cloth)
+const rings=new T.CanvasTexture(mailTex);rings.colorSpace=T.SRGBColorSpace;rings.anisotropy=4
+const mail=new T.MeshStandardMaterial({map:rings,metalness:.47,roughness:.5,bumpMap:rings,bumpScale:.0018})
+function lathe(p,c,x,y,z,profile,depth=1){
+ const geo=new T.LatheGeometry(profile.map(([r,a])=>new T.Vector2(r,a)),40)
+ const part=obj(p,geo,c,x,y,z);part.scale.z=depth;return part
 }
-function tower(x,z,h,r,roof){
- tube(world,0x686072,x,h/2,z,r,r*1.12,h,12)
- for(let i=0;i<12;i++){
- const a=pi*i/6
- const batt=box(world,pick(stone),x+r*sin(a),h+.28,z+r*cos(a),r*.31,.7,r*.24)
- batt.rotation.y=a
- for(let j=0;j<2;j++){
- const y=h-1.6-j*2.15
- if(y<0)continue
- const slit=box(world,i%4===0?0xc57942:dark,x+r*1.03*sin(a),y,z+r*1.03*cos(a),.16,.83,.14);slit.rotation.y=a
- }}
- for(let y=.4;y<h;y+=1.02)tube(world,0x514958,x,y,z,r*(1.15-.12*y/h),r*(1.15-.12*y/h),.085,12)
- tube(world,0x978181,x,h-.18,z,r*1.17,r*1.12,.4)
- if(roof){tube(world,0x243146,x,h+1.68,z,.02,r*1.22,3.6);banner(x,h+3.1,z,0xaa2738)}
- else banner(x,h+1,z,0xb32c31)
+function band(p,m,x,y,z,r,h,d=1){
+ const b=tube(p,m,x,y,z,r,r,h,40);b.scale.z=d;return b
 }
-for(const side of [-1,1]){
- tower(side*6.8,-10,6.6,1.7,true);tower(side*12,-15,6,2.1,false)
- tower(side*3.6,-14,5,1.28,false)
- box(world,0x564f5d,side*10,1.6,-12,14,4,2)
- for(let i=0;i<13;i++)box(world,0x746579,side*(3.6+i),3.88,-11.35,.61,.8,.69)
- for(let i=0;i<38;i++){
- const x=side*(rand()*15+1.8),z=-5-rand()*4,h=rand()*3+.6
- for(let k=0;k<3;k++)tube(world,pick([0x233d40,0x1d343b,0x293d45]),x,h*(.45+k*.23),z,0,h*(.31-k*.05),h*.82,7)
- }
-}
-box(world,0x473b43,0,-.42,0,18,.66,11)
-for(let i=-9;i<=9;i++)for(let j=-6;j<=6;j++){
- const x=(i+(j%2)*.5)*.8,z=j*.57
- box(world,pick(stone),x,-.084-rand()*.021,z,.787,.17,.55).rotation.y=(rand()-.5)*.026
-}
-for(const r of [2.28,2.38]){
- const ring=obj(world,new T.RingGeometry(r,r+.026,72),0xd2a86d,0,.01,0);ring.rotation.x=-pi/2
-}
-for(let j=0;j<4;j++)for(let i=-9;i<=9;i++){
- const x=i*.87+(j%2)*.435
- if(j===3&&i%2===0)continue
- box(world,pick(stone),x,j*.36+.17,-3.15,.85,.35,.76)
-}
-const fires=[]
-for(const side of [-1,1]){
- const x=side*3.28,z=-2.15
- banner(side*4.05,2,-3,side<0?0x086c81:0xb72831)
- box(world,wood,x,.7,z,.17,1.4,.17)
- tube(world,dark,x,1.43,z,.31,.14,.35)
- for(let j=0;j<6;j++)tube(world,0x171217,x+.28*sin(j*pi/3),1.65,z+.28*cos(j*pi/3),.025,.034,.48)
- const f=group(scene,x,1.58,z)
- for(let j=0;j<5;j++)ball(f,new T.MeshBasicMaterial({color:j?0xff8224:0xffeda1}),.11*sin(j*3),.24,.1*cos(j*3),.12,.21+rand()*.31,.11,0)
- const light=new T.PointLight(0xff791c,7,5);f.add(light);fires.push(f)
- for(let j=0;j<65;j++)ball(world,pick(stone),side*(2.5+rand()*3),.03,rand()*4-2,.1*rand(),.08*rand(),.09*rand(),0)
-}
-combine(world)
-const metal=(color,m=.55)=>new T.MeshStandardMaterial({color,metalness:m,roughness:.36,flatShading:true})
-const gold=metal(0xffbb4e,.42),iron=metal(0x9eaabe),edge=metal(0xdce9fb,.32),joint=metal(0x354151),black=0x100f16
+function stud(p,x,y,z,r=.008){ball(p,brass,x,y,z,r,r,r,1)}
 function knight(side){
- const foe=side===1,team=metal(foe?0xab2033:0x00778c,.1)
- const g=group(scene,side*1.35,0,0),body=group(g,0,.92,0),head=group(body,0,.95,.03)
+ const foe=side===1,team=new T.MeshStandardMaterial({color:foe?0x772419:0x193958,roughness:1,bumpMap:texture,bumpScale:.002})
+ const g=group(scene,side*1.12,0,0),body=group(g,0,.917,0),head=group(body,0,.748,.045)
  const legs=[],arms=[]
  for(const s of [-1,1]){
- const leg=group(g,s*.16,.89,s*.21*-side)
+ const leg=group(g,s*.112,0,-s*side*.213)
  legs.push(leg)
- leg.rotation.z=s*.12
- ball(leg,joint,0,-.18,0,.136,.285,.148)
- ball(leg,iron,0,-.42,.07,.14,.145,.145)
- tube(leg,iron,0,-.61,0,.138,.093,.37,8)
- tube(leg,gold,0,-.47,0,.145,.144,.035,8)
- ball(leg,joint,0,-.785,.065,.132,.113,.215)
- for(let i=0;i<3;i++)box(leg,iron,0,-.77,.12+i*.055,.224,.109,.047)
+ const thigh=lathe(leg,iron,0,.48,0,[[.085,0],[.093,.025],[.112,.3],[.103,.4]],1.12)
+ thigh.rotation.x=-.19+s*side*.41;thigh.position.z=.04
+ ball(leg,gun,0,.468,.033,.091,.092,.099,2)
+ ball(leg,iron,0,.466,.116,.088,.097,.04,2)
+ for(let j=0;j<3;j++)band(leg,j===1?strap:gun,0,.4+j*.079,.023,.091,.024,1.16)
+ lathe(leg,iron,0,.068,-.017,[[.063,0],[.052,.066],[.069,.18],[.081,.25],[.072,.321],[.082,.34]],1.2).rotation.x=.083
+ for(const y of [.15,.34]){band(leg,strap,0,y,-.002,.072,.022,1.19);stud(leg,s*.075,y,0)}
+ ball(leg,shoe,0,.055,.064,.073,.062,.166,2)
+ ball(leg,gap,0,.026,.067,.078,.025,.165,2)
+ for(let j=0;j<7;j++)ball(leg,j===6?gun:iron,0,.074-j*.004,.02+j*.028,.075,.061-j*.004,.054,2)
+ for(let j=0;j<4;j++)stud(leg,s*.084,.52+j*.071,.081-j*.01)
+ leg.rotation.y=-s*.24;leg.rotation.x=-s*side*.108
  combine(leg)
  }
- tube(body,team,0,.06,0,.3,.405,.48)
- tube(body,gold,0,-.16,0,.41,.42,.045)
- box(body,team,0,.08,.314,.27,.54,.04)
- box(body,gold,0,.04,.34,.055,.35,.025)
- tube(body,joint,0,.39,0,.33,.287,.57)
- ball(body,iron,0,.493,0,.377,.365,.303)
- for(let i=0;i<3;i++)tube(body,i===0?gold:iron,0,.23+i*.074,0,.346,.352,.062)
- tube(body,wood,0,.17,0,.354,.356,.09)
- box(body,gold,0,.17,.354,.135,.11,.029)
- tube(body,team,0,.776,0,.258,.33,.154)
- const cape=box(body,team,0,.247,-.311,.65,1.08,.063);cape.rotation.x=.22
- for(let i=-2;i<3;i++){const m=box(body,i===0?gold:team,i*.128,.23,-.342,.054,1.12,.064);m.rotation.x=.22}
- ball(head,iron,0,.132,0,.286,.31,.272,2)
- tube(head,iron,0,.027,0,.27,.207,.32,10)
- box(head,black,0,.12,.233,.439,.093,.091)
- box(head,gold,0,.18,.24,.49,.038,.101)
- box(head,iron,0,.107,.301,.048,.161,.044)
- for(let i=-2;i<=2;i++)box(head,black,i*.054,-.032,.246,.019,.101,.027)
- for(const s of [-1,1])ball(head,gold,s*.264,.11,0,.048,.079,.077)
- for(let i=0;i<9;i++)ball(head,team,0,.455+.16*sin(.49*i),.08-i*.066,.078,.115,.109)
- const crown=group(head,0,.29,0)
- tube(crown,gold,0,0,0,.264,.26,.061)
- for(let i=0;i<8;i++)tube(crown,gold,.24*sin(i*pi/4),.088,.24*cos(i*pi/4),.001,.088,.178,4)
- crown.visible=false;combine(crown);combine(head)
- const weapon=group(body,0,0,0)
+ lathe(body,mail,0,0,0,[[.267,-.19],[.258,-.09],[.175,.17]],.78)
+ lathe(body,team,0,0,0,[[.27,-.13],[.225,.06],[.173,.21],[.243,.47],[.157,.62]],.76)
+ for(let i=0;i<28;i++){
+ const a=i*pi/14
+ const fold=ball(body,team,.227*sin(a),-.014,.176*cos(a),.024,.129,.019)
+ fold.rotation.x=-.24*cos(a);fold.rotation.z=.29*sin(a)
+ }
+ lathe(body,iron,0,0,0,[[.18,.16],[.177,.254],[.206,.34],[.24,.46],[.232,.52],[.16,.615],[.104,.63]],.82)
+ for(let j=0;j<4;j++){
+ const r=.229-j*.013,y=.027+j*.052
+ lathe(body,iron,0,y,0,[[r,0],[r,.009],[r-.018,.065]],.84)
+ band(body,gun,0,y,0,r+.001,.006,.84)
+ for(let a=-2;a<=2;a++)stud(body,r*sin(.57*a),y+.015,.84*r*cos(.57*a))
+ }
+ band(body,strap,0,.153,0,.207,.048,.883)
+ box(body,brass,0,.153,.187,.063,.042,.016)
+ for(let i=-1;i<2;i+=2){
+ const belt=box(body,strap,i*.146,.525,.128,.045,.204,.014);belt.rotation.x=-.43
+ stud(body,i*.146,.456,.17)
+ }
+ band(body,mail,0,.634,0,.141,.15,1.04)
+ for(let i=0;i<3;i++)band(body,foe?team:gun,0,.59+i*.026,0,.178-i*.012,.029,.88)
+ lathe(head,iron,0,0,0,[[.139,-.04],[.145,.066],[.142,.112],[.13,.159],[.096,.195],[.05,.216],[0,.227]],1.14)
+ ball(head,gun,0,.009,-.104,.15,.082,.135,2)
+ band(head,gap,0,.049,0,.146,.039,1.19)
+ lathe(head,edge,0,.073,.008,[[.154,0],[.155,.008],[.144,.017],[.128,.074]],1.22)
+ lathe(head,iron,0,-.133,.011,[[.122,0],[.136,.064],[.148,.148],[.155,.168]],1.25)
+ for(let s of [-1,1]){
+ ball(head,gun,s*.154,.066,0,.015,.039,.037,2)
+ stud(head,s*.172,.066,0,.012)
+ for(let j=1;j<=6;j++){
+ const a=.135*j*s
+ for(let k=0;k<2;k++)ball(head,gap,.146*sin(a),-.001-k*.025,.011+(.185-k*.005)*cos(a),.005,.008,.006)
+ }}
+ for(let j=0;j<16;j++)stud(head,.148*sin(pi*j/8),.096,.008+.179*cos(pi*j/8),.004)
+ box(head,gun,0,.052,.181,.012,.048,.009)
+ combine(head)
+ const weapon=group(body)
  for(const s of [-1,1]){
- const arm=group(body,s*.414,.646,0)
+ const arm=group(body,s*.248,.535,0)
  arms.push(arm)
- ball(arm,joint,0,-.167,0,.13,.245,.144)
- for(let j=0;j<3;j++)tube(arm,j===1?gold:iron,0,.015-j*.074,0,.18-j*.012,.211-j*.01,.099,9)
- ball(arm,iron,0,.092,0,.199,.122,.193)
- ball(arm,gold,s*.185,0,.04,.036,.048,.049)
- ball(arm,joint,0,-.32,.19,.132,.125,.254)
- for(let j=0;j<3;j++){const guard=tube(arm,j===2?gold:iron,0,-.312,.13+.089*j,.124,.139,.085,8);guard.rotation.x=pi/2}
- ball(arm,wood,0,-.32,.435,.115,.123,.123)
+ ball(arm,mail,0,-.133,.009,.094,.222,.102,2)
+ for(let i=0;i<5;i++){
+ const r=.129-i*.008
+ lathe(arm,iron,0,.009-.041*i,0,[[r,0],[r,.007],[r-.016,.055]],1.14)
+ band(arm,gun,0,.012-.041*i,0,r+.002,.005,1.14)
+ stud(arm,s*r,.029-.041*i,0)
+ }
+ ball(arm,iron,0,.043,0,.118,.098,.128,3)
+ band(arm,team,0,-.184,0,.094,.05)
+ ball(arm,gun,0,-.26,.048,.089,.092,.096,2)
+ const fore=tube(arm,iron,0,-.24,.207,.063,.085,.275,24);fore.rotation.x=1.44
+ for(let j=0;j<3;j++)band(arm,j===1?strap:gun,0,-.252+.014*j,.121+.092*j,.088-.006*j,.023).rotation.x=pi/2
+ ball(arm,shoe,0,-.224,.412,.068,.084,.085,2)
+ for(let j=0;j<4;j++){
+ ball(arm,iron,s*.029,-.172-j*.032,.422,.048,.025,.076,2)
+ stud(arm,s*.069,-.172-j*.032,.422,.005)}
  if(s===1){
- arm.add(weapon);weapon.position.set(0,-.32,.435);weapon.scale.y=.81
- tube(weapon,wood,0,0,0,.038,.039,.41)
- ball(weapon,gold,0,-.24,0,.071,.085,.071)
- box(weapon,gold,0,.18,0,.13,.069,.45)
- tube(weapon,edge,0,.81,0,.051,.092,1.2,4)
- tube(weapon,edge,0,1.522,0,0,.051,.23,4)
- box(weapon,joint,0,.637,.011,.106,.844,.017)
+ arm.add(weapon);weapon.position.set(0,-.221,.408);weapon.scale.y=.94
+ band(weapon,strap,0,0,0,.024,.259)
+ for(let i=0;i<10;i++)band(weapon,gun,0,-.111+i*.023,0,.0245,.003)
+ ball(weapon,iron,0,-.156,0,.041,.046,.048,2)
+ box(weapon,iron,0,.119,0,.037,.026,.331)
+ tube(weapon,edge,0,.551,0,.022,.044,.849,4)
+ tube(weapon,edge,0,1.047,0,0,.022,.144,4)
+ box(weapon,gun,0,.389,.004,.061,.503,.008)
  combine(weapon)
  }else{
- const shield=group(arm,0,-.27,.55)
- shield.rotation.y=foe?1.64:-.53
- for(const [color,r,d] of [[gold,.436,0],[team,.396,.026]]){
- const part=tube(shield,color,0,0,d,r,r,.074,10);part.rotation.x=pi/2
+ const shield=group(arm,0,-.231,.469);shield.rotation.y=foe?1.92:-.24
+ const n=36
+ for(const [color,r,d,h] of [[gun,.293,0,.042],[team,.274,.021,.032],[iron,.112,.04,.034]]){
+ band(shield,color,0,0,d,r,h).rotation.x=pi/2}
+ ball(shield,iron,0,0,.051,.092,.092,.091,3)
+ for(let j=0;j<n;j++)stud(shield,.258*sin(j*pi*2/n),.258*cos(j*pi*2/n),.04,.006)
+ for(let j=0;j<8;j++){
+ const a=j*pi/4
+ const m=box(shield,gun,.183*sin(a),.183*cos(a),.04,.018,.148,.014);m.rotation.z=-a
+ stud(shield,.127*sin(a),.127*cos(a),.053,.008)
  }
- for(let i=0;i<10;i++)ball(shield,gold,.345*sin(i*pi/5),.345*cos(i*pi/5),.08,.023,.023,.023,0)
- for(const a of [0,pi/2])box(shield,gold,0,0,.082,.076,.57,.047).rotation.z=a+(foe?pi/4:0)
- ball(shield,edge,0,0,.109,.119,.119,.069)
  combine(shield)
  }
  combine(arm)
  }
  combine(body)
- g.rotation.y=-side*1.08
- return {g,body,head,arms,weapon,legs,team,crown}
+ g.rotation.y=-side*1.12
+ return {g,body,head,arms,weapon,legs,team}
 }
 const hero=knight(-1),rival=knight(1)
-const sparks=Array.from({length:28},()=>{const m=box(scene,new T.MeshBasicMaterial({color:rand()<.5?0xffdb73:0xff6f12}),0,0,0,.028,.095,.028);m.visible=false;m.castShadow=false;return [m,rand()*8-4,rand()*6-1,rand()*5-2]})
+const sparks=Array.from({length:18},()=>{const m=box(scene,new T.MeshBasicMaterial({color:rand()<.5?0xffdb73:0xff6f12}),0,0,0,.009,.055,.009);m.visible=false;m.castShadow=false;return [m,rand()*8-4,rand()*6-1,rand()*5-2]})
 const flash=new T.PointLight(0xffb541,0,4);flash.position.set(0,1.43,.5);scene.add(flash)
 let event='',started=-5,last=0,pan=0,winner=null
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -219,40 +209,34 @@ function animate(ms){
  const block=i===0&&event==='block'
  const hurt=i===0?event==='hit':event==='attack'
  const lunge=attacking?strike:0,bump=hurt?impact:0
- k.g.position.x=(i?1:-1)*(1.36-lunge*.97+bump*.16)
+ k.g.position.x=(i?1:-1)*(1.14-lunge*.82+bump*.16)
  k.body.position.y=.92+(reduce?0:.023*sin(t*2.7+i))-.082*lunge
- k.body.rotation.x=.026+.26*lunge-.29*bump
- k.body.rotation.y=-.13-.32*lunge
+ k.body.rotation.x=.124+.26*lunge-.29*bump
+ k.body.rotation.y=-.13-.25*lunge
  k.head.rotation.y=.27+sin(t*.9+i)*.04
- k.arms[1].rotation.x=-.26-.6*lunge-(winner===i?1.54:0)
- k.arms[0].rotation.x=-.1-(block?.94*strike:0)
+ k.arms[1].rotation.x=-.14-.6*lunge-(winner===i?1.54:0)
+ k.arms[0].rotation.x=.075-(block?.94*strike:0)
  k.arms[0].rotation.y=-.22+(block?.93*strike:0)
- k.weapon.rotation.x=.47+.07*sin(2*t+i)+2.17*lunge
+ k.weapon.rotation.x=1.07+.07*sin(2*t+i)+1.27*lunge
  k.weapon.rotation.z=-.12-.12*lunge
- k.legs[0].rotation.x=-lunge*.32;k.legs[1].rotation.x=lunge*.28
+ k.legs[0].position.z=(i?.2:-.2)+lunge*.18;k.legs[1].position.z=(i?-.2:.2)-lunge*.24
  if(winner!==null&&winner!==i){k.g.position.y=-.38;k.head.rotation.x=.48;k.body.rotation.x=.39}
- else{k.g.position.y=0;k.head.rotation.x=0}
+ else{k.g.position.y=0;k.head.rotation.x=-.1}
  }
- for(const f of flags){
- const p=f.geometry.attributes.position
- for(let i=0;i<p.count;i++){const x=p.getX(i);p.setZ(i,.15*x*sin(4*x-4*t+p.getY(i)))}
- p.needsUpdate=true
- }
- fires.forEach((f,i)=>f.scale.y=1+.14*sin(t*12+i)+.1*sin(t*21))
  const dt=(u-.44)*.94
  for(const [m,vx,vy,vz] of sparks){
  m.visible=event!=='miss'&&dt>0&&dt<.5&&!!event
- m.position.set(vx*dt,1.54+vy*dt-6*dt*dt,.25+vz*dt)
+ m.position.set(vx*dt,1.33+vy*dt-6*dt*dt,.25+vz*dt)
  m.rotation.z=vx*dt*5;m.scale.setScalar(Math.max(0,1-dt*2))
  }
- flash.intensity=event==='miss'?0:impact*8
- camera.position.set(reduce?0:pan+sin(t*.32)*.18,1.55+(reduce?0:impact*.068),Math.max(5.48,7.63/camera.aspect)-(reduce?0:strike*.25))
- camera.lookAt(0,1.39,0)
+ flash.intensity=event==='miss'?0:impact*1.6
+ camera.position.set(reduce?0:pan+sin(t*.32)*.18,1.20+(reduce?0:impact*.068),Math.max(4.08,5.95/camera.aspect)-(reduce?0:strike*.25))
+ camera.lookAt(0,1.034,0)
  renderer.render(scene,camera)
 }
 const arena=document.querySelector('.arena')
 arena.addEventListener('swing',e=>{event=e.detail;started=performance.now()/1000})
-arena.addEventListener('rival',e=>{const i=e.detail;winner=null;rival.team.color.set([0xc72830,0x43763c,0x653ca3,0x87132c][i]);rival.crown.visible=i===3})
+arena.addEventListener('rival',e=>{const i=e.detail;winner=null;rival.team.color.set([0x772419,0x324331,0x2b313c,0x551726][i])})
 arena.addEventListener('victor',e=>winner=e.detail?0:1)
 canvas.addEventListener('webglcontextlost',()=>{canvas.hidden=true;host.hidden=false;host.style.display='block'})
 host.after(canvas);host.style.display='none'
