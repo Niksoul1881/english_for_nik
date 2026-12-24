@@ -1,0 +1,5189 @@
+{
+  "A": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/a",
+    "uk": [
+      "eɪ",
+      "ə"
+    ]
+  },
+  "B": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/b",
+    "uk": [
+      "biː"
+    ]
+  },
+  "C": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/c",
+    "uk": [
+      "siː",
+      "ˌsiː.plʌsˈplʌs"
+    ]
+  },
+  "D": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/d",
+    "uk": [
+      "diː",
+      "əd"
+    ]
+  },
+  "E": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/e",
+    "uk": [
+      "iː",
+      "iː-"
+    ]
+  },
+  "English": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/english",
+    "uk": [
+      "ˈɪŋ.ɡlɪʃ"
+    ]
+  },
+  "F": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/f",
+    "uk": [
+      "ef"
+    ]
+  },
+  "G": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/g",
+    "uk": [
+      "dʒiː"
+    ]
+  },
+  "H": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/h",
+    "uk": [
+      "eɪtʃ"
+    ]
+  },
+  "I": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/i",
+    "uk": [
+      "aɪ"
+    ]
+  },
+  "J": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/j",
+    "uk": [
+      "dʒeɪ"
+    ]
+  },
+  "K": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/k",
+    "uk": [
+      "keɪ"
+    ]
+  },
+  "L": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/l",
+    "uk": [
+      "el"
+    ]
+  },
+  "M": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/m",
+    "uk": [
+      "em",
+      "əm"
+    ]
+  },
+  "N": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/n",
+    "uk": [
+      "en",
+      "ən"
+    ]
+  },
+  "O": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/o",
+    "uk": [
+      "əʊ",
+      "ə"
+    ]
+  },
+  "P": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/p",
+    "uk": [
+      "piː"
+    ]
+  },
+  "Python": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/python",
+    "uk": [
+      "ˈpaɪ.θən"
+    ]
+  },
+  "Q": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/q",
+    "uk": [
+      "kjuː"
+    ]
+  },
+  "R": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/r",
+    "uk": [
+      "ɑːr"
+    ]
+  },
+  "S": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/s",
+    "uk": [
+      "es",
+      "-s"
+    ]
+  },
+  "T": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/t",
+    "uk": [
+      "tiː"
+    ]
+  },
+  "U": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/u",
+    "uk": [
+      "juː"
+    ]
+  },
+  "V": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/v",
+    "uk": [
+      "viː"
+    ]
+  },
+  "W": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/w",
+    "uk": [
+      "ˈdʌb.əl.juː"
+    ]
+  },
+  "X": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/x",
+    "uk": [
+      "eks"
+    ]
+  },
+  "Y": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/y",
+    "uk": [
+      "waɪ",
+      "-i"
+    ]
+  },
+  "Z": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/z",
+    "uk": [
+      "zed"
+    ]
+  },
+  "a": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/a",
+    "uk": [
+      "eɪ",
+      "ə"
+    ]
+  },
+  "about": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/about",
+    "uk": [
+      "əˈbaʊt"
+    ]
+  },
+  "again": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/again",
+    "uk": [
+      "əˈɡen"
+    ]
+  },
+  "am": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/am",
+    "uk": [
+      "æm",
+      "ˌeɪˈem"
+    ]
+  },
+  "an": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/an",
+    "uk": [
+      "æn",
+      "-ən"
+    ]
+  },
+  "analyst": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/analyst",
+    "uk": [
+      "ˈæn.əl.ɪst",
+      "ˈænəlɪst"
+    ]
+  },
+  "and": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/and",
+    "uk": [
+      "ænd"
+    ]
+  },
+  "are": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/are",
+    "uk": [
+      "ɑːr"
+    ]
+  },
+  "at": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/at",
+    "uk": [
+      "æt"
+    ]
+  },
+  "cake": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/cake",
+    "uk": [
+      "keɪk"
+    ]
+  },
+  "cat": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/cat",
+    "uk": [
+      "kæt"
+    ]
+  },
+  "clock": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/clock",
+    "uk": [
+      "klɒk"
+    ]
+  },
+  "code": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/code",
+    "uk": [
+      "kəʊd"
+    ]
+  },
+  "colleague": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/colleague",
+    "uk": [
+      "ˈkɒl.iːɡ",
+      "ˈkɒliːɡ"
+    ]
+  },
+  "could": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/could",
+    "uk": [
+      "kʊd"
+    ]
+  },
+  "data": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/data",
+    "uk": [
+      "ˈdeɪ.tə",
+      "ˈdeɪtə"
+    ]
+  },
+  "developer": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/developer",
+    "uk": [
+      "dɪˈvel.ə.pər",
+      "dɪˈveləpər"
+    ]
+  },
+  "do": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/do",
+    "uk": [
+      "də",
+      "duː",
+      "dəʊ",
+      "ˌdiːˈəʊ"
+    ]
+  },
+  "dog": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/dog",
+    "uk": [
+      "dɒɡ"
+    ]
+  },
+  "don’t": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/don-t",
+    "uk": [
+      "dəʊnt",
+      "dəʊnts"
+    ]
+  },
+  "dot": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/dot",
+    "uk": [
+      "dɒt"
+    ]
+  },
+  "engineer": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/engineer",
+    "uk": [
+      "ˌen.dʒɪˈnɪər",
+      "ˌendʒɪˈnɪər"
+    ]
+  },
+  "fifteen": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/fifteen",
+    "uk": [
+      "ˌfɪfˈtiːn"
+    ]
+  },
+  "fifty": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/fifty",
+    "uk": [
+      "ˈfɪf.ti"
+    ]
+  },
+  "file": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/file",
+    "uk": [
+      "faɪl"
+    ]
+  },
+  "find": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/find",
+    "uk": [
+      "faɪnd"
+    ]
+  },
+  "five": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/five",
+    "uk": [
+      "faɪv"
+    ]
+  },
+  "four": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/four",
+    "uk": [
+      "fɔːr"
+    ]
+  },
+  "hat": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/hat",
+    "uk": [
+      "hæt"
+    ]
+  },
+  "hello": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/hello",
+    "uk": [
+      "heˈləʊ"
+    ]
+  },
+  "hi": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/hi",
+    "uk": [
+      "haɪ"
+    ]
+  },
+  "hour": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/hour",
+    "uk": [
+      "aʊər"
+    ]
+  },
+  "how": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/how",
+    "uk": [
+      "haʊ"
+    ]
+  },
+  "is": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/is",
+    "uk": [
+      "ɪz"
+    ]
+  },
+  "kite": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/kite",
+    "uk": [
+      "kaɪt"
+    ]
+  },
+  "mean": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/mean",
+    "uk": [
+      "miːn"
+    ]
+  },
+  "minute": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/minute",
+    "uk": [
+      "ˈmɪn.ɪt",
+      "maɪˈnjuːt",
+      "ˈmɪnɪt"
+    ]
+  },
+  "my": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/my",
+    "uk": [
+      "maɪ"
+    ]
+  },
+  "name": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/name",
+    "uk": [
+      "neɪm"
+    ]
+  },
+  "no": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/no",
+    "uk": [
+      "nəʊ"
+    ]
+  },
+  "not": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/not",
+    "uk": [
+      "nɒt"
+    ]
+  },
+  "oclock": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/o-clock",
+    "uk": [
+      "əˈklɒk"
+    ]
+  },
+  "one": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/one",
+    "uk": [
+      "wʌn"
+    ]
+  },
+  "open": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/open",
+    "uk": [
+      "ˈəʊ.pən",
+      "ˈəʊpən"
+    ]
+  },
+  "order": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/order",
+    "uk": [
+      "ˈɔː.dər",
+      "ˈɔːdər"
+    ]
+  },
+  "parent": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/parent",
+    "uk": [
+      "ˈpeə.rənt",
+      "ˈpeərənt"
+    ]
+  },
+  "phone": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/phone",
+    "uk": [
+      "fəʊn",
+      "-fəʊn"
+    ]
+  },
+  "please": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/please",
+    "uk": [
+      "pliːz"
+    ]
+  },
+  "pound": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/pound",
+    "uk": [
+      "paʊnd"
+    ]
+  },
+  "repeat": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/repeat",
+    "uk": [
+      "rɪˈpiːt"
+    ]
+  },
+  "report": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/report",
+    "uk": [
+      "rɪˈpɔːt"
+    ]
+  },
+  "sales": {
+    "uk": [
+      "seɪlz"
+    ],
+    "url": "https://dictionary.cambridge.org/dictionary/learner-english/sales"
+  },
+  "sheep": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/sheep",
+    "uk": [
+      "ʃiːp"
+    ]
+  },
+  "ship": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/ship",
+    "uk": [
+      "ʃɪp",
+      "-ʃɪp"
+    ]
+  },
+  "sorry": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/sorry",
+    "uk": [
+      "ˈsɒr.i"
+    ]
+  },
+  "spreadsheet": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/spreadsheet",
+    "uk": [
+      "ˈspred.ʃiːt",
+      "ˈspredʃiːt"
+    ]
+  },
+  "student": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/student",
+    "uk": [
+      "ˈstjuː.dənt",
+      "ˈstjuːdənt"
+    ]
+  },
+  "study": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/study",
+    "uk": [
+      "ˈstʌd.i",
+      "ˈstʌdi"
+    ]
+  },
+  "table": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/table",
+    "uk": [
+      "ˈteɪ.bəl",
+      "ˈteɪbl"
+    ]
+  },
+  "teacher": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/teacher",
+    "uk": [
+      "ˈtiː.tʃər"
+    ]
+  },
+  "ten": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/ten",
+    "uk": [
+      "ten"
+    ]
+  },
+  "that": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/that",
+    "uk": [
+      "ðæt",
+      "ðəʊz"
+    ]
+  },
+  "the": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/the",
+    "uk": [
+      "ðiː"
+    ]
+  },
+  "then": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/then",
+    "uk": [
+      "ðen"
+    ]
+  },
+  "thin": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/thin",
+    "uk": [
+      "θɪn"
+    ]
+  },
+  "thirteen": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/thirteen",
+    "uk": [
+      "θɜːˈtiːn"
+    ]
+  },
+  "thirty": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/thirty",
+    "uk": [
+      "ˈθɜː.ti"
+    ]
+  },
+  "this": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/this",
+    "uk": [
+      "ðɪs",
+      "ðiːz"
+    ]
+  },
+  "three": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/three",
+    "uk": [
+      "θriː"
+    ]
+  },
+  "time": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/time",
+    "uk": [
+      "taɪm",
+      "-taɪm"
+    ]
+  },
+  "tool": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/tool",
+    "uk": [
+      "tuːl"
+    ]
+  },
+  "twenty": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/twenty",
+    "uk": [
+      "ˈtwen.ti"
+    ]
+  },
+  "two": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/two",
+    "uk": [
+      "tuː"
+    ]
+  },
+  "use": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/use",
+    "uk": [
+      "juːz",
+      "ˈjuːsˌtə",
+      "juːs"
+    ]
+  },
+  "vest": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/vest",
+    "uk": [
+      "vest"
+    ]
+  },
+  "west": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/west",
+    "uk": [
+      "west"
+    ]
+  },
+  "what": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/what",
+    "uk": [
+      "wɒt"
+    ]
+  },
+  "where": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/where",
+    "uk": [
+      "weər"
+    ]
+  },
+  "which": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/which",
+    "uk": [
+      "wɪtʃ"
+    ]
+  },
+  "with": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/with",
+    "uk": [
+      "wɪð"
+    ]
+  },
+  "work": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/work",
+    "uk": [
+      "wɜːk",
+      "-wɜːk"
+    ]
+  },
+  "write": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/write",
+    "uk": [
+      "raɪt"
+    ]
+  },
+  "yes": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/yes",
+    "uk": [
+      "jes"
+    ]
+  },
+  "you": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/you",
+    "uk": [
+      "juː"
+    ]
+  },
+  "Friday": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/friday",
+    "uk": [
+      "ˈfraɪ.deɪ"
+    ]
+  },
+  "Monday": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/monday",
+    "uk": [
+      "ˈmʌn.deɪ"
+    ]
+  },
+  "Saturday": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/saturday",
+    "uk": [
+      "ˈsæt.ə.deɪ"
+    ]
+  },
+  "Sunday": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/sunday",
+    "uk": [
+      "ˈsʌn.deɪ"
+    ]
+  },
+  "Thursday": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/thursday",
+    "uk": [
+      "ˈθɜːz.deɪ"
+    ]
+  },
+  "Tuesday": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/tuesday",
+    "uk": [
+      "ˈtjuːz.deɪ"
+    ]
+  },
+  "Wednesday": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/wednesday",
+    "uk": [
+      "ˈwenz.deɪ"
+    ]
+  },
+  "address": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/address",
+    "uk": [
+      "əˈdres"
+    ]
+  },
+  "afternoon": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/afternoon",
+    "uk": [
+      "ˌɑːf.təˈnuːn"
+    ]
+  },
+  "ahead": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/ahead",
+    "uk": [
+      "əˈhed"
+    ]
+  },
+  "bank": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/bank",
+    "uk": [
+      "bæŋk"
+    ]
+  },
+  "bread": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/bread",
+    "uk": [
+      "bred"
+    ]
+  },
+  "by": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/by",
+    "uk": [
+      "baɪ"
+    ]
+  },
+  "can": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/can",
+    "uk": [
+      "kæn",
+      "kən",
+      "kn"
+    ]
+  },
+  "card": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/card",
+    "uk": [
+      "kɑːd"
+    ]
+  },
+  "cash": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/cash",
+    "uk": [
+      "kæʃ"
+    ]
+  },
+  "change": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/change",
+    "uk": [
+      "tʃeɪndʒ"
+    ]
+  },
+  "coffee": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/coffee",
+    "uk": [
+      "ˈkɒf.i"
+    ]
+  },
+  "cold": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/cold",
+    "uk": [
+      "kəʊld"
+    ]
+  },
+  "corner": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/corner",
+    "uk": [
+      "ˈkɔː.nər",
+      "ˈkɔːnər"
+    ]
+  },
+  "cost": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/cost",
+    "uk": [
+      "kɒst"
+    ]
+  },
+  "day": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/day",
+    "uk": [
+      "deɪ"
+    ]
+  },
+  "double": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/double",
+    "uk": [
+      "ˈdʌb.əl",
+      "ˈdʌbl"
+    ]
+  },
+  "eight": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/eight",
+    "uk": [
+      "eɪt"
+    ]
+  },
+  "email": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/email",
+    "uk": [
+      "ˈiː.meɪl",
+      "ˈiːmeɪl"
+    ]
+  },
+  "evening": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/evening",
+    "uk": [
+      "ˈiːv.nɪŋ"
+    ]
+  },
+  "first": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/first",
+    "uk": [
+      "ˈfɜːst"
+    ]
+  },
+  "flat": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/flat",
+    "uk": [
+      "flæt"
+    ]
+  },
+  "go": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/go",
+    "uk": [
+      "ɡəʊ"
+    ]
+  },
+  "have": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/have",
+    "uk": [
+      "hæv"
+    ]
+  },
+  "here": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/here",
+    "uk": [
+      "hɪər"
+    ]
+  },
+  "hot": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/hot",
+    "uk": [
+      "hɒt"
+    ]
+  },
+  "item": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/item",
+    "uk": [
+      "ˈaɪ.təm",
+      "ˈaɪtəm"
+    ]
+  },
+  "large": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/large",
+    "uk": [
+      "lɑːdʒ"
+    ]
+  },
+  "last": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/last",
+    "uk": [
+      "lɑːst"
+    ]
+  },
+  "left": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/left",
+    "uk": [
+      "left"
+    ]
+  },
+  "letter": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/letter",
+    "uk": [
+      "ˈlet.ər",
+      "ˈletər"
+    ]
+  },
+  "light": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/light",
+    "uk": [
+      "laɪt"
+    ]
+  },
+  "like": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/like",
+    "uk": [
+      "laɪk",
+      "-laɪk"
+    ]
+  },
+  "medium": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/medium",
+    "uk": [
+      "ˈmiː.di.əm",
+      "ˈmiːdiəm"
+    ]
+  },
+  "menu": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/menu",
+    "uk": [
+      "ˈmen.juː",
+      "ˈmenjuː"
+    ]
+  },
+  "milk": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/milk",
+    "uk": [
+      "mɪlk"
+    ]
+  },
+  "morning": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/morning",
+    "uk": [
+      "ˈmɔː.nɪŋ"
+    ]
+  },
+  "much": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/much",
+    "uk": [
+      "mʌtʃ"
+    ]
+  },
+  "near": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/near",
+    "uk": [
+      "nɪər",
+      "nɪər-"
+    ]
+  },
+  "need": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/need",
+    "uk": [
+      "niːd"
+    ]
+  },
+  "next": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/next",
+    "uk": [
+      "nekst"
+    ]
+  },
+  "nine": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/nine",
+    "uk": [
+      "naɪn"
+    ]
+  },
+  "number": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/number",
+    "uk": [
+      "ˈnʌm.bər",
+      "ˈnʌmbər"
+    ]
+  },
+  "on": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/on",
+    "uk": [
+      "ɒn"
+    ]
+  },
+  "opposite": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/opposite",
+    "uk": [
+      "ˈɒp.ə.zɪt",
+      "ˈɒpəzɪt"
+    ]
+  },
+  "past": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/past",
+    "uk": [
+      "pɑːst"
+    ]
+  },
+  "pay": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/pay",
+    "uk": [
+      "peɪ"
+    ]
+  },
+  "postcode": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/postcode",
+    "uk": [
+      "ˈpəʊst.kəʊd",
+      "ˈpəʊstkəʊd"
+    ]
+  },
+  "price": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/price",
+    "uk": [
+      "praɪs"
+    ]
+  },
+  "receipt": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/receipt",
+    "uk": [
+      "rɪˈsiːt"
+    ]
+  },
+  "refund": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/refund",
+    "uk": [
+      "ˈriː.fʌnd",
+      "ˌriːˈfʌnd",
+      "ˈriːfʌnd"
+    ]
+  },
+  "return": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/return",
+    "uk": [
+      "rɪˈtɜːn"
+    ]
+  },
+  "right": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/right",
+    "uk": [
+      "raɪt"
+    ]
+  },
+  "road": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/road",
+    "uk": [
+      "rəʊd"
+    ]
+  },
+  "sandwich": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/sandwich",
+    "uk": [
+      "ˈsæn.wɪdʒ"
+    ]
+  },
+  "seven": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/seven",
+    "uk": [
+      "ˈsev.ən"
+    ]
+  },
+  "shop": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/shop",
+    "uk": [
+      "ʃɒp"
+    ]
+  },
+  "six": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/six",
+    "uk": [
+      "sɪks"
+    ]
+  },
+  "size": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/size",
+    "uk": [
+      "saɪz"
+    ]
+  },
+  "small": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/small",
+    "uk": [
+      "smɔːl"
+    ]
+  },
+  "soup": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/soup",
+    "uk": [
+      "suːp"
+    ]
+  },
+  "station": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/station",
+    "uk": [
+      "ˈsteɪ.ʃən",
+      "ˈsteɪʃən"
+    ]
+  },
+  "stop": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/stop",
+    "uk": [
+      "stɒp"
+    ]
+  },
+  "straight": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/straight",
+    "uk": [
+      "streɪt"
+    ]
+  },
+  "street": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/street",
+    "uk": [
+      "striːt"
+    ]
+  },
+  "take": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/take",
+    "uk": [
+      "teɪk"
+    ]
+  },
+  "tea": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/tea",
+    "uk": [
+      "tiː"
+    ]
+  },
+  "today": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/today",
+    "uk": [
+      "təˈdeɪ"
+    ]
+  },
+  "tomorrow": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/tomorrow",
+    "uk": [
+      "təˈmɒr.əʊ"
+    ]
+  },
+  "too": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/too",
+    "uk": [
+      "tuː"
+    ]
+  },
+  "traffic": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/traffic",
+    "uk": [
+      "ˈtræf.ɪk",
+      "ˈtræfɪk"
+    ]
+  },
+  "turn": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/turn",
+    "uk": [
+      "tɜːn"
+    ]
+  },
+  "water": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/water",
+    "uk": [
+      "ˈwɔː.tər",
+      "-wɔː.tər"
+    ]
+  },
+  "week": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/week",
+    "uk": [
+      "wiːk"
+    ]
+  },
+  "wrong": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/wrong",
+    "uk": [
+      "rɒŋ"
+    ]
+  },
+  "zero": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/zero",
+    "uk": [
+      "ˈzɪə.rəʊ",
+      "ˈzɪərəʊ"
+    ]
+  },
+  "PIN": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/pin",
+    "uk": [
+      "pɪn"
+    ]
+  },
+  "absent": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/absent",
+    "uk": [
+      "ˈæb.sənt",
+      "æbˈsent",
+      "ˈæbsənt"
+    ]
+  },
+  "account": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/account",
+    "uk": [
+      "əˈkaʊnt"
+    ]
+  },
+  "after": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/after",
+    "uk": [
+      "ˈɑːf.tər",
+      "ɑːf.tər-"
+    ]
+  },
+  "appointment": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/appointment",
+    "uk": [
+      "əˈpɔɪnt.mənt",
+      "əˈpɔɪntmənt"
+    ]
+  },
+  "arrive": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/arrive",
+    "uk": [
+      "əˈraɪv"
+    ]
+  },
+  "ate": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/ate",
+    "uk": [
+      "et"
+    ]
+  },
+  "available": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/available",
+    "uk": [
+      "əˈveɪ.lə.bəl",
+      "əˈveɪləbl"
+    ]
+  },
+  "baby": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/baby",
+    "uk": [
+      "ˈbeɪ.bi"
+    ]
+  },
+  "back": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/back",
+    "uk": [
+      "bæk"
+    ]
+  },
+  "balance": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/balance",
+    "uk": [
+      "ˈbæl.əns",
+      "ˈbæləns"
+    ]
+  },
+  "bathroom": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/bathroom",
+    "uk": [
+      "ˈbɑːθ.ruːm"
+    ]
+  },
+  "bedroom": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/bedroom",
+    "uk": [
+      "ˈbed.ruːm"
+    ]
+  },
+  "before": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/before",
+    "uk": [
+      "bɪˈfɔːr"
+    ]
+  },
+  "better": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/better",
+    "uk": [
+      "ˈbet.ər"
+    ]
+  },
+  "bills": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/bill?q=bills",
+    "uk": [
+      "bɪl"
+    ]
+  },
+  "birth": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/birth",
+    "uk": [
+      "bɜːθ"
+    ]
+  },
+  "blocked": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/blocked",
+    "uk": [
+      "blɒkt"
+    ]
+  },
+  "blue": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/blue",
+    "uk": [
+      "bluː"
+    ]
+  },
+  "book": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/book",
+    "uk": [
+      "bʊk"
+    ]
+  },
+  "bought": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/bought",
+    "uk": [
+      "bɔːt"
+    ]
+  },
+  "box": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/box",
+    "uk": [
+      "bɒks"
+    ]
+  },
+  "broken": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/broken",
+    "uk": [
+      "ˈbrəʊ.kən",
+      "ˈbrəʊkən"
+    ]
+  },
+  "brother": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/brother",
+    "uk": [
+      "ˈbrʌð.ər"
+    ]
+  },
+  "bus": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/bus",
+    "uk": [
+      "bʌs"
+    ]
+  },
+  "busy": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/busy",
+    "uk": [
+      "ˈbɪz.i",
+      "ˈbɪzi"
+    ]
+  },
+  "call": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/call",
+    "uk": [
+      "kɔːl"
+    ]
+  },
+  "called": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/called",
+    "uk": [
+      "kɔːl"
+    ]
+  },
+  "came": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/came",
+    "uk": [
+      "keɪm"
+    ]
+  },
+  "capital": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/capital",
+    "uk": [
+      "ˈkæp.ɪ.təl",
+      "ˈkæpɪtəl"
+    ]
+  },
+  "child": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/child",
+    "uk": [
+      "tʃaɪld",
+      "ˈtʃɪl.drən"
+    ]
+  },
+  "clap": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/clap",
+    "uk": [
+      "klæp"
+    ]
+  },
+  "class": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/class",
+    "uk": [
+      "klɑːs"
+    ]
+  },
+  "cleaned": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/cleaned",
+    "uk": [
+      "kliːn"
+    ]
+  },
+  "clinic": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/clinic",
+    "uk": [
+      "ˈklɪn.ɪk"
+    ]
+  },
+  "closed": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/closed",
+    "uk": [
+      "kləʊzd"
+    ]
+  },
+  "collect": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/collect",
+    "uk": [
+      "kəˈlekt"
+    ]
+  },
+  "contactless": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/contactless",
+    "uk": [
+      "ˈkɒn.tækt.ləs",
+      "ˈkɒntæktləs"
+    ]
+  },
+  "cough": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/cough",
+    "uk": [
+      "kɒf"
+    ]
+  },
+  "current": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/current",
+    "uk": [
+      "ˈkʌr.ənt",
+      "ˈkʌrənt"
+    ]
+  },
+  "date": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/date",
+    "uk": [
+      "deɪt"
+    ]
+  },
+  "daughter": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/daughter",
+    "uk": [
+      "ˈdɔː.tər"
+    ]
+  },
+  "delay": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/delay",
+    "uk": [
+      "dɪˈleɪ"
+    ]
+  },
+  "deposit": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/deposit",
+    "uk": [
+      "dɪˈpɒz.ɪt",
+      "dɪˈpɒzɪt"
+    ]
+  },
+  "did": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/did",
+    "uk": [
+      "dɪd"
+    ]
+  },
+  "direct": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/direct",
+    "uk": [
+      "daɪˈrekt",
+      "dɪˈrekt"
+    ]
+  },
+  "doctor": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/doctor",
+    "uk": [
+      "ˈdɒk.tər",
+      "ˈdɒktər"
+    ]
+  },
+  "door": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/door",
+    "uk": [
+      "dɔːr"
+    ]
+  },
+  "dose": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/dose",
+    "uk": [
+      "dəʊs"
+    ]
+  },
+  "drank": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/drank",
+    "uk": [
+      "dræŋk"
+    ]
+  },
+  "ear": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/ear",
+    "uk": [
+      "ɪər"
+    ]
+  },
+  "early": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/early",
+    "uk": [
+      "ˈɜː.li",
+      "ˈɜːli"
+    ]
+  },
+  "explain": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/explain",
+    "uk": [
+      "ɪkˈspleɪn"
+    ]
+  },
+  "eye": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/eye",
+    "uk": [
+      "aɪ"
+    ]
+  },
+  "family": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/family",
+    "uk": [
+      "ˈfæm.əl.i"
+    ]
+  },
+  "father": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/father",
+    "uk": [
+      "ˈfɑː.ðər"
+    ]
+  },
+  "feel": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/feel",
+    "uk": [
+      "fiːl"
+    ]
+  },
+  "fever": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/fever",
+    "uk": [
+      "ˈfiː.vər"
+    ]
+  },
+  "field": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/field",
+    "uk": [
+      "fiːld",
+      "-fiːld",
+      "ˈfiːld"
+    ]
+  },
+  "fill": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/fill",
+    "uk": [
+      "fɪl"
+    ]
+  },
+  "fine": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/fine",
+    "uk": [
+      "faɪn"
+    ]
+  },
+  "finish": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/finish",
+    "uk": [
+      "ˈfɪn.ɪʃ",
+      "ˈfɪnɪʃ"
+    ]
+  },
+  "finished": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/finished",
+    "uk": [
+      "ˈfɪn.ɪʃt",
+      "ˈfɪnɪʃt"
+    ]
+  },
+  "fix": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/fix",
+    "uk": [
+      "fɪks"
+    ]
+  },
+  "floor": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/floor",
+    "uk": [
+      "flɔːr"
+    ]
+  },
+  "food": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/food",
+    "uk": [
+      "fuːd"
+    ]
+  },
+  "foot": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/foot",
+    "uk": [
+      "fʊt"
+    ]
+  },
+  "form": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/form",
+    "uk": [
+      "fɔːm"
+    ]
+  },
+  "found": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/found",
+    "uk": [
+      "faʊnd"
+    ]
+  },
+  "free": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/free",
+    "uk": [
+      "friː",
+      "-friː"
+    ]
+  },
+  "furnished": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/furnished",
+    "uk": [
+      "ˈfɜː.nɪʃt"
+    ]
+  },
+  "garden": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/garden",
+    "uk": [
+      "ˈɡɑː.dən"
+    ]
+  },
+  "gave": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/gave",
+    "uk": [
+      "ɡeɪv"
+    ]
+  },
+  "going": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/going",
+    "uk": [
+      "ˈɡəʊ.ɪŋ",
+      "-ɡəʊ.ɪŋ"
+    ]
+  },
+  "got": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/got",
+    "uk": [
+      "ɡɒt"
+    ]
+  },
+  "green": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/green",
+    "uk": [
+      "ɡriːn"
+    ]
+  },
+  "had": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/had",
+    "uk": [
+      "hæd"
+    ]
+  },
+  "hand": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/hand",
+    "uk": [
+      "hænd"
+    ]
+  },
+  "happy": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/happy",
+    "uk": [
+      "ˈhæp.i"
+    ]
+  },
+  "head": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/head",
+    "uk": [
+      "hed",
+      "-hed"
+    ]
+  },
+  "headache": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/headache",
+    "uk": [
+      "ˈhed.eɪk"
+    ]
+  },
+  "heating": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/heating",
+    "uk": [
+      "ˈhiː.tɪŋ"
+    ]
+  },
+  "help": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/help",
+    "uk": [
+      "help"
+    ]
+  },
+  "helped": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/helped",
+    "uk": [
+      "help"
+    ]
+  },
+  "her": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/her",
+    "uk": [
+      "hɜːr"
+    ]
+  },
+  "his": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/his",
+    "uk": [
+      "hɪz"
+    ]
+  },
+  "home": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/home",
+    "uk": [
+      "həʊm"
+    ]
+  },
+  "hours": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/hours",
+    "uk": [
+      "ˈaʊəz"
+    ]
+  },
+  "house": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/house",
+    "uk": [
+      "haʊs",
+      "ˈhaʊ.zɪz",
+      "haʊz",
+      "ˈhaʊzɪz"
+    ]
+  },
+  "husband": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/husband",
+    "uk": [
+      "ˈhʌz.bənd"
+    ]
+  },
+  "included": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/included",
+    "uk": [
+      "ɪnˈkluː.dɪd"
+    ]
+  },
+  "instructions": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/instructions",
+    "uk": []
+  },
+  "journey": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/journey",
+    "uk": [
+      "ˈdʒɜː.ni"
+    ]
+  },
+  "key": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/key",
+    "uk": [
+      "kiː"
+    ]
+  },
+  "kitchen": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/kitchen",
+    "uk": [
+      "ˈkɪtʃ.ən"
+    ]
+  },
+  "know": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/know",
+    "uk": [
+      "nəʊ"
+    ]
+  },
+  "label": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/label",
+    "uk": [
+      "ˈleɪ.bəl",
+      "ˈleɪbəl"
+    ]
+  },
+  "late": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/late",
+    "uk": [
+      "leɪt"
+    ]
+  },
+  "later": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/later",
+    "uk": [
+      "ˈleɪ.tər"
+    ]
+  },
+  "leak": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/leak",
+    "uk": [
+      "liːk"
+    ]
+  },
+  "leave": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/leave",
+    "uk": [
+      "liːv",
+      "left"
+    ]
+  },
+  "let": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/let",
+    "uk": [
+      "let",
+      "-lət"
+    ]
+  },
+  "letters": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/capital?q=letters",
+    "uk": [
+      "ˈkæp.ɪ.təl",
+      "ˈkæpɪtəl"
+    ]
+  },
+  "lift": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/lift",
+    "uk": [
+      "lɪft"
+    ]
+  },
+  "list": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/list",
+    "uk": [
+      "lɪst"
+    ]
+  },
+  "live": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/live",
+    "uk": [
+      "lɪv",
+      "laɪv"
+    ]
+  },
+  "living": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/living",
+    "uk": [
+      "ˈlɪv.ɪŋ",
+      "ˈlɪvɪŋ"
+    ]
+  },
+  "lock": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/lock",
+    "uk": [
+      "lɒk"
+    ]
+  },
+  "look": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/look",
+    "uk": [
+      "lʊk"
+    ]
+  },
+  "machine": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/machine",
+    "uk": [
+      "məˈʃiːn"
+    ]
+  },
+  "made": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/made",
+    "uk": [
+      "meɪd",
+      "-meɪd"
+    ]
+  },
+  "maybe": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/maybe",
+    "uk": [
+      "ˈmeɪ.bi"
+    ]
+  },
+  "medicine": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/medicine",
+    "uk": [
+      "ˈmed.ɪ.sən",
+      "ˈmedɪsən"
+    ]
+  },
+  "meet": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/meet",
+    "uk": [
+      "miːt",
+      "met"
+    ]
+  },
+  "message": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/message",
+    "uk": [
+      "ˈmes.ɪdʒ",
+      "ˈmesɪdʒ"
+    ]
+  },
+  "met": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/met",
+    "uk": [
+      "met",
+      "ˈmet"
+    ]
+  },
+  "miss": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/miss",
+    "uk": [
+      "mɪs"
+    ]
+  },
+  "month": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/month",
+    "uk": [
+      "mʌnθ"
+    ]
+  },
+  "mother": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/mother",
+    "uk": [
+      "ˈmʌð.ər"
+    ]
+  },
+  "move": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/move",
+    "uk": [
+      "muːv"
+    ]
+  },
+  "nationality": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/nationality",
+    "uk": [
+      "ˌnæʃ.ənˈæl.ə.ti"
+    ]
+  },
+  "nearby": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/nearby",
+    "uk": [
+      "ˌnɪəˈbaɪ"
+    ]
+  },
+  "needed": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/needed",
+    "uk": [
+      "ˈniː.dɪd"
+    ]
+  },
+  "neighbour": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/neighbour",
+    "uk": [
+      "ˈneɪ.bər"
+    ]
+  },
+  "new": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/new",
+    "uk": [
+      "njuː",
+      "njuː-"
+    ]
+  },
+  "nice": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/nice",
+    "uk": [
+      "naɪs"
+    ]
+  },
+  "nose": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/nose",
+    "uk": [
+      "nəʊz"
+    ]
+  },
+  "nursery": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/nursery",
+    "uk": [
+      "ˈnɜː.sər.i"
+    ]
+  },
+  "often": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/often",
+    "uk": [
+      "ˈɒf.ən"
+    ]
+  },
+  "opened": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/opened",
+    "uk": [
+      "ˈəʊ.pən"
+    ]
+  },
+  "optional": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/optional",
+    "uk": [
+      "ˈɒp.ʃən.əl",
+      "ˈɒpʃənəl"
+    ]
+  },
+  "our": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/our",
+    "uk": [
+      "aʊər"
+    ]
+  },
+  "packet": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/packet",
+    "uk": [
+      "ˈpæk.ɪt",
+      "ˈpækɪt"
+    ]
+  },
+  "pain": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/pain",
+    "uk": [
+      "peɪn"
+    ]
+  },
+  "parents": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/parent?q=parents",
+    "uk": [
+      "ˈpeə.rənt",
+      "ˈpeərənt"
+    ]
+  },
+  "payment": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/payment",
+    "uk": [
+      "ˈpeɪ.mənt",
+      "ˈpeɪmənt"
+    ]
+  },
+  "pharmacist": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/pharmacist",
+    "uk": [
+      "ˈfɑː.mə.sɪst",
+      "ˈfɑːməsɪst"
+    ]
+  },
+  "pharmacy": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/pharmacy",
+    "uk": [
+      "ˈfɑː.mə.si",
+      "ˈfɑːməsi"
+    ]
+  },
+  "place": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/place",
+    "uk": [
+      "pleɪs"
+    ]
+  },
+  "plan": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/plan",
+    "uk": [
+      "plæn"
+    ]
+  },
+  "platform": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/platform",
+    "uk": [
+      "ˈplæt.fɔːm",
+      "ˈplætfɔːm"
+    ]
+  },
+  "play": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/play",
+    "uk": [
+      "pleɪ"
+    ]
+  },
+  "played": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/played",
+    "uk": [
+      "pleɪ"
+    ]
+  },
+  "prescription": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/prescription",
+    "uk": [
+      "prɪˈskrɪp.ʃən",
+      "prɪˈskrɪpʃən"
+    ]
+  },
+  "print": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/print",
+    "uk": [
+      "prɪnt"
+    ]
+  },
+  "probably": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/probably",
+    "uk": [
+      "ˈprɒb.ə.bli"
+    ]
+  },
+  "problem": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/problem",
+    "uk": [
+      "ˈprɒb.ləm"
+    ]
+  },
+  "quiet": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/quiet",
+    "uk": [
+      "ˈkwaɪ.ət",
+      "kwaɪət"
+    ]
+  },
+  "rain": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/rain",
+    "uk": [
+      "reɪn"
+    ]
+  },
+  "red": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/red",
+    "uk": [
+      "red"
+    ]
+  },
+  "register": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/register",
+    "uk": [
+      "ˈredʒ.ɪ.stər",
+      "ˈredʒɪstər"
+    ]
+  },
+  "rent": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/rent",
+    "uk": [
+      "rent"
+    ]
+  },
+  "repair": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/repair",
+    "uk": [
+      "rɪˈpeər"
+    ]
+  },
+  "replacement": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/replacement",
+    "uk": [
+      "rɪˈpleɪs.mənt",
+      "rɪˈpleɪsmənt"
+    ]
+  },
+  "required": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/required",
+    "uk": [
+      "rɪˈkwaɪəd"
+    ]
+  },
+  "room": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/room",
+    "uk": [
+      "ruːm",
+      "rʊm"
+    ]
+  },
+  "sad": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/sad",
+    "uk": [
+      "sæd",
+      "ˌes.eɪˈdiː"
+    ]
+  },
+  "said": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/said",
+    "uk": [
+      "sed"
+    ]
+  },
+  "savings": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/savings",
+    "uk": []
+  },
+  "saw": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/saw",
+    "uk": [
+      "sɔː"
+    ]
+  },
+  "school": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/school",
+    "uk": [
+      "skuːl"
+    ]
+  },
+  "seat": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/seat",
+    "uk": [
+      "siːt",
+      "-siːt"
+    ]
+  },
+  "shower": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/shower",
+    "uk": [
+      "ʃaʊər"
+    ]
+  },
+  "sick": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/sick",
+    "uk": [
+      "sɪk"
+    ]
+  },
+  "sign": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/sign",
+    "uk": [
+      "saɪn"
+    ]
+  },
+  "signature": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/signature",
+    "uk": [
+      "ˈsɪɡ.nə.tʃər",
+      "ˈsɪɡnətʃər"
+    ]
+  },
+  "since": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/since",
+    "uk": [
+      "sɪns"
+    ]
+  },
+  "single": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/single",
+    "uk": [
+      "ˈsɪŋ.ɡəl",
+      "ˈsɪŋɡl"
+    ]
+  },
+  "sister": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/sister",
+    "uk": [
+      "ˈsɪs.tər",
+      "ˈsɪstər"
+    ]
+  },
+  "smile": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/smile",
+    "uk": [
+      "smaɪl"
+    ]
+  },
+  "sore": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/sore",
+    "uk": [
+      "sɔːr"
+    ]
+  },
+  "start": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/start",
+    "uk": [
+      "stɑːt"
+    ]
+  },
+  "started": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/started",
+    "uk": [
+      "stɑːt"
+    ]
+  },
+  "stay": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/stay",
+    "uk": [
+      "steɪ"
+    ]
+  },
+  "sunny": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/sunny",
+    "uk": [
+      "ˈsʌn.i"
+    ]
+  },
+  "surname": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/surname",
+    "uk": [
+      "ˈsɜː.neɪm"
+    ]
+  },
+  "tablet": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/tablet",
+    "uk": [
+      "ˈtæb.lət",
+      "ˈtæblət"
+    ]
+  },
+  "tap": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/tap",
+    "uk": [
+      "tæp"
+    ]
+  },
+  "thanks": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/thanks",
+    "uk": [
+      "θæŋks"
+    ]
+  },
+  "their": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/their",
+    "uk": [
+      "ðeər"
+    ]
+  },
+  "throat": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/throat",
+    "uk": [
+      "θrəʊt"
+    ]
+  },
+  "tick": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/tick",
+    "uk": [
+      "tɪk"
+    ]
+  },
+  "ticket": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/ticket",
+    "uk": [
+      "ˈtɪk.ɪt",
+      "ˈtɪkɪt"
+    ]
+  },
+  "together": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/together",
+    "uk": [
+      "təˈɡeð.ər"
+    ]
+  },
+  "tonight": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/tonight",
+    "uk": [
+      "təˈnaɪt"
+    ]
+  },
+  "took": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/took",
+    "uk": [
+      "tʊk"
+    ]
+  },
+  "touch": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/touch",
+    "uk": [
+      "tʌtʃ"
+    ]
+  },
+  "train": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/train",
+    "uk": [
+      "treɪn"
+    ]
+  },
+  "transfer": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/transfer",
+    "uk": [
+      "trænsˈfɜːr",
+      "ˈtræns.fɜːr",
+      "ˈtrænsfɜːr"
+    ]
+  },
+  "travel": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/travel",
+    "uk": [
+      "ˈtræv.əl",
+      "ˈtrævəl"
+    ]
+  },
+  "unwell": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/unwell",
+    "uk": [
+      "ʌnˈwel"
+    ]
+  },
+  "urgent": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/urgent",
+    "uk": [
+      "ˈɜː.dʒənt"
+    ]
+  },
+  "view": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/view",
+    "uk": [
+      "vjuː"
+    ]
+  },
+  "visit": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/visit",
+    "uk": [
+      "ˈvɪz.ɪt"
+    ]
+  },
+  "visited": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/visited",
+    "uk": [
+      "ˈvɪz.ɪt"
+    ]
+  },
+  "waiting": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/waiting",
+    "uk": [
+      "weɪt"
+    ]
+  },
+  "walked": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/walked",
+    "uk": [
+      "wɔːk"
+    ]
+  },
+  "wanted": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/wanted",
+    "uk": [
+      "ˈwɒn.tɪd"
+    ]
+  },
+  "warm": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/warm",
+    "uk": [
+      "wɔːm"
+    ]
+  },
+  "was": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/was",
+    "uk": [
+      "wɒz"
+    ]
+  },
+  "watched": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/watched",
+    "uk": [
+      "wɒtʃ"
+    ]
+  },
+  "weather": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/weather",
+    "uk": [
+      "ˈweð.ər",
+      "ˈweðər"
+    ]
+  },
+  "weekend": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/weekend",
+    "uk": [
+      "ˌwiːkˈend"
+    ]
+  },
+  "went": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/went",
+    "uk": [
+      "went"
+    ]
+  },
+  "when": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/when",
+    "uk": [
+      "wen"
+    ]
+  },
+  "wife": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/wife",
+    "uk": [
+      "waɪf"
+    ]
+  },
+  "will": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/will",
+    "uk": [
+      "wɪl",
+      "wəl",
+      "əl"
+    ]
+  },
+  "window": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/window",
+    "uk": [
+      "ˈwɪn.dəʊ",
+      "ˈwɪndəʊ"
+    ]
+  },
+  "windy": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/windy",
+    "uk": [
+      "ˈwɪn.di"
+    ]
+  },
+  "worked": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/worked",
+    "uk": [
+      "wɜːk"
+    ]
+  },
+  "working": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/working",
+    "uk": [
+      "ˈwɜː.kɪŋ",
+      "ˈwɜːkɪŋ"
+    ]
+  },
+  "yellow": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/yellow",
+    "uk": [
+      "ˈjel.əʊ"
+    ]
+  },
+  "yesterday": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/yesterday",
+    "uk": [
+      "ˈjes.tə.deɪ"
+    ]
+  },
+  "instruction": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/instruction",
+    "uk": [
+      "ɪnˈstrʌk.ʃən",
+      "ɪnˈstrʌkʃən"
+    ]
+  },
+  "save": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/save",
+    "uk": [
+      "seɪv"
+    ]
+  },
+  "clean": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/clean",
+    "uk": [
+      "kliːn"
+    ]
+  },
+  "close": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/close",
+    "uk": [
+      "kləʊz",
+      "kləʊs"
+    ]
+  },
+  "wait": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/wait",
+    "uk": [
+      "weɪt"
+    ]
+  },
+  "walk": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/walk",
+    "uk": [
+      "wɔːk"
+    ]
+  },
+  "want": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/want",
+    "uk": [
+      "wɒnt"
+    ]
+  },
+  "watch": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/watch",
+    "uk": [
+      "wɒtʃ"
+    ]
+  },
+  "bill": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/bill",
+    "uk": [
+      "bɪl"
+    ]
+  },
+  "ask": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/ask",
+    "uk": [
+      "ɑːsk"
+    ]
+  },
+  "bring": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/bring",
+    "uk": [
+      "brɪŋ"
+    ]
+  },
+  "favour": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/favour",
+    "uk": [
+      "ˈfeɪ.vər"
+    ]
+  },
+  "mind": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/mind",
+    "uk": [
+      "maɪnd"
+    ]
+  },
+  "pass": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/pass",
+    "uk": [
+      "pɑːs"
+    ]
+  },
+  "send": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/send",
+    "uk": [
+      "send"
+    ]
+  },
+  "slowly": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/slowly",
+    "uk": [
+      "ˈsləʊ.li"
+    ]
+  },
+  "would": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/would",
+    "uk": [
+      "wʊd"
+    ]
+  },
+  "almost": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/almost",
+    "uk": [
+      "ˈɔːl.məʊst"
+    ]
+  },
+  "always": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/always",
+    "uk": [
+      "ˈɔːl.weɪz"
+    ]
+  },
+  "break": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/break",
+    "uk": [
+      "breɪk"
+    ]
+  },
+  "check": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/check",
+    "uk": [
+      "tʃek"
+    ]
+  },
+  "checking": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/checking",
+    "uk": [
+      "tʃek"
+    ]
+  },
+  "confirm": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/confirm",
+    "uk": [
+      "kənˈfɜːm"
+    ]
+  },
+  "currently": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/currently",
+    "uk": [
+      "ˈkʌr.ənt.li",
+      "ˈkʌrəntli"
+    ]
+  },
+  "customer": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/customer",
+    "uk": [
+      "ˈkʌs.tə.mər",
+      "ˈkʌstəmər"
+    ]
+  },
+  "every": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/every",
+    "uk": [
+      "ˈev.ri"
+    ]
+  },
+  "hurt": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/hurt",
+    "uk": [
+      "hɜːt"
+    ]
+  },
+  "job": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/job",
+    "uk": [
+      "dʒɒb"
+    ]
+  },
+  "loading": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/loading",
+    "uk": [
+      "ˈləʊdɪŋ"
+    ]
+  },
+  "looking": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/looking",
+    "uk": [
+      "ˈlʊk.ɪŋ"
+    ]
+  },
+  "lunch": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/lunch",
+    "uk": [
+      "lʌntʃ",
+      "lʌnʃ"
+    ]
+  },
+  "never": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/never",
+    "uk": [
+      "ˈnev.ər"
+    ]
+  },
+  "now": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/now",
+    "uk": [
+      "naʊ"
+    ]
+  },
+  "online": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/online",
+    "uk": [
+      "ˈɒn.laɪn",
+      "ˌɒnˈlaɪn"
+    ]
+  },
+  "product": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/product",
+    "uk": [
+      "ˈprɒd.ʌkt",
+      "ˈprɒdʌkt"
+    ]
+  },
+  "progress": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/progress",
+    "uk": [
+      "ˈprəʊ.ɡres",
+      "prəˈɡres",
+      "ˈprəʊɡres",
+      "prəʊˈɡres"
+    ]
+  },
+  "read": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/read",
+    "uk": [
+      "riːd",
+      "red"
+    ]
+  },
+  "reading": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/reading",
+    "uk": [
+      "ˈriː.dɪŋ"
+    ]
+  },
+  "ready": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/ready",
+    "uk": [
+      "ˈred.i",
+      "ˈredi"
+    ]
+  },
+  "running": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/running",
+    "uk": [
+      "ˈrʌn.ɪŋ",
+      "ˈrʌnɪŋ"
+    ]
+  },
+  "sometimes": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/sometimes",
+    "uk": [
+      "ˈsʌm.taɪmz"
+    ]
+  },
+  "spell": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/spell",
+    "uk": [
+      "spel"
+    ]
+  },
+  "still": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/still",
+    "uk": [
+      "stɪl"
+    ]
+  },
+  "talking": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/talking",
+    "uk": [
+      "tɔːk"
+    ]
+  },
+  "team": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/team",
+    "uk": [
+      "tiːm"
+    ]
+  },
+  "update": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/update",
+    "uk": [
+      "ʌpˈdeɪt",
+      "ˈʌp.deɪt",
+      "ˈʌpdeɪt"
+    ]
+  },
+  "usually": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/usually",
+    "uk": [
+      "ˈjuː.ʒu.ə.li"
+    ]
+  },
+  "writing": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/writing",
+    "uk": [
+      "ˈraɪ.tɪŋ"
+    ]
+  },
+  "talk": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/talk",
+    "uk": [
+      "tɔːk"
+    ]
+  },
+  "axis": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/axis",
+    "uk": [
+      "ˈæk.sɪs",
+      "ˈæk.siːz",
+      "ˈæksɪs",
+      "ˈæksiːz"
+    ]
+  },
+  "bar": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/bar",
+    "uk": [
+      "bɑːr"
+    ]
+  },
+  "changed": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/changed",
+    "uk": [
+      "tʃeɪndʒd"
+    ]
+  },
+  "chart": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/chart",
+    "uk": [
+      "tʃɑːt"
+    ]
+  },
+  "cheaper": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/cheap?q=cheaper",
+    "uk": [
+      "tʃiːp"
+    ]
+  },
+  "checked": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/checked",
+    "uk": [
+      "tʃekt"
+    ]
+  },
+  "complete": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/complete",
+    "uk": [
+      "kəmˈpliːt"
+    ]
+  },
+  "conversion": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/conversion",
+    "uk": [
+      "kənˈvɜː.ʃən",
+      "kənˈvɜːʒən"
+    ]
+  },
+  "deadline": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/deadline",
+    "uk": [
+      "ˈded.laɪn",
+      "ˈdedlaɪn"
+    ]
+  },
+  "decrease": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/decrease",
+    "uk": [
+      "dɪˈkriːs",
+      "ˈdiː.kriːs",
+      "ˈdiːkriːs"
+    ]
+  },
+  "difference": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/difference",
+    "uk": [
+      "ˈdɪf.ər.əns"
+    ]
+  },
+  "done": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/done",
+    "uk": [
+      "dʌn"
+    ]
+  },
+  "dropped": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/dropped",
+    "uk": []
+  },
+  "due": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/due",
+    "uk": [
+      "djuː"
+    ]
+  },
+  "easier": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/easy?q=easier",
+    "uk": [
+      "ˈiː.zi",
+      "ˈiːzi"
+    ]
+  },
+  "expensive": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/expensive",
+    "uk": [
+      "ɪkˈspen.sɪv",
+      "ɪkˈspensɪv"
+    ]
+  },
+  "fall": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/fall",
+    "uk": [
+      "fɔːl"
+    ]
+  },
+  "faster": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/fast?q=faster",
+    "uk": [
+      "fɑːst"
+    ]
+  },
+  "fell": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/fell",
+    "uk": [
+      "fel"
+    ]
+  },
+  "fixed": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/fixed",
+    "uk": [
+      "fɪkst"
+    ]
+  },
+  "from": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/from",
+    "uk": [
+      "frɒm"
+    ]
+  },
+  "graph": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/graph",
+    "uk": [
+      "ɡrɑːf"
+    ]
+  },
+  "grew": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/grew",
+    "uk": [
+      "ɡruː"
+    ]
+  },
+  "half": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/half",
+    "uk": [
+      "hɑːf",
+      "hɑːvz"
+    ]
+  },
+  "harder": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/hard?q=harder",
+    "uk": [
+      "hɑːd"
+    ]
+  },
+  "higher": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/higher",
+    "uk": [
+      "ˈhaɪ.ər"
+    ]
+  },
+  "hundred": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/hundred",
+    "uk": [
+      "ˈhʌn.drəd"
+    ]
+  },
+  "increase": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/increase",
+    "uk": [
+      "ɪnˈkriːs",
+      "ˈɪn.kriːs",
+      "ˈɪnkriːs"
+    ]
+  },
+  "larger": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/large?q=larger",
+    "uk": [
+      "lɑːdʒ"
+    ]
+  },
+  "less": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/less",
+    "uk": [
+      "les",
+      "-ləs"
+    ]
+  },
+  "line": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/line",
+    "uk": [
+      "laɪn"
+    ]
+  },
+  "lower": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/lower",
+    "uk": [
+      "ˈləʊ.ər",
+      "ˈlaʊ.ər",
+      "ˈləʊər"
+    ]
+  },
+  "more": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/more",
+    "uk": [
+      "mɔːr"
+    ]
+  },
+  "option": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/option",
+    "uk": [
+      "ˈɒp.ʃən",
+      "ˈɒpʃən"
+    ]
+  },
+  "peak": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/peak",
+    "uk": [
+      "piːk"
+    ]
+  },
+  "percent": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/percent",
+    "uk": [
+      "pəˈsent"
+    ]
+  },
+  "percentage": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/percentage",
+    "uk": [
+      "pəˈsen.tɪdʒ",
+      "pəˈsentɪdʒ"
+    ]
+  },
+  "point": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/point",
+    "uk": [
+      "pɔɪnt"
+    ]
+  },
+  "quarter": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/quarter",
+    "uk": [
+      "ˈkwɔː.tər",
+      "ˈkwɔːtər"
+    ]
+  },
+  "ran": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/ran",
+    "uk": [
+      "ræn"
+    ]
+  },
+  "rate": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/rate",
+    "uk": [
+      "reɪt",
+      "-reɪt"
+    ]
+  },
+  "reached": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/reached",
+    "uk": [
+      "riːtʃ"
+    ]
+  },
+  "review": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/review",
+    "uk": [
+      "rɪˈvjuː"
+    ]
+  },
+  "rise": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/rise",
+    "uk": [
+      "raɪz"
+    ]
+  },
+  "rose": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/rose",
+    "uk": [
+      "rəʊz",
+      "ˈrəʊ.zeɪ"
+    ]
+  },
+  "schedule": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/schedule",
+    "uk": [
+      "ˈʃedʒ.uːl",
+      "ˈʃedjuːl"
+    ]
+  },
+  "sent": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/sent",
+    "uk": [
+      "sent"
+    ]
+  },
+  "share": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/share",
+    "uk": [
+      "ʃeər"
+    ]
+  },
+  "slower": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/slow?q=slower",
+    "uk": [
+      "sləʊ"
+    ]
+  },
+  "smaller": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/small?q=smaller",
+    "uk": [
+      "smɔːl"
+    ]
+  },
+  "stable": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/stable",
+    "uk": [
+      "ˈsteɪ.bəl",
+      "ˈsteɪbl"
+    ]
+  },
+  "stayed": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/stayed",
+    "uk": [
+      "steɪ"
+    ]
+  },
+  "task": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/task",
+    "uk": [
+      "tɑːsk"
+    ]
+  },
+  "than": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/than",
+    "uk": [
+      "ðæn"
+    ]
+  },
+  "to": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/to",
+    "uk": [
+      "tuː"
+    ]
+  },
+  "total": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/total",
+    "uk": [
+      "ˈtəʊ.təl",
+      "ˈtəʊtəl"
+    ]
+  },
+  "trend": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/trend",
+    "uk": [
+      "trend"
+    ]
+  },
+  "until": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/until",
+    "uk": [
+      "ənˈtɪl"
+    ]
+  },
+  "visitor": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/visitor",
+    "uk": [
+      "ˈvɪz.ɪ.tər"
+    ]
+  },
+  "worse": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/worse",
+    "uk": [
+      "wɜːs"
+    ]
+  },
+  "wrote": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/wrote",
+    "uk": [
+      "rəʊt"
+    ]
+  },
+  "cheap": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/cheap",
+    "uk": [
+      "tʃiːp"
+    ]
+  },
+  "drop": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/drop",
+    "uk": [
+      "drɒp"
+    ]
+  },
+  "easy": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/easy",
+    "uk": [
+      "ˈiː.zi",
+      "ˈiːzi"
+    ]
+  },
+  "fast": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/fast",
+    "uk": [
+      "fɑːst"
+    ]
+  },
+  "hard": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/hard",
+    "uk": [
+      "hɑːd"
+    ]
+  },
+  "reach": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/reach",
+    "uk": [
+      "riːtʃ"
+    ]
+  },
+  "slow": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/slow",
+    "uk": [
+      "sləʊ"
+    ]
+  },
+  "accept": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/accept",
+    "uk": [
+      "əkˈsept"
+    ]
+  },
+  "access": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/access",
+    "uk": [
+      "ˈæk.ses",
+      "ˈækses"
+    ]
+  },
+  "agree": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/agree",
+    "uk": [
+      "əˈɡriː"
+    ]
+  },
+  "answer": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/answer",
+    "uk": [
+      "ˈɑːn.sər"
+    ]
+  },
+  "because": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/because",
+    "uk": [
+      "bɪˈkəz"
+    ]
+  },
+  "believe": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/believe",
+    "uk": [
+      "bɪˈliːv"
+    ]
+  },
+  "blocker": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/blocker",
+    "uk": [
+      "ˈblɒk.ər"
+    ]
+  },
+  "but": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/but",
+    "uk": [
+      "bʌt"
+    ]
+  },
+  "clear": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/clear",
+    "uk": [
+      "klɪər"
+    ]
+  },
+  "correct": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/correct",
+    "uk": [
+      "kəˈrekt"
+    ]
+  },
+  "describe": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/describe",
+    "uk": [
+      "dɪˈskraɪb"
+    ]
+  },
+  "detail": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/detail",
+    "uk": [
+      "ˈdiː.teɪl"
+    ]
+  },
+  "disagree": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/disagree",
+    "uk": [
+      "ˌdɪs.əˈɡriː",
+      "ˌdɪsəˈɡriː"
+    ]
+  },
+  "exactly": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/exactly",
+    "uk": [
+      "ɪɡˈzækt.li"
+    ]
+  },
+  "example": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/example",
+    "uk": [
+      "ɪɡˈzɑːm.pəl",
+      "ɪɡˈzɑːmpl"
+    ]
+  },
+  "follow": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/follow",
+    "uk": [
+      "ˈfɒl.əʊ",
+      "ˈfɒləʊ"
+    ]
+  },
+  "hear": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/hear",
+    "uk": [
+      "hɪər"
+    ]
+  },
+  "idea": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/idea",
+    "uk": [
+      "aɪˈdɪə"
+    ]
+  },
+  "important": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/important",
+    "uk": [
+      "ɪmˈpɔː.tənt"
+    ]
+  },
+  "issue": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/issue",
+    "uk": [
+      "ˈɪʃ.uː",
+      "ˈɪʃuː"
+    ]
+  },
+  "long": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/long",
+    "uk": [
+      "lɒŋ"
+    ]
+  },
+  "many": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/many",
+    "uk": [
+      "ˈmen.i"
+    ]
+  },
+  "opinion": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/opinion",
+    "uk": [
+      "əˈpɪn.jən",
+      "əˈpɪnjən"
+    ]
+  },
+  "part": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/part",
+    "uk": [
+      "pɑːt"
+    ]
+  },
+  "permission": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/permission",
+    "uk": [
+      "pəˈmɪʃ.ən",
+      "pəˈmɪʃən"
+    ]
+  },
+  "prefer": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/prefer",
+    "uk": [
+      "prɪˈfɜːr"
+    ]
+  },
+  "prepare": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/prepare",
+    "uk": [
+      "prɪˈpeər"
+    ]
+  },
+  "priority": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/priority",
+    "uk": [
+      "praɪˈɒr.ə.ti",
+      "praɪˈɒrəti"
+    ]
+  },
+  "question": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/question",
+    "uk": [
+      "ˈkwes.tʃən",
+      "ˈkwestʃən"
+    ]
+  },
+  "reason": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/reason",
+    "uk": [
+      "ˈriː.zən"
+    ]
+  },
+  "request": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/request",
+    "uk": [
+      "rɪˈkwest"
+    ]
+  },
+  "risk": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/risk",
+    "uk": [
+      "rɪsk"
+    ]
+  },
+  "stuck": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/stuck",
+    "uk": [
+      "stʌk"
+    ]
+  },
+  "suggest": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/suggest",
+    "uk": [
+      "səˈdʒest"
+    ]
+  },
+  "sure": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/sure",
+    "uk": [
+      "ʃɔːr"
+    ]
+  },
+  "test": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/test",
+    "uk": [
+      "test"
+    ]
+  },
+  "think": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/think",
+    "uk": [
+      "θɪŋk"
+    ]
+  },
+  "true": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/true",
+    "uk": [
+      "truː"
+    ]
+  },
+  "understand": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/understand",
+    "uk": [
+      "ˌʌn.dəˈstænd"
+    ]
+  },
+  "useful": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/useful",
+    "uk": [
+      "ˈjuːs.fəl"
+    ]
+  },
+  "who": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/who",
+    "uk": [
+      "huː",
+      "ˌdʌb.əl.juː.eɪtʃˈəʊ"
+    ]
+  },
+  "whose": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/whose",
+    "uk": [
+      "huːz"
+    ]
+  },
+  "why": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/why",
+    "uk": [
+      "waɪ"
+    ]
+  },
+  "already": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/already",
+    "uk": [
+      "ɔːlˈred.i"
+    ]
+  },
+  "application": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/application",
+    "uk": [
+      "ˌæp.lɪˈkeɪ.ʃən",
+      "ˌæplɪˈkeɪʃən"
+    ]
+  },
+  "attach": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/attach",
+    "uk": [
+      "əˈtætʃ"
+    ]
+  },
+  "been": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/been",
+    "uk": [
+      "biːn"
+    ]
+  },
+  "built": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/built",
+    "uk": [
+      "bɪlt"
+    ]
+  },
+  "contact": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/contact",
+    "uk": [
+      "ˈkɒn.tækt",
+      "ˈkɒntækt"
+    ]
+  },
+  "course": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/course",
+    "uk": [
+      "kɔːs"
+    ]
+  },
+  "enough": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/enough",
+    "uk": [
+      "ɪˈnʌf"
+    ]
+  },
+  "ever": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/ever",
+    "uk": [
+      "ˈev.ər"
+    ]
+  },
+  "experience": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/experience",
+    "uk": [
+      "ɪkˈspɪə.ri.əns",
+      "ɪkˈspɪəriəns"
+    ]
+  },
+  "far": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/far",
+    "uk": [
+      "fɑːr"
+    ]
+  },
+  "friend": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/friend",
+    "uk": [
+      "frend"
+    ]
+  },
+  "happen": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/happen",
+    "uk": [
+      "ˈhæp.ən",
+      "ˈhæpən"
+    ]
+  },
+  "has": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/has",
+    "uk": [
+      "hæz"
+    ]
+  },
+  "if": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/if",
+    "uk": [
+      "ɪf"
+    ]
+  },
+  "information": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/information",
+    "uk": [
+      "ˌɪn.fəˈmeɪ.ʃən",
+      "ˌɪnfəˈmeɪʃən"
+    ]
+  },
+  "instead": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/instead",
+    "uk": [
+      "ɪnˈsted"
+    ]
+  },
+  "interested": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/interested",
+    "uk": [
+      "ˈɪn.tres.tɪd"
+    ]
+  },
+  "invite": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/invite",
+    "uk": [
+      "ɪnˈvaɪt",
+      "ˈɪn.vaɪt"
+    ]
+  },
+  "join": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/join",
+    "uk": [
+      "dʒɔɪn"
+    ]
+  },
+  "just": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/just",
+    "uk": [
+      "dʒʌst"
+    ]
+  },
+  "link": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/link",
+    "uk": [
+      "lɪŋk"
+    ]
+  },
+  "may": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/may",
+    "uk": [
+      "meɪ"
+    ]
+  },
+  "once": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/once",
+    "uk": [
+      "wʌns"
+    ]
+  },
+  "otherwise": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/otherwise",
+    "uk": [
+      "ˈʌð.ə.waɪz"
+    ]
+  },
+  "received": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/received",
+    "uk": [
+      "rɪˈsiːvd"
+    ]
+  },
+  "recently": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/recently",
+    "uk": [
+      "ˈriː.sənt.li"
+    ]
+  },
+  "regards": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/regards",
+    "uk": []
+  },
+  "reply": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/reply",
+    "uk": [
+      "rɪˈplaɪ"
+    ]
+  },
+  "result": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/result",
+    "uk": [
+      "rɪˈzʌlt"
+    ]
+  },
+  "seen": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/seen",
+    "uk": [
+      "siːn"
+    ]
+  },
+  "so": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/so",
+    "uk": [
+      "səʊ"
+    ]
+  },
+  "soon": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/soon",
+    "uk": [
+      "suːn"
+    ]
+  },
+  "spoken": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/spoken",
+    "uk": [
+      "ˈspəʊ.kən",
+      "-spəʊ.kən"
+    ]
+  },
+  "subject": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/subject",
+    "uk": [
+      "ˈsʌb.dʒekt",
+      "səbˈdʒekt",
+      "ˈsʌbdʒɪkt"
+    ]
+  },
+  "tried": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/tried",
+    "uk": [
+      "traɪd"
+    ]
+  },
+  "unless": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/unless",
+    "uk": [
+      "ənˈles"
+    ]
+  },
+  "used": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/used",
+    "uk": [
+      "juːst",
+      "juːzd"
+    ]
+  },
+  "written": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/written",
+    "uk": [
+      "ˈrɪt.ən"
+    ]
+  },
+  "yet": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/yet",
+    "uk": [
+      "jet"
+    ]
+  },
+  "advice": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/advice",
+    "uk": [
+      "ədˈvaɪs"
+    ]
+  },
+  "airport": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/airport",
+    "uk": [
+      "ˈeə.pɔːt",
+      "ˈeəpɔːt"
+    ]
+  },
+  "allowed": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/allowed",
+    "uk": [
+      "əˈlaʊ"
+    ]
+  },
+  "bag": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/bag",
+    "uk": [
+      "bæɡ"
+    ]
+  },
+  "booking": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/booking",
+    "uk": [
+      "ˈbʊk.ɪŋ",
+      "ˈbʊkɪŋ"
+    ]
+  },
+  "cancel": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/cancel",
+    "uk": [
+      "ˈkæn.səl",
+      "ˈkænsəl"
+    ]
+  },
+  "careful": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/careful",
+    "uk": [
+      "ˈkeə.fəl"
+    ]
+  },
+  "carry": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/carry",
+    "uk": [
+      "ˈkær.i",
+      "ˈkæri"
+    ]
+  },
+  "cause": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/cause",
+    "uk": [
+      "kɔːz",
+      "kɒz"
+    ]
+  },
+  "effect": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/effect",
+    "uk": [
+      "ɪˈfekt"
+    ]
+  },
+  "error": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/error",
+    "uk": [
+      "ˈer.ər",
+      "ˈerər"
+    ]
+  },
+  "fail": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/fail",
+    "uk": [
+      "feɪl"
+    ]
+  },
+  "final": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/final",
+    "uk": [
+      "ˈfaɪ.nəl",
+      "ˈfaɪnəl"
+    ]
+  },
+  "finally": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/finally",
+    "uk": [
+      "ˈfaɪ.nəl.i",
+      "ˈfaɪnəli"
+    ]
+  },
+  "flight": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/flight",
+    "uk": [
+      "flaɪt"
+    ]
+  },
+  "forget": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/forget",
+    "uk": [
+      "fəˈɡet"
+    ]
+  },
+  "gate": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/gate",
+    "uk": [
+      "ɡeɪt",
+      "-ɡeɪt"
+    ]
+  },
+  "hotel": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/hotel",
+    "uk": [
+      "həʊˈtel"
+    ]
+  },
+  "listen": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/listen",
+    "uk": [
+      "ˈlɪs.ən"
+    ]
+  },
+  "luggage": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/luggage",
+    "uk": [
+      "ˈlʌɡ.ɪdʒ",
+      "ˈlʌɡɪdʒ"
+    ]
+  },
+  "main": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/main",
+    "uk": [
+      "meɪn"
+    ]
+  },
+  "missing": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/missing",
+    "uk": [
+      "ˈmɪs.ɪŋ"
+    ]
+  },
+  "must": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/must",
+    "uk": [
+      "mʌst",
+      "mʌst-"
+    ]
+  },
+  "necessary": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/necessary",
+    "uk": [
+      "ˈnes.ə.ser.i"
+    ]
+  },
+  "notice": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/notice",
+    "uk": [
+      "ˈnəʊ.tɪs",
+      "ˈnəʊtɪs"
+    ]
+  },
+  "passport": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/passport",
+    "uk": [
+      "ˈpɑːs.pɔːt",
+      "ˈpɑːspɔːt"
+    ]
+  },
+  "pick": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/pick",
+    "uk": [
+      "pɪk"
+    ]
+  },
+  "picture": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/picture",
+    "uk": [
+      "ˈpɪk.tʃər",
+      "ˈpɪktʃər"
+    ]
+  },
+  "possible": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/possible",
+    "uk": [
+      "ˈpɒs.ə.bəl"
+    ]
+  },
+  "reception": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/reception",
+    "uk": [
+      "rɪˈsep.ʃən",
+      "rɪˈsepʃən"
+    ]
+  },
+  "remember": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/remember",
+    "uk": [
+      "rɪˈmem.bər"
+    ]
+  },
+  "reservation": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/reservation",
+    "uk": [
+      "ˌrez.əˈveɪ.ʃən",
+      "ˌrezəˈveɪʃən"
+    ]
+  },
+  "rule": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/rule",
+    "uk": [
+      "ruːl"
+    ]
+  },
+  "should": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/should",
+    "uk": [
+      "ʃʊd"
+    ]
+  },
+  "solution": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/solution",
+    "uk": [
+      "səˈluː.ʃən",
+      "səˈluːʃən"
+    ]
+  },
+  "speaker": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/speaker",
+    "uk": [
+      "ˈspiː.kər"
+    ]
+  },
+  "story": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/story",
+    "uk": [
+      "ˈstɔː.ri"
+    ]
+  },
+  "subtitle": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/subtitle",
+    "uk": [
+      "ˈsʌbˌtaɪ.təl"
+    ]
+  },
+  "suitcase": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/suitcase",
+    "uk": [
+      "ˈsuːt.keɪs"
+    ]
+  },
+  "summary": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/summary",
+    "uk": [
+      "ˈsʌm.ər.i",
+      "ˈsʌməri"
+    ]
+  },
+  "topic": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/topic",
+    "uk": [
+      "ˈtɒp.ɪk"
+    ]
+  },
+  "video": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/video",
+    "uk": [
+      "ˈvɪd.i.əʊ",
+      "ˈvɪdiəʊ"
+    ]
+  },
+  "while": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/while",
+    "uk": [
+      "waɪl",
+      "waɪlst"
+    ]
+  },
+  "allow": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/allow",
+    "uk": [
+      "əˈlaʊ"
+    ]
+  },
+  "actual": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/actual",
+    "uk": [
+      "ˈæk.tʃu.əl",
+      "ˈæktʃuəl"
+    ]
+  },
+  "argument": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/argument",
+    "uk": [
+      "ˈɑːɡ.jə.mənt"
+    ]
+  },
+  "article": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/article",
+    "uk": [
+      "ˈɑː.tɪ.kəl",
+      "ˈɑːtɪkl"
+    ]
+  },
+  "browser": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/browser",
+    "uk": [
+      "ˈbraʊ.zər",
+      "ˈbraʊzər"
+    ]
+  },
+  "bug": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/bug",
+    "uk": [
+      "bʌɡ"
+    ]
+  },
+  "button": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/button",
+    "uk": [
+      "ˈbʌt.ən",
+      "ˈbʌtən"
+    ]
+  },
+  "choose": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/choose",
+    "uk": [
+      "tʃuːz"
+    ]
+  },
+  "click": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/click",
+    "uk": [
+      "klɪk"
+    ]
+  },
+  "column": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/column",
+    "uk": [
+      "ˈkɒl.əm",
+      "ˈkɒləm"
+    ]
+  },
+  "conversation": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/conversation",
+    "uk": [
+      "ˌkɒn.vəˈseɪ.ʃən",
+      "ˌkɒnvəˈseɪʃən"
+    ]
+  },
+  "count": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/count",
+    "uk": [
+      "kaʊnt"
+    ]
+  },
+  "crash": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/crash",
+    "uk": [
+      "kræʃ"
+    ]
+  },
+  "database": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/database",
+    "uk": [
+      "ˈdeɪ.tə.beɪs",
+      "ˈdeɪtəbeɪs"
+    ]
+  },
+  "default": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/default",
+    "uk": [
+      "dɪˈfɒlt",
+      "dɪˈfɔːlt"
+    ]
+  },
+  "document": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/document",
+    "uk": [
+      "ˈdɒk.jə.mənt",
+      "ˈdɒk.jə.ment",
+      "ˈdɒkjəmənt",
+      "ˈdɒkjəment"
+    ]
+  },
+  "empty": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/empty",
+    "uk": [
+      "ˈemp.ti"
+    ]
+  },
+  "expected": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/expected",
+    "uk": [
+      "ɪkˈspek.tɪd"
+    ]
+  },
+  "filter": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/filter",
+    "uk": [
+      "ˈfɪl.tər",
+      "ˈfɪltər"
+    ]
+  },
+  "function": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/function",
+    "uk": [
+      "ˈfʌŋk.ʃən",
+      "ˈfʌŋkʃən"
+    ]
+  },
+  "group": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/group",
+    "uk": [
+      "ɡruːp"
+    ]
+  },
+  "guide": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/guide",
+    "uk": [
+      "ɡaɪd"
+    ]
+  },
+  "include": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/include",
+    "uk": [
+      "ɪnˈkluːd"
+    ]
+  },
+  "input": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/input",
+    "uk": [
+      "ˈɪn.pʊt",
+      "ˈɪnpʊt"
+    ]
+  },
+  "limit": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/limit",
+    "uk": [
+      "ˈlɪm.ɪt",
+      "ˈlɪmɪt"
+    ]
+  },
+  "match": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/match",
+    "uk": [
+      "mætʃ"
+    ]
+  },
+  "note": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/note",
+    "uk": [
+      "nəʊt"
+    ]
+  },
+  "null": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/null",
+    "uk": [
+      "nʌl"
+    ]
+  },
+  "output": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/output",
+    "uk": [
+      "ˈaʊt.pʊt",
+      "ˈaʊtpʊt"
+    ]
+  },
+  "paragraph": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/paragraph",
+    "uk": [
+      "ˈpær.ə.ɡrɑːf",
+      "ˈpærəɡrɑːf"
+    ]
+  },
+  "query": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/query",
+    "uk": [
+      "ˈkwɪə.ri",
+      "ˈkwɪəri"
+    ]
+  },
+  "record": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/record",
+    "uk": [
+      "rɪˈkɔːd",
+      "ˈrek.ɔːd",
+      "ˈrekɔːd"
+    ]
+  },
+  "reproduce": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/reproduce",
+    "uk": [
+      "ˌriː.prəˈdʒuːs"
+    ]
+  },
+  "row": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/row",
+    "uk": [
+      "rəʊ",
+      "raʊ"
+    ]
+  },
+  "screen": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/screen",
+    "uk": [
+      "skriːn"
+    ]
+  },
+  "section": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/section",
+    "uk": [
+      "ˈsek.ʃən",
+      "ˈsekʃən"
+    ]
+  },
+  "select": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/select",
+    "uk": [
+      "sɪˈlekt"
+    ]
+  },
+  "sentence": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/sentence",
+    "uk": [
+      "ˈsen.təns"
+    ]
+  },
+  "sort": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/sort",
+    "uk": [
+      "sɔːt"
+    ]
+  },
+  "step": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/step",
+    "uk": [
+      "step",
+      "step-"
+    ]
+  },
+  "string": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/string",
+    "uk": [
+      "strɪŋ"
+    ]
+  },
+  "text": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/text",
+    "uk": [
+      "tekst"
+    ]
+  },
+  "title": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/title",
+    "uk": [
+      "ˈtaɪ.təl",
+      "ˈtaɪtl"
+    ]
+  },
+  "value": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/value",
+    "uk": [
+      "ˈvæl.juː",
+      "ˈvæljuː"
+    ]
+  },
+  "version": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/version",
+    "uk": [
+      "ˈvɜː.ʃən",
+      "ˈvɜː.ʒən",
+      "ˈvɜːʃən"
+    ]
+  },
+  "accuracy": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/accuracy",
+    "uk": [
+      "ˈæk.jə.rə.si",
+      "ˈækjərəsi"
+    ]
+  },
+  "assumption": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/assumption",
+    "uk": [
+      "əˈsʌmp.ʃən",
+      "əˈsʌmʃən"
+    ]
+  },
+  "audience": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/audience",
+    "uk": [
+      "ˈɔː.di.əns",
+      "ˈɔːdiəns"
+    ]
+  },
+  "average": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/average",
+    "uk": [
+      "ˈæv.ər.ɪdʒ",
+      "ˈævərɪdʒ"
+    ]
+  },
+  "baseline": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/baseline",
+    "uk": [
+      "ˈbeɪs.laɪn",
+      "ˈbeɪslaɪn"
+    ]
+  },
+  "clarify": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/clarify",
+    "uk": [
+      "ˈklær.ɪ.faɪ"
+    ]
+  },
+  "combine": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/combine",
+    "uk": [
+      "kəmˈbaɪn",
+      "ˈkɒm.baɪn"
+    ]
+  },
+  "compare": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/compare",
+    "uk": [
+      "kəmˈpeər"
+    ]
+  },
+  "conclusion": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/conclusion",
+    "uk": [
+      "kənˈkluː.ʒən",
+      "kənˈkluːʒən"
+    ]
+  },
+  "documentation": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/documentation",
+    "uk": [
+      "ˌdɒk.jə.menˈteɪ.ʃən",
+      "ˌdɒkjəmenˈteɪʃən"
+    ]
+  },
+  "duplicate": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/duplicate",
+    "uk": [
+      "ˈdʒuː.plɪ.keɪt",
+      "ˈdʒuː.plɪ.kət",
+      "ˈdjuːplɪkeɪt",
+      "ˈdjuːplɪkət"
+    ]
+  },
+  "estimate": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/estimate",
+    "uk": [
+      "ˈes.tɪ.meɪt",
+      "ˈes.tɪ.mət",
+      "ˈestɪmeɪt",
+      "ˈestɪmət"
+    ]
+  },
+  "evidence": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/evidence",
+    "uk": [
+      "ˈev.ɪ.dəns",
+      "ˈevɪdəns"
+    ]
+  },
+  "exact": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/exact",
+    "uk": [
+      "ɪɡˈzækt"
+    ]
+  },
+  "finding": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/finding",
+    "uk": [
+      "ˈfaɪn.dɪŋ",
+      "ˈfaɪndɪŋ"
+    ]
+  },
+  "format": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/format",
+    "uk": [
+      "ˈfɔː.mæt",
+      "ˈfɔːmæt"
+    ]
+  },
+  "goal": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/goal",
+    "uk": [
+      "ɡəʊl"
+    ]
+  },
+  "impact": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/impact",
+    "uk": [
+      "ˈɪm.pækt",
+      "ɪmˈpækt",
+      "ˈɪmpækt"
+    ]
+  },
+  "improve": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/improve",
+    "uk": [
+      "ɪmˈpruːv"
+    ]
+  },
+  "invalid": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/invalid",
+    "uk": [
+      "ɪnˈvæl.ɪd",
+      "ˈɪn.və.lɪd",
+      "ɪnˈvælɪd"
+    ]
+  },
+  "load": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/load",
+    "uk": [
+      "ləʊd",
+      "-ləʊd"
+    ]
+  },
+  "metric": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/metric",
+    "uk": [
+      "ˈmet.rɪk",
+      "ˈmetrɪk"
+    ]
+  },
+  "model": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/model",
+    "uk": [
+      "ˈmɒd.əl",
+      "ˈmɒdəl"
+    ]
+  },
+  "parameter": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/parameter",
+    "uk": [
+      "pəˈræm.ɪ.tər",
+      "pəˈræmɪtər"
+    ]
+  },
+  "path": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/path",
+    "uk": [
+      "pɑːθ"
+    ]
+  },
+  "pipeline": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/pipeline",
+    "uk": [
+      "ˈpaɪp.laɪn",
+      "ˈpaɪplaɪn"
+    ]
+  },
+  "prediction": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/prediction",
+    "uk": [
+      "prɪˈdɪk.ʃən",
+      "prɪˈdɪkʃən"
+    ]
+  },
+  "presentation": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/presentation",
+    "uk": [
+      "ˌprez.ənˈteɪ.ʃən",
+      "ˌprezənˈteɪʃən"
+    ]
+  },
+  "process": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/process",
+    "uk": [
+      "ˈprəʊ.ses",
+      "prəˈses",
+      "ˈprəʊses"
+    ]
+  },
+  "raise": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/raise",
+    "uk": [
+      "reɪz"
+    ]
+  },
+  "raw": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/raw",
+    "uk": [
+      "rɔː"
+    ]
+  },
+  "recommendation": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/recommendation",
+    "uk": [
+      "ˌrek.ə.menˈdeɪ.ʃən",
+      "ˌrekəmenˈdeɪʃən"
+    ]
+  },
+  "remove": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/remove",
+    "uk": [
+      "rɪˈmuːv"
+    ]
+  },
+  "simple": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/simple",
+    "uk": [
+      "ˈsɪm.pəl"
+    ]
+  },
+  "slide": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/slide",
+    "uk": [
+      "slaɪd"
+    ]
+  },
+  "source": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/source",
+    "uk": [
+      "sɔːs"
+    ]
+  },
+  "store": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/store",
+    "uk": [
+      "stɔːr"
+    ]
+  },
+  "target": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/target",
+    "uk": [
+      "ˈtɑː.ɡɪt",
+      "ˈtɑːɡɪt"
+    ]
+  },
+  "training": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/training",
+    "uk": [
+      "ˈtreɪ.nɪŋ",
+      "ˈtreɪnɪŋ"
+    ]
+  },
+  "type": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/type",
+    "uk": [
+      "taɪp"
+    ]
+  },
+  "abstract": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/abstract",
+    "uk": [
+      "ˈæb.strækt",
+      "æbˈstrækt",
+      "ˈæbstrækt"
+    ]
+  },
+  "achievement": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/achievement",
+    "uk": [
+      "əˈtʃiːv.mənt",
+      "əˈtʃiːvmənt"
+    ]
+  },
+  "action": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/action",
+    "uk": [
+      "ˈæk.ʃən",
+      "ˈækʃən"
+    ]
+  },
+  "agenda": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/agenda",
+    "uk": [
+      "əˈdʒen.də",
+      "əˈdʒendə"
+    ]
+  },
+  "alert": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/alert",
+    "uk": [
+      "əˈlɜːt"
+    ]
+  },
+  "alternative": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/alternative",
+    "uk": [
+      "ɒlˈtɜː.nə.tɪv"
+    ]
+  },
+  "apologise": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/apologize?q=apologise",
+    "uk": [
+      "əˈpɒl.ə.dʒaɪz"
+    ]
+  },
+  "apply": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/apply",
+    "uk": [
+      "əˈplaɪ"
+    ]
+  },
+  "background": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/background",
+    "uk": [
+      "ˈbæk.ɡraʊnd",
+      "ˈbækɡraʊnd"
+    ]
+  },
+  "bias": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/bias",
+    "uk": [
+      "ˈbaɪ.əs",
+      "ˈbaɪəs"
+    ]
+  },
+  "camera": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/camera",
+    "uk": [
+      "ˈkæm.rə"
+    ]
+  },
+  "candidate": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/candidate",
+    "uk": [
+      "ˈkæn.dɪ.dət",
+      "ˈkændɪdət"
+    ]
+  },
+  "capacity": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/capacity",
+    "uk": [
+      "kəˈpæs.ə.ti",
+      "kəˈpæsəti"
+    ]
+  },
+  "case": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/case",
+    "uk": [
+      "keɪs"
+    ]
+  },
+  "challenge": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/challenge",
+    "uk": [
+      "ˈtʃæl.ɪndʒ",
+      "ˈtʃælɪndʒ"
+    ]
+  },
+  "concern": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/concern",
+    "uk": [
+      "kənˈsɜːn"
+    ]
+  },
+  "concise": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/concise",
+    "uk": [
+      "kənˈsaɪs"
+    ]
+  },
+  "connection": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/connection",
+    "uk": [
+      "kəˈnek.ʃən",
+      "kəˈnekʃən"
+    ]
+  },
+  "contribution": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/contribution",
+    "uk": [
+      "ˌkɒn.trɪˈbjuː.ʃən",
+      "ˌkɒntrɪˈbjuːʃən"
+    ]
+  },
+  "daily": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/daily",
+    "uk": [
+      "ˈdeɪ.li",
+      "ˈdeɪli"
+    ]
+  },
+  "damage": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/damage",
+    "uk": [
+      "ˈdæm.ɪdʒ",
+      "ˈdæmɪdʒ"
+    ]
+  },
+  "dataset": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/dataset",
+    "uk": [
+      "ˈdeɪ.tə.set"
+    ]
+  },
+  "decision": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/decision",
+    "uk": [
+      "dɪˈsɪʒ.ən"
+    ]
+  },
+  "deliver": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/deliver",
+    "uk": [
+      "dɪˈlɪv.ər",
+      "dɪˈlɪvər"
+    ]
+  },
+  "department": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/department",
+    "uk": [
+      "dɪˈpɑːt.mənt",
+      "dɪˈpɑːtmənt"
+    ]
+  },
+  "education": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/education",
+    "uk": [
+      "ˌedʒ.ʊˈkeɪ.ʃən",
+      "ˌedʒʊˈkeɪʃən"
+    ]
+  },
+  "employer": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/employer",
+    "uk": [
+      "ɪmˈplɔɪ.ər",
+      "ɪmˈplɔɪər"
+    ]
+  },
+  "expect": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/expect",
+    "uk": [
+      "ɪkˈspekt"
+    ]
+  },
+  "feedback": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/feedback",
+    "uk": [
+      "ˈfiːd.bæk",
+      "ˈfiːdbæk"
+    ]
+  },
+  "focus": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/focus",
+    "uk": [
+      "ˈfəʊ.kəs",
+      "ˈfəʊ.saɪ",
+      "ˈfəʊkəs"
+    ]
+  },
+  "growth": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/growth",
+    "uk": [
+      "ɡrəʊθ"
+    ]
+  },
+  "host": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/host",
+    "uk": [
+      "həʊst"
+    ]
+  },
+  "interrupt": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/interrupt",
+    "uk": [
+      "ˌɪn.təˈrʌpt"
+    ]
+  },
+  "interview": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/interview",
+    "uk": [
+      "ˈɪn.tə.vjuː",
+      "ˈɪntəvjuː"
+    ]
+  },
+  "introduce": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/introduce",
+    "uk": [
+      "ˌɪn.trəˈdʒuːs",
+      "ˌɪntrəˈdjuːs"
+    ]
+  },
+  "investigate": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/investigate",
+    "uk": [
+      "ɪnˈves.tɪ.ɡeɪt",
+      "ɪnˈvestɪɡeɪt"
+    ]
+  },
+  "lesson": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/lesson",
+    "uk": [
+      "ˈles.ən"
+    ]
+  },
+  "limitation": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/limitation",
+    "uk": [
+      "ˌlɪm.ɪˈteɪ.ʃən",
+      "ˌlɪmɪˈteɪʃən"
+    ]
+  },
+  "manager": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/manager",
+    "uk": [
+      "ˈmæn.ɪ.dʒər",
+      "ˈmænɪdʒər"
+    ]
+  },
+  "measure": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/measure",
+    "uk": [
+      "ˈmeʒ.ər",
+      "ˈmeʒər"
+    ]
+  },
+  "method": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/method",
+    "uk": [
+      "ˈmeθ.əd",
+      "ˈmeθəd"
+    ]
+  },
+  "mistake": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/mistake",
+    "uk": [
+      "mɪˈsteɪk"
+    ]
+  },
+  "mute": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/mute",
+    "uk": [
+      "mjuːt"
+    ]
+  },
+  "opportunity": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/opportunity",
+    "uk": [
+      "ˌɒp.əˈtʃuː.nə.ti",
+      "ˌɒpəˈtjuːnəti"
+    ]
+  },
+  "outcome": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/outcome",
+    "uk": [
+      "ˈaʊt.kʌm",
+      "ˈaʊtkʌm"
+    ]
+  },
+  "paper": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/paper",
+    "uk": [
+      "ˈpeɪ.pər",
+      "ˈpeɪpər"
+    ]
+  },
+  "perhaps": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/perhaps",
+    "uk": [
+      "pəˈhæps"
+    ]
+  },
+  "position": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/position",
+    "uk": [
+      "pəˈzɪʃ.ən",
+      "pəˈzɪʃən"
+    ]
+  },
+  "postpone": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/postpone",
+    "uk": [
+      "pəʊstˈpəʊn"
+    ]
+  },
+  "practice": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/practice",
+    "uk": [
+      "ˈpræk.tɪs",
+      "ˈpræktɪs"
+    ]
+  },
+  "precision": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/precision",
+    "uk": [
+      "prɪˈsɪʒ.ən",
+      "prɪˈsɪʒən"
+    ]
+  },
+  "predict": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/predict",
+    "uk": [
+      "prɪˈdɪkt"
+    ]
+  },
+  "prevent": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/prevent",
+    "uk": [
+      "prɪˈvent"
+    ]
+  },
+  "profile": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/profile",
+    "uk": [
+      "ˈprəʊ.faɪl",
+      "ˈprəʊfaɪl"
+    ]
+  },
+  "project": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/project",
+    "uk": [
+      "ˈprɒdʒ.ekt",
+      "prəˈdʒekt",
+      "ˈprɒdʒekt",
+      "prəʊˈdʒekt"
+    ]
+  },
+  "qualification": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/qualification",
+    "uk": [
+      "ˌkwɒl.ɪ.fɪˈkeɪ.ʃən",
+      "ˌkwɒlɪfɪˈkeɪʃən"
+    ]
+  },
+  "realistic": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/realistic",
+    "uk": [
+      "ˌrɪəˈlɪs.tɪk"
+    ]
+  },
+  "recall": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/recall",
+    "uk": [
+      "rɪˈkɔːl",
+      "ˈriː.kɔːl",
+      "ˈriːkɔːl"
+    ]
+  },
+  "reference": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/reference",
+    "uk": [
+      "ˈref.ər.əns",
+      "ˈrefərəns"
+    ]
+  },
+  "reflect": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/reflect",
+    "uk": [
+      "rɪˈflekt"
+    ]
+  },
+  "relevant": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/relevant",
+    "uk": [
+      "ˈrel.ə.vənt"
+    ]
+  },
+  "respect": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/respect",
+    "uk": [
+      "rɪˈspekt"
+    ]
+  },
+  "responsibility": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/responsibility",
+    "uk": [
+      "rɪˌspɒn.sɪˈbɪl.ə.ti",
+      "rɪˌspɒnsəˈbɪləti"
+    ]
+  },
+  "retail": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/retail",
+    "uk": [
+      "ˈriː.teɪl",
+      "ˈriːteɪl"
+    ]
+  },
+  "role": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/role",
+    "uk": [
+      "rəʊl"
+    ]
+  },
+  "sample": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/sample",
+    "uk": [
+      "ˈsɑːm.pəl",
+      "ˈsɑːmpl"
+    ]
+  },
+  "second": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/second",
+    "uk": [
+      "ˈsek.ənd",
+      "sɪˈkɒnd",
+      "ˈsekənd"
+    ]
+  },
+  "situation": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/situation",
+    "uk": [
+      "ˌsɪtʃ.uˈeɪ.ʃən",
+      "ˌsɪtjuˈeɪʃən"
+    ]
+  },
+  "skill": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/skill",
+    "uk": [
+      "skɪl"
+    ]
+  },
+  "specific": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/specific",
+    "uk": [
+      "spəˈsɪf.ɪk",
+      "spəˈsɪfɪk"
+    ]
+  },
+  "strength": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/strength",
+    "uk": [
+      "streŋθ"
+    ]
+  },
+  "success": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/success",
+    "uk": [
+      "səkˈses"
+    ]
+  },
+  "support": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/support",
+    "uk": [
+      "səˈpɔːt"
+    ]
+  },
+  "tradeoff": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/tradeoff",
+    "uk": []
+  },
+  "try": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/try",
+    "uk": [
+      "traɪ"
+    ]
+  },
+  "twice": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/twice",
+    "uk": [
+      "twaɪs"
+    ]
+  },
+  "typical": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/typical",
+    "uk": [
+      "ˈtɪp.ɪ.kəl"
+    ]
+  },
+  "vacancy": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/vacancy",
+    "uk": [
+      "ˈveɪ.kən.si",
+      "ˈveɪkənsi"
+    ]
+  },
+  "workload": {
+    "url": "https://dictionary.cambridge.org/dictionary/english/workload",
+    "uk": [
+      "ˈwɜːk.ləʊd",
+      "ˈwɜːkləʊd"
+    ]
+  }
+}

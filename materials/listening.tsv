@@ -1,0 +1,53 @@
+# Аудио|Вопрос|Допустимые ответы
+My email is Nora dot Bell at example dot com. That's Bell with two Ls.|Запиши email целиком.|nora.bell@example.com
+The call starts at ten to four. It doesn't start at four ten.|Во сколько начинается звонок? Укажи в формате ЧЧ:ММ.|15:50;3:50;03:50
+Take the second right after the bridge. The first right takes you into the car park.|На каком по счёту повороте направо? По-английски.|second;the second;2
+Let's meet inside the south entrance. It's raining, so don't wait outside.|Какой вход и где ждать? Введи два слова по-английски.|inside south;south inside
+Could I have two black coffees and one tea? The tea is for here, but the coffees are to go.|Что заказано навынос? По-английски.|coffee;coffees;two black coffees;black coffees;the coffees
+The total is forty dollars. You gave me fifty, so here's your change.|Сколько сдачи? Введи доллары цифрами.|10;10.00;$10
+The shoes are too small. I'd like to exchange them for a larger pair, not get a refund.|Что человек хочет сделать? По-английски.|exchange;exchange them;exchange the shoes
+We've run out of small boxes. We can send one large box at no extra charge.|Что предложили вместо маленьких коробок? По-английски.|large box;one large box;a large box
+Your pickup code is seven two zero five. You'll find your parcel in locker eighteen.|Введи код, не номер ячейки.|7205
+The courier couldn't reach you this morning. They'll try again tomorrow between two and four.|Когда начнётся окно доставки по 24-часовому формату? Введи ЧЧ:ММ.|14:00
+The delivery address is eighty Pine Street, flat fifteen. That's eight zero, not one eight.|Какой номер дома?|80;eighty
+We can leave the parcel with your neighbour at number twelve, but only if you confirm by noon.|До какого времени надо подтвердить? Введи ЧЧ:ММ.|12:00;noon
+Here's the blue cup. The green cup is on the table. Which one can you see in my hand?|Какого цвета чашка в руке? По-английски.|blue
+Let's take off the wet socks and put on a dry pair. There you go. Nice and warm.|Какие носки надеваем? Одно слово по-английски.|dry
+The little bird couldn't find its nest. It flew past a tall tree and saw the nest on a low branch.|На какой ветке было гнездо? Коротко по-английски.|low branch;a low branch;low
+The bunny wanted an apple. It looked in the basket, but there was only a pear inside.|Что лежало в корзине? По-английски.|pear;a pear
+The first appointment is tomorrow at ten. If you need the afternoon, I can offer three thirty.|Какое время предложили на послеобеденный слот?|15:30;3:30;03:30
+The printer starts, but it stops halfway through the page. I've already changed the ink cartridge.|Что уже заменили? По-английски.|ink cartridge;the ink cartridge;cartridge
+I'm afraid Thursday won't work. Can we move it to Monday morning instead?|На какой день хотят перенести запись? По-английски.|monday;on monday
+Your appointment starts at nine twenty. Please be here fifteen minutes before it begins.|Во сколько надо прийти?|09:05;9:05
+I look after our product reports. My teammate tracks traffic, so I mainly focus on orders and refunds.|Что отслеживает коллега? По-английски.|traffic
+Every Monday I check the weekend totals. On Friday, I send the weekly summary to finance.|В какой день отправляется отчёт? По-английски.|friday;on friday
+I checked mobile sales yesterday. Today I'm working on the refunds report. I'll send it before lunch.|Какой отчёт готовят сегодня? По-английски.|refunds report;the refunds report;refund report
+The numbers are ready, but I can't publish the dashboard yet. I'm waiting for someone to approve the new definition.|Чего не хватает, чтобы опубликовать дашборд? Одно слово по-английски.|approval;permission
+The small version comes in black and grey. The large version is only available in grey.|Какой цвет доступен у обеих версий? По-английски.|grey;gray
+Email brought fewer visitors than paid search, but those visitors were twice as likely to buy.|У какого источника выше конверсия? По-английски.|email
+The return rate rose from two percent to five percent. That's a rise of three percentage points.|На сколько процентных пунктов выросла доля возвратов?|3;three
+We received more orders, but revenue stayed the same because customers spent less per order.|Что не изменилось? По-английски.|revenue
+Please include orders paid this month, even if they shipped later. Leave unpaid orders out for now.|Какие заказы исключаем? По-английски.|unpaid orders;unpaid
+The inventory file loads correctly. The issue is that the product IDs don't match the sales table.|Какое поле не совпадает? По-английски.|product ids;the product ids
+Start with the three largest stores. If the error appears there too, we'll check the rest of the stores tomorrow.|Сколько магазинов проверяем сначала?|3;three
+We'll keep the old dashboard live until Friday. The new one goes live on Monday after a final check.|В какой день запускают новый дашборд? По-английски.|monday;on monday
+We get stock levels from the warehouse. We get product names from the catalogue. Both files include the product ID.|По какому полю можно объединить файлы? По-английски.|product id;the product id
+The job reads three files, removes rows with missing IDs, and sends a summary to the team. It runs before breakfast.|Что удаляет джоб? Коротко по-английски.|rows with missing ids;missing ids;rows without ids
+The model was tested on a small set of new products, so we don't know how well it works across the whole catalogue.|На каких товарах тестировали? По-английски.|new products;on new products
+For this experiment, we removed cancelled orders before creating labels. Then we split the data by date rather than randomly.|Как разделили данные? По-английски.|by date;date
+I build tools to make sales reports easier to check. Recently I wrote a Python script that flags unusual changes in conversion.|Что скрипт помечает? По-английски.|unusual changes in conversion;changes in conversion;unusual changes
+Refund requests kept rising. I read the customer comments and found that the instructions on the product page were unclear.|Где были непонятные инструкции? По-английски.|product page;the product page;on the product page
+I pulled data for the wrong month. I fixed the date filter, reran the report, and added a test for the reporting period.|Что именно исправили? По-английски.|date filter;the date filter
+We can buy more traffic or improve checkout. Tell me which option you'd explore first if we had no extra advertising budget.|Какого бюджета нет? По-английски.|advertising budget;extra advertising budget
+Could you send the revised deck by Wednesday afternoon? Please include a separate slide with the main risks.|Что нужно вынести на отдельный слайд? По-английски.|risks;main risks;the main risks
+For now, we only need sales for the last quarter. We can add returns and historical trends in the next release.|Какой период нужен сейчас? По-английски.|last quarter;the last quarter
+The payment bug affects every order on mobile. The new chart would be useful, but we can wait another week for it.|На каком устройстве проблема с оплатой? По-английски.|mobile;on mobile
+I understand why you'd like to launch today. I'd prefer to wait until we know the new rate matches the finance report.|С чем хотят сверить показатель? По-английски.|finance report;the finance report
+Passengers for flight six zero eight, boarding has moved to gate D fourteen. The boarding time is unchanged.|Укажи новый выход.|d14;d 14;gate d14
+Imagine you want to predict tomorrow's orders. Before training a model, compare it against a simple forecast based on the last seven days.|Сколько дней берёт простой прогноз?|7;seven
+Mobile accounted for most of the growth. The desktop rate stayed flat, and tablet traffic was too small for a reliable estimate.|Для какого устройства слишком мало трафика? По-английски.|tablet;tablets
+The average rose after we added a large store. If we only compare the original stores, there is almost no change.|Что добавили? По-английски.|a large store;large store
+Your room key will be ready in twenty minutes. You can leave your bags at reception and come back this afternoon.|Через сколько минут будет ключ?|20;twenty
+The number of orders is higher this month, but profit isn't. More customers used free shipping, and the extra costs outweighed the additional sales.|Что чаще использовали клиенты? По-английски.|free shipping
+The report covers the first two weeks of April. We have figures for every day except the sixth and the seventh.|Введи номера двух пропущенных дней через запятую.|6,7;6, 7
+The trial applies to orders above seventy-five dollars. Check margin per order and overall profit before deciding whether to keep it.|Какой порог у теста? Введи число.|75;75.00;$75

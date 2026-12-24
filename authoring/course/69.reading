@@ -1,0 +1,9 @@
+﻿### Abstract — аннотация
+
+We studied whether a small model could identify late deliveries. We trained it on earlier orders and tested it on 100 later orders from one shop. Twenty deliveries were late. The model flagged 30 orders, including 12 of the late deliveries. A simple baseline predicted that all deliveries would arrive on time. The model found more late deliveries but made more errors overall. We need tests in other shops before drawing wider conclusions.
+
+**Перевод для второго чтения**
+
+Мы изучили, может ли небольшая модель выявлять задержки доставки. Мы обучили её на более ранних заказах и проверили на 100 более поздних заказах одного магазина. Двадцать доставок опоздали. Модель отметила 30 заказов, в том числе 12 из опоздавших. Простое правило для сравнения предсказывало, что все доставки будут вовремя. Модель нашла больше опозданий, но в целом сделала больше ошибок. Прежде чем делать более широкие выводы, нужна проверка в других магазинах.
+
+Это учебный текст с условными данными. Для первого прохода прикрой перевод. Выпиши четыре числа вместе с тем, что они считают.

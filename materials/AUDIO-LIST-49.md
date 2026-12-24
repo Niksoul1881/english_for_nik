@@ -1,0 +1,41 @@
+| Файл | Текст | Раздел |
+|---|---|---|
+| 49-word-01.mp3 | airport. We’re at the airport. | Словарь |
+| 49-word-02.mp3 | flight. My flight is late. | Словарь |
+| 49-word-03.mp3 | gate. Where is the gate? | Словарь |
+| 49-word-04.mp3 | ticket. Here’s my ticket. | Словарь |
+| 49-word-05.mp3 | passport. Is this your passport? | Словарь |
+| 49-word-06.mp3 | luggage. Can I leave my luggage at the hotel? | Словарь |
+| 49-word-07.mp3 | suitcase. I have one suitcase. | Словарь |
+| 49-word-08.mp3 | hotel. Is the hotel near here? | Словарь |
+| 49-word-09.mp3 | room. The hotel room is on the first floor. | Словарь |
+| 49-word-10.mp3 | booking. I have a booking. | Словарь |
+| 49-word-11.mp3 | reservation. Can I change my reservation? | Словарь |
+| 49-word-12.mp3 | key. Can I get a key? | Словарь |
+| 49-word-13.mp3 | reception. Please ask at reception. | Словарь |
+| 49-word-14.mp3 | late. We’ll arrive late. | Словарь |
+| 49-word-15.mp3 | cancel. I don’t want to cancel. | Словарь |
+| 49-word-16.mp3 | change. Can we change the date? | Словарь |
+| 49-word-17.mp3 | help. Could you help me, please? | Словарь |
+| 49-example-01.mp3 | Our flight leaves at ten. | Глава 1 |
+| 49-example-02.mp3 | We need gate eight. | Глава 1 |
+| 49-example-03.mp3 | The gate has changed from six to nine. | Глава 2 |
+| 49-example-04.mp3 | The flight is delayed, not cancelled. | Глава 2 |
+| 49-example-05.mp3 | I can’t find my luggage. | Глава 3 |
+| 49-example-06.mp3 | I’m looking for two black suitcases. | Глава 3 |
+| 49-example-07.mp3 | My flight is delayed. I’ll arrive around ten in the evening. | Глава 4 |
+| 49-example-08.mp3 | Can I check in late? | Глава 4 |
+| 49-example-09.mp3 | My room key doesn’t work. | Глава 5 |
+| 49-example-10.mp3 | Could I have another key, please? | Глава 5 |
+| 49-listen-1.mp3 | Please go to gate twelve. | Слух |
+| 49-listen-2.mp3 | The flight leaves at seven in the morning. | Слух |
+| 49-listen-3.mp3 | Your flight is delayed by two hours. | Слух |
+| 49-listen-4.mp3 | I’m looking for a red suitcase. | Слух |
+| 49-listen-5.mp3 | The hotel is next to the station. | Слух |
+| 49-listen-6.mp3 | Your room will be ready at three. | Слух |
+| 49-listen-7.mp3 | Please leave the key at reception. | Слух |
+| 49-listen-8.mp3 | Hello, I have a reservation for tonight. My flight is delayed. What time do you think you’ll arrive? Around eleven this evening. Can I still check in? Yes, please come to reception. Can I get the key there? Yes, the key will be at the front desk. Thank you. | Слух |
+| 49-model-01.mp3 | My flight is delayed. I’ll arrive around nine this evening. | Письмо и речь |
+| 49-model-02.mp3 | I’d like to change the date of my booking, not cancel it. | Письмо и речь |
+| 49-model-03.mp3 | Where is gate five? What time does the flight leave? | Письмо и речь |
+| 49-model-04.mp3 | I can’t find my small blue suitcase. Could you help me? | Письмо и речь |

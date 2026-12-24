@@ -1,0 +1,463 @@
+[
+  {
+    "id": "q-0001-001",
+    "type": "translate",
+    "unlock_lesson": 1,
+    "prompt_ru": "cat",
+    "answer_tokens": [],
+    "distractors": [],
+    "accepted_variants": [],
+    "options": [
+      "шляпа",
+      "кошка",
+      "овца",
+      "торт"
+    ],
+    "correct_option": 1,
+    "audio_file": "",
+    "explanation_ru": "Cat — кошка. В середине короткий открытый гласный.",
+    "error_type": "vocab",
+    "tags": [
+      "v3-cat"
+    ]
+  },
+  {
+    "id": "q-0001-002",
+    "type": "translate",
+    "unlock_lesson": 1,
+    "prompt_ru": "dog",
+    "answer_tokens": [],
+    "distractors": [],
+    "accepted_variants": [],
+    "options": [
+      "собака",
+      "кошка",
+      "корабль",
+      "овца"
+    ],
+    "correct_option": 0,
+    "audio_file": "",
+    "explanation_ru": "Dog — собака.",
+    "error_type": "vocab",
+    "tags": [
+      "v3-dog"
+    ]
+  },
+  {
+    "id": "q-0001-003",
+    "type": "translate",
+    "unlock_lesson": 1,
+    "prompt_ru": "cake",
+    "answer_tokens": [],
+    "distractors": [],
+    "accepted_variants": [],
+    "options": [
+      "шляпа",
+      "кошка",
+      "торт",
+      "корабль"
+    ],
+    "correct_option": 2,
+    "audio_file": "",
+    "explanation_ru": "Cake — торт. В середине слышится звук как в названии буквы A.",
+    "error_type": "vocab",
+    "tags": [
+      "v3-cake"
+    ]
+  },
+  {
+    "id": "q-0001-004",
+    "type": "translate",
+    "unlock_lesson": 1,
+    "prompt_ru": "hat",
+    "answer_tokens": [],
+    "distractors": [],
+    "accepted_variants": [],
+    "options": [
+      "собака",
+      "торт",
+      "овца",
+      "шляпа"
+    ],
+    "correct_option": 3,
+    "audio_file": "",
+    "explanation_ru": "Hat — шляпа.",
+    "error_type": "vocab",
+    "tags": [
+      "v3-hat"
+    ]
+  },
+  {
+    "id": "q-0001-005",
+    "type": "translate",
+    "unlock_lesson": 1,
+    "prompt_ru": "ship",
+    "answer_tokens": [],
+    "distractors": [],
+    "accepted_variants": [],
+    "options": [
+      "кошка",
+      "корабль",
+      "овца",
+      "собака"
+    ],
+    "correct_option": 1,
+    "audio_file": "",
+    "explanation_ru": "Ship — корабль. В sheep гласный дольше.",
+    "error_type": "vocab",
+    "tags": [
+      "v3-ship"
+    ]
+  },
+  {
+    "id": "q-0001-006",
+    "type": "translate",
+    "unlock_lesson": 1,
+    "prompt_ru": "sheep",
+    "answer_tokens": [],
+    "distractors": [],
+    "accepted_variants": [],
+    "options": [
+      "шляпа",
+      "корабль",
+      "торт",
+      "овца"
+    ],
+    "correct_option": 3,
+    "audio_file": "",
+    "explanation_ru": "Sheep — овца. Две e обозначают один долгий гласный.",
+    "error_type": "vocab",
+    "tags": [
+      "v3-sheep"
+    ]
+  },
+  {
+    "id": "q-0001-007",
+    "type": "listen",
+    "unlock_lesson": 1,
+    "prompt_ru": "Послушай и выбери, что прозвучало.",
+    "answer_tokens": [],
+    "distractors": [],
+    "accepted_variants": [],
+    "options": [
+      "sheep",
+      "cat",
+      "ship",
+      "hat"
+    ],
+    "correct_option": 2,
+    "audio_file": "audio/lesson01-v3-word-ship.mp3",
+    "explanation_ru": "Прозвучало ship, с более коротким гласным.",
+    "error_type": "listening",
+    "tags": [
+      "v3-ship"
+    ]
+  },
+  {
+    "id": "q-0001-008",
+    "type": "listen",
+    "unlock_lesson": 1,
+    "prompt_ru": "Послушай и выбери, что прозвучало.",
+    "answer_tokens": [],
+    "distractors": [],
+    "accepted_variants": [],
+    "options": [
+      "cake",
+      "cat",
+      "dog",
+      "ship"
+    ],
+    "correct_option": 0,
+    "audio_file": "audio/lesson01-v3-word-cake.mp3",
+    "explanation_ru": "Прозвучало cake. Слышен тот же гласный, что в названии A.",
+    "error_type": "listening",
+    "tags": [
+      "v3-cake"
+    ]
+  },
+  {
+    "id": "q-0002-001",
+    "type": "build",
+    "unlock_lesson": 2,
+    "prompt_ru": "Я Саша.",
+    "answer_tokens": [
+      "I",
+      "am",
+      "Sasha"
+    ],
+    "distractors": [
+      "are",
+      "you"
+    ],
+    "accepted_variants": [],
+    "options": [],
+    "correct_option": null,
+    "audio_file": "",
+    "explanation_ru": "После I в этой фразе нужно am.",
+    "error_type": "grammar",
+    "tags": [
+      "lesson-02-word-02",
+      "intro"
+    ]
+  },
+  {
+    "id": "q-0002-002",
+    "type": "build",
+    "unlock_lesson": 2,
+    "prompt_ru": "Меня зовут Илья.",
+    "answer_tokens": [
+      "My",
+      "name",
+      "is",
+      "Ilya"
+    ],
+    "distractors": [
+      "am",
+      "you"
+    ],
+    "accepted_variants": [],
+    "options": [],
+    "correct_option": null,
+    "audio_file": "",
+    "explanation_ru": "Сначала My name, потом is и имя.",
+    "error_type": "grammar",
+    "tags": [
+      "lesson-02-word-06",
+      "intro"
+    ]
+  },
+  {
+    "id": "q-0002-003",
+    "type": "build",
+    "unlock_lesson": 2,
+    "prompt_ru": "Я аналитик. Используй полную форму.",
+    "answer_tokens": [
+      "I",
+      "am",
+      "an",
+      "analyst"
+    ],
+    "distractors": [
+      "a",
+      "are"
+    ],
+    "accepted_variants": [],
+    "options": [],
+    "correct_option": null,
+    "audio_file": "",
+    "explanation_ru": "В полной форме нужно I am. Перед гласным в analyst — an.",
+    "error_type": "grammar",
+    "tags": [
+      "lesson-02-word-10",
+      "intro"
+    ]
+  },
+  {
+    "id": "q-0002-004",
+    "type": "build",
+    "unlock_lesson": 2,
+    "prompt_ru": "Вы преподаватель.",
+    "answer_tokens": [
+      "You",
+      "are",
+      "a",
+      "teacher"
+    ],
+    "distractors": [
+      "am",
+      "an"
+    ],
+    "accepted_variants": [],
+    "options": [],
+    "correct_option": null,
+    "audio_file": "",
+    "explanation_ru": "После You ставим are, перед teacher — a.",
+    "error_type": "grammar",
+    "tags": [
+      "lesson-02-word-14",
+      "intro"
+    ]
+  },
+  {
+    "id": "q-0002-005",
+    "type": "build",
+    "unlock_lesson": 2,
+    "prompt_ru": "Я Лена. Используй сокращение.",
+    "answer_tokens": [
+      "I’m",
+      "Lena"
+    ],
+    "distractors": [
+      "You’re",
+      "is"
+    ],
+    "accepted_variants": [],
+    "options": [],
+    "correct_option": null,
+    "audio_file": "",
+    "explanation_ru": "I’m — сокращение I am. После него сразу имя.",
+    "error_type": "grammar",
+    "tags": [
+      "lesson-02-word-02",
+      "intro"
+    ]
+  },
+  {
+    "id": "q-0002-006",
+    "type": "build",
+    "unlock_lesson": 2,
+    "prompt_ru": "Я родитель. Используй полную форму.",
+    "answer_tokens": [
+      "I",
+      "am",
+      "a",
+      "parent"
+    ],
+    "distractors": [
+      "are",
+      "an"
+    ],
+    "accepted_variants": [],
+    "options": [],
+    "correct_option": null,
+    "audio_file": "",
+    "explanation_ru": "В полной форме I am; parent начинается с согласного звука.",
+    "error_type": "grammar",
+    "tags": [
+      "lesson-02-word-15",
+      "intro"
+    ]
+  },
+  {
+    "id": "q-0002-007",
+    "type": "cloze",
+    "unlock_lesson": 2,
+    "prompt_ru": "My name ___ Rita.",
+    "answer_tokens": [],
+    "distractors": [],
+    "accepted_variants": [],
+    "options": [
+      "are",
+      "is",
+      "am"
+    ],
+    "correct_option": 1,
+    "audio_file": "",
+    "explanation_ru": "После My name ставим is.",
+    "error_type": "grammar",
+    "tags": [
+      "lesson-02-word-07",
+      "intro"
+    ]
+  },
+  {
+    "id": "q-0002-008",
+    "type": "cloze",
+    "unlock_lesson": 2,
+    "prompt_ru": "I am ___ engineer.",
+    "answer_tokens": [],
+    "distractors": [],
+    "accepted_variants": [],
+    "options": [
+      "a",
+      "an",
+      "is"
+    ],
+    "correct_option": 1,
+    "audio_file": "",
+    "explanation_ru": "Engineer начинается с гласного звука, поэтому an.",
+    "error_type": "grammar",
+    "tags": [
+      "lesson-02-word-18",
+      "intro"
+    ]
+  },
+  {
+    "id": "q-0002-009",
+    "type": "cloze",
+    "unlock_lesson": 2,
+    "prompt_ru": "You ___ Maya.",
+    "answer_tokens": [],
+    "distractors": [],
+    "accepted_variants": [],
+    "options": [
+      "is",
+      "am",
+      "are"
+    ],
+    "correct_option": 2,
+    "audio_file": "",
+    "explanation_ru": "You составляет пару с are.",
+    "error_type": "grammar",
+    "tags": [
+      "lesson-02-word-04",
+      "intro"
+    ]
+  },
+  {
+    "id": "q-0002-010",
+    "type": "translate",
+    "unlock_lesson": 2,
+    "prompt_ru": "I’m a developer.",
+    "answer_tokens": [],
+    "distractors": [],
+    "accepted_variants": [],
+    "options": [
+      "Я аналитик.",
+      "Я инженер.",
+      "Я разработчик.",
+      "Я студент."
+    ],
+    "correct_option": 2,
+    "audio_file": "",
+    "explanation_ru": "Developer — разработчик, I’m означает «я» в представлении.",
+    "error_type": "vocab",
+    "tags": [
+      "lesson-02-word-12"
+    ]
+  },
+  {
+    "id": "q-0002-011",
+    "type": "listen",
+    "unlock_lesson": 2,
+    "prompt_ru": "Послушай и выбери, что прозвучало.",
+    "answer_tokens": [],
+    "distractors": [],
+    "accepted_variants": [],
+    "options": [
+      "Меня зовут Лили.",
+      "Меня зовут Ана.",
+      "Меня зовут Рита.",
+      "Меня зовут Ева."
+    ],
+    "correct_option": 0,
+    "audio_file": "audio/02-listen-1.mp3",
+    "explanation_ru": "После My name is прозвучало Lily.",
+    "error_type": "listening",
+    "tags": [
+      "lesson-02-word-06"
+    ]
+  },
+  {
+    "id": "q-0002-012",
+    "type": "listen",
+    "unlock_lesson": 2,
+    "prompt_ru": "Послушай и выбери, что прозвучало.",
+    "answer_tokens": [],
+    "distractors": [],
+    "accepted_variants": [],
+    "options": [
+      "Джо, разработчик",
+      "Джо, инженер",
+      "Ана, преподаватель",
+      "Илья, аналитик"
+    ],
+    "correct_option": 1,
+    "audio_file": "audio/02-listen-3.mp3",
+    "explanation_ru": "Слышно Joe и an engineer.",
+    "error_type": "listening",
+    "tags": [
+      "lesson-02-word-11"
+    ]
+  }
+]

@@ -1,0 +1,27 @@
+### Два текста для чтения
+
+Сначала прочитай английские абзацы. Найди причину изменения процесса и настройку, без которой не получишь полную неделю. Переводы ниже можно прикрыть. Это авторские тексты об учебном магазине и его программе. Новые обороты даны для узнавания, пока без разбора.
+
+**A. A small change to the weekly report**
+
+Every Monday, a small online shop prepared a list of products for its sales team. The list showed the price of each product and the number of orders. The team used it to plan the week.
+
+One Monday, two products were missing. The analyst checked the shop and found both products there. They had no orders that week. The report only included products with at least one order.
+
+The team added a second table for products with no orders. Now the sales team can see which products need attention, even when nobody buys them.
+
+**B. Export a product list**
+
+Open Products and choose Export. Select the dates first. By default, the tool uses the last five days. To export a full week, select seven days.
+
+Choose Include products with no orders if you need the complete list. Select Save. The tool creates one file for each shop. Note that the limit is 500 products per file.
+
+**Перевод А. Небольшое изменение в еженедельном отчёте.** Каждый понедельник небольшой интернет-магазин готовил список товаров для отдела продаж. В нём были цена каждого товара и количество заказов. По списку планировали неделю.
+
+Однажды в понедельник не хватало двух товаров. Аналитик проверил магазин и нашёл оба. За неделю на них не было заказов. В отчёт попадали только товары хотя бы с одним заказом.
+
+Команда добавила вторую таблицу для товаров без заказов. Теперь отдел продаж видит, каким товарам стоит уделить внимание, даже когда их никто не покупает.
+
+**Перевод Б. Экспорт списка товаров.** Открой раздел «Товары» и выбери «Экспорт». Сначала выбери даты. По умолчанию программа берёт последние пять дней. Для полной недели выбери семь дней.
+
+Если нужен полный список, включи «Добавить товары без заказов». Нажми «Сохранить». Программа создаёт отдельный файл для каждого магазина. Обрати внимание на ограничение в 500 товаров в одном файле.

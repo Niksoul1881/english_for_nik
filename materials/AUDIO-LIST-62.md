@@ -1,0 +1,41 @@
+| Файл | Текст | Раздел |
+|---|---|---|
+| 62-word-01.mp3 | case. Let’s discuss this case. | Словарь |
+| 62-word-02.mp3 | situation. Describe the situation. | Словарь |
+| 62-word-03.mp3 | challenge. What was the challenge? | Словарь |
+| 62-word-04.mp3 | target. We set a target. | Словарь |
+| 62-word-05.mp3 | customer. The customer called. | Словарь |
+| 62-word-06.mp3 | order. The order was late. | Словарь |
+| 62-word-07.mp3 | delay. There was a delay. | Словарь |
+| 62-word-08.mp3 | investigate. We need to investigate. | Словарь |
+| 62-word-09.mp3 | cause. What was the cause? | Словарь |
+| 62-word-10.mp3 | action. We took action. | Словарь |
+| 62-word-11.mp3 | solution. We found a solution. | Словарь |
+| 62-word-12.mp3 | measure. How do you measure success? | Словарь |
+| 62-word-13.mp3 | outcome. What was the outcome? | Словарь |
+| 62-word-14.mp3 | compare. Let’s compare the dates. | Словарь |
+| 62-word-15.mp3 | before. We met before lunch. | Словарь |
+| 62-word-16.mp3 | after. Call after lunch. | Словарь |
+| 62-word-17.mp3 | lesson. I learnt a lesson. | Словарь |
+| 62-example-01.mp3 | There was a problem with dispatch. | Глава 1 |
+| 62-example-02.mp3 | Twelve orders were late. | Глава 1 |
+| 62-example-03.mp3 | My task was to find the delay. | Глава 2 |
+| 62-example-04.mp3 | I needed to check the times. | Глава 2 |
+| 62-example-05.mp3 | I compared payment times with dispatch times. | Глава 3 |
+| 62-example-06.mp3 | The team moved the packing time forward. | Глава 3 |
+| 62-example-07.mp3 | The number fell from twelve to eight. | Глава 4 |
+| 62-example-08.mp3 | It fell by four. | Глава 4 |
+| 62-example-09.mp3 | The new schedule may have helped. | Глава 5 |
+| 62-example-10.mp3 | I’d check another week. | Глава 5 |
+| 62-listen-1.mp3 | The shop received fifty orders. | Слух |
+| 62-listen-2.mp3 | The delay lasted three hours. | Слух |
+| 62-listen-3.mp3 | We checked the morning orders first. | Слух |
+| 62-listen-4.mp3 | I spoke to the driver. | Слух |
+| 62-listen-5.mp3 | The total fell to seven. | Слух |
+| 62-listen-6.mp3 | We started the test on Tuesday. | Слух |
+| 62-listen-7.mp3 | Our target was five minutes. | Слух |
+| 62-listen-8.mp3 | What happened at the shop? We had twenty late orders in April. What did you do? I checked the delivery dates and showed the team a list of problems. How many orders were late in June? We checked the final report and found eleven. | Слух |
+| 62-model-01.mp3 | My task was to check evening orders. | Письмо и речь |
+| 62-model-02.mp3 | Eight orders were late in the second week. We only checked two weeks. | Письмо и речь |
+| 62-model-03.mp3 | I checked the times. The team changed the schedule. | Письмо и речь |
+| 62-model-04.mp3 | We had four fewer late orders. Let’s check next week too. | Письмо и речь |

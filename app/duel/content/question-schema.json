@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "field-word-duel-v1",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "type",
+      "unlock_lesson",
+      "prompt_ru",
+      "answer_tokens",
+      "distractors",
+      "accepted_variants",
+      "options",
+      "correct_option",
+      "audio_file",
+      "explanation_ru",
+      "error_type",
+      "tags"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "type": {
+        "enum": [
+          "build",
+          "translate",
+          "cloze",
+          "listen"
+        ]
+      },
+      "unlock_lesson": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "prompt_ru": {
+        "type": "string"
+      },
+      "answer_tokens": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "distractors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "accepted_variants": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "options": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "correct_option": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0
+      },
+      "audio_file": {
+        "type": "string"
+      },
+      "explanation_ru": {
+        "type": "string"
+      },
+      "error_type": {
+        "enum": [
+          "grammar",
+          "listening",
+          "vocab",
+          "spelling"
+        ]
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

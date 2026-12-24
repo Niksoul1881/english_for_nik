@@ -1,0 +1,89 @@
+# Тема | Уровень | Английский | Русский | Скажи сам
+С дочкой|A1|Good morning, little one.|Доброе утро, малышка.|Поздоровайся и назови её по имени.
+С дочкой|A1|I'm right here.|Я рядом.|Скажи это тихо и медленно.
+С дочкой|A1|Here are your socks.|Вот твои носочки.|Замени socks на hat.
+С дочкой|A1|One foot, then the other.|Одна ножка, потом другая.|Покажи обе ножки по очереди.
+С дочкой|A1|Look at the light.|Посмотри на свет.|Замени light на ball.
+С дочкой|A1|The blanket is soft.|Одеяло мягкое.|Опиши цвет одеяла.
+С дочкой|A1|It's time for a nap.|Пора немного поспать.|Скажи, что пора гулять.
+С дочкой|A1|I love you.|Я тебя люблю.|Скажи фразу своим обычным голосом.
+С дочкой|A2|Let's put on your little hat.|Давай наденем твою шапочку.|Замени hat на socks, убери your little перед socks не нужно.
+С дочкой|A2|Can you hear the rain outside?|Слышишь дождь за окном?|Спроси про другой звук.
+С дочкой|A2|The ball rolled under the chair.|Мяч закатился под стул.|Скажи, где сейчас мяч.
+С дочкой|A2|I'll read you one more page.|Я прочитаю тебе ещё одну страницу.|Скажи, что прочитаешь ещё одну историю.
+С дочкой|A2|First one sleeve, then the other.|Сначала один рукав, потом другой.|Назови следующие два действия.
+С дочкой|A2|There goes the bus. Can you see it?|Вот едет автобус. Видишь его?|Подставь машину или поезд.
+С дочкой|B1|The little fox followed the butterfly until it landed on a flower.|Лисёнок шёл за бабочкой, пока она не села на цветок.|Перескажи мысль двумя короткими фразами.
+С дочкой|B1|The bear thought he'd lost his hat, but it was on his head all along.|Медвежонок думал, что потерял шляпу, а она всё время была у него на голове.|Придумай похожую историю с другим предметом.
+E-commerce|A1|I work with sales data.|Я работаю с данными о продажах.|Назови другой тип данных.
+E-commerce|A1|Sales are up today.|Сегодня продажи выросли.|Скажи, что заказы снизились.
+E-commerce|A1|The order is on its way.|Заказ в пути.|Скажи, что заказ уже доставлен.
+E-commerce|A1|This item is out of stock.|Этого товара нет в наличии.|Скажи, что он снова в наличии.
+E-commerce|A1|The customer wants a refund.|Клиент хочет вернуть деньги.|Скажи, что клиент хочет заменить товар.
+E-commerce|A1|Can you send me the report?|Можешь отправить мне отчёт?|Попроси отправить файл.
+E-commerce|A2|We sold fewer units, but revenue stayed flat.|Мы продали меньше единиц, но выручка не изменилась.|Сравни две метрики своими словами.
+E-commerce|A2|Returns were higher than last week.|Возвратов было больше, чем на прошлой неделе.|Скажи то же про затраты на рекламу.
+E-commerce|A2|Most customers paid by card.|Большинство клиентов платили картой.|Скажи, чем платили остальные.
+E-commerce|A2|The discount ended on Friday.|Скидка закончилась в пятницу.|Укажи новый день окончания.
+E-commerce|A2|We need to update the product page.|Нужно обновить страницу товара.|Добавь, что именно нужно заменить.
+E-commerce|A2|Is shipping included in the price?|Доставка входит в цену?|Сформулируй вопрос про налоги.
+E-commerce|B1|Revenue grew faster than orders because customers spent more per purchase.|Выручка росла быстрее числа заказов, потому что покупатели тратили больше за покупку.|Объясни то же, поменяв причину.
+E-commerce|B1|The increase in returns was concentrated in two product categories.|Рост возвратов пришёлся главным образом на две категории.|Назови категорию и предложи проверку.
+E-commerce|B1|We should separate new customers from returning customers before comparing conversion rates.|Перед сравнением конверсии нужно разделить новых и вернувшихся покупателей.|Объясни, почему имеет смысл делить на сегменты.
+E-commerce|B1|The campaign brought in traffic, but it didn't pay for itself.|Кампания привлекла трафик, но не окупилась.|Скажи, какую метрику проверишь.
+E-commerce|B2|The apparent uplift disappears when we exclude the promotion period, so I wouldn't treat it as a lasting change.|Видимый прирост исчезает, если исключить промопериод, поэтому я бы не считал его устойчивым.|Отдели наблюдение от вывода.
+E-commerce|B2|We can improve the conversion rate and still lose money if the extra orders come with lower margins.|Конверсия может улучшиться, а прибыль снизиться, если у дополнительных заказов ниже маржа.|Приведи маленький числовой пример.
+Аналитика|A1|Here is the latest chart.|Вот последний график.|Покажи график и назови его тему.
+Аналитика|A1|The total looks wrong.|Итог выглядит неверным.|Уточни, какой итог.
+Аналитика|A1|What does this number mean?|Что означает эта цифра?|Задай вопрос про процент.
+Аналитика|A1|I need more data.|Мне нужно больше данных.|Назови, каких именно.
+Аналитика|A2|Can we compare it with the same day last week?|Можем сравнить с тем же днём прошлой недели?|Предложи другой период сравнения.
+Аналитика|A2|The rate fell from five percent to four percent.|Показатель упал с пяти процентов до четырёх.|Скажи, на сколько процентных пунктов.
+Аналитика|A2|The chart shows orders by device.|График показывает заказы по устройствам.|Опиши другой разрез.
+Аналитика|A2|The report doesn't include cancelled orders.|Отчёт не включает отменённые заказы.|Назови ещё одно исключение.
+Аналитика|B1|The change is visible on mobile, but the desktop rate barely moved.|Изменение видно на мобильных, а десктопный показатель почти не сдвинулся.|Скажи, какой сегмент стоит проверить первым.
+Аналитика|B1|The data suggests a pattern, but it doesn't tell us what caused it.|Данные показывают закономерность, но не объясняют причину.|Назови одну гипотезу и как её проверишь.
+Аналитика|B1|This figure is provisional because two days of data are missing.|Цифра предварительная, потому что не хватает данных за два дня.|Дай предупредительную оговорку к своему отчёту.
+Аналитика|B1|The monthly average hides a sharp drop in the last week.|Среднее за месяц скрывает резкое падение в последнюю неделю.|Приведи другой пример, где среднее скрывает детали.
+Аналитика|B2|The overall rate rose because the traffic mix changed, even though neither segment improved on its own.|Общий показатель вырос из-за изменения структуры трафика, хотя ни один сегмент сам по себе не улучшился.|Объясни эту мысль двумя простыми предложениями.
+Аналитика|B2|Before we draw a conclusion, I'd check whether this result holds across different time windows.|Прежде чем делать вывод, я бы проверил, повторяется ли результат при разных периодах.|Предложи два периода для проверки.
+Python и ML|A1|The file has three columns.|В файле три столбца.|Назови другое число столбцов.
+Python и ML|A1|This column contains dates.|В этом столбце даты.|Замени dates на prices.
+Python и ML|A1|The script reads a file.|Скрипт читает файл.|Скажи, что скрипт пишет файл.
+Python и ML|A1|The model makes a prediction.|Модель делает прогноз.|Уточни, что прогнозирует модель.
+Python и ML|A2|The function returns a list of order IDs.|Функция возвращает список ID заказов.|Опиши выход своей функции.
+Python и ML|A2|Some rows are missing a customer ID.|В некоторых строках нет ID клиента.|Назови другой пропущенный столбец.
+Python и ML|A2|I added a check for duplicate rows.|Я добавил проверку на дубли строк.|Скажи, какую ещё проверку добавишь.
+Python и ML|A2|The error occurs when the input is empty.|Ошибка возникает, когда входные данные пусты.|Замени причину ошибки.
+Python и ML|B1|The join doubled the row count because the key wasn't unique.|Соединение удвоило число строк, потому что ключ не был уникален.|Скажи, как проверишь ключ.
+Python и ML|B1|We trained on older orders and tested on the most recent ones.|Мы обучили на старых заказах, а проверили на самых свежих.|Объясни, почему разделил данные по времени.
+Python и ML|B1|The baseline is simple enough to explain to the whole team.|Бейзлайн достаточно простой, чтобы объяснить всей команде.|Предложи простой бейзлайн.
+Python и ML|B1|This feature isn't available at prediction time, so we left it out.|Признак недоступен в момент прогноза, поэтому мы его исключили.|Объясни утечку данных без термина leakage.
+Python и ML|B2|The model performs well on historical data, but its accuracy drops when the product mix changes.|Модель хорошо работает на исторических данных, но её точность падает при изменении ассортимента.|Предложи, как заметить такое падение.
+Python и ML|B2|Even if offline metrics improve, we still need to check whether the new ranking helps customers find relevant products.|Даже если офлайн-метрики улучшатся, нужно проверить, помогает ли новое ранжирование находить подходящие товары.|Назови одну пользовательскую метрику.
+Поездки|A1|Where is gate C eight?|Где выход C8?|Спроси про выход B12.
+Поездки|A1|Is this seat taken?|Это место занято?|Спроси про другое место.
+Поездки|A1|I'd like a bottle of water, please.|Бутылку воды, пожалуйста.|Попроси другой напиток.
+Поездки|A1|Could you say that again?|Можешь повторить?|Попроси повторить медленнее.
+Поездки|A1|I have a reservation.|У меня бронь.|Назови вымышленную фамилию.
+Поездки|A1|Can I pay by card?|Можно оплатить картой?|Спроси про оплату наличными.
+Поездки|A2|The gate has changed from B twelve to C eight.|Выход изменился с B12 на C8.|Произнеси оба выхода по памяти.
+Поездки|A2|How long does it take to get to the airport?|Сколько времени нужно, чтобы добраться до аэропорта?|Спроси про вокзал.
+Поездки|A2|Could you write the address down for me?|Можете записать мне адрес?|Попроси записать номер телефона.
+Поездки|A2|My suitcase didn't arrive with the other bags.|Мой чемодан не приехал с остальным багажом.|Опиши цвет и размер чемодана.
+Поездки|A2|The key card isn't working. Could I get a new one?|Карта-ключ не работает. Можно новую?|Назови ещё одну проблему с номером.
+Поездки|A2|Does this train stop at the main station?|Этот поезд останавливается на главном вокзале?|Уточни, куда идет поезд.
+Поездки|B1|I booked a room for two nights, but the confirmation only shows one.|Я забронировал номер на две ночи, но в подтверждении указана одна.|Попроси сверить даты.
+Поездки|B1|If the connection is cancelled, what's the earliest flight you can put me on?|Если стыковочный рейс отменят, на какой самый ранний рейс меня можно пересадить?|Уточни, когда будешь в пункте назначения.
+Поездки|B1|I understand there's a delay. Could you tell me what happens to my checked baggage?|Понимаю, что есть задержка. Что будет с зарегистрированным багажом?|Перескажи вопрос проще.
+Рабочая речь|A1|I'm checking the numbers.|Я проверяю цифры.|Назови, что именно проверяешь.
+Рабочая речь|A1|I don't understand this part.|Я не понимаю эту часть.|Попроси показать пример.
+Рабочая речь|A1|I'll send it today.|Я отправлю это сегодня.|Укажи конкретное время.
+Рабочая речь|A2|Could you show me what you mean?|Можешь показать, что имеешь в виду?|Попроси показать на графике.
+Рабочая речь|A2|I can finish it by Thursday morning.|Я могу закончить к утру четверга.|Предложи свой срок.
+Рабочая речь|A2|Let's check the totals first.|Давай сначала проверим итоги.|Скажи, что проверишь после этого.
+Рабочая речь|B1|I agree with the goal, but I'm not sure this is the quickest way to get there.|Я согласен с целью, но не уверен, что это самый быстрый путь.|Добавь альтернативу одной фразой.
+Рабочая речь|B1|Could we agree on the definition before we compare the numbers?|Можем согласовать определение перед сравнением цифр?|Уточни определение конверсии.
+Рабочая речь|B1|I'll share a short summary once I've verified the figures.|Я отправлю краткий вывод, как только проверю цифры.|Назови, что проверишь.
+Рабочая речь|B2|I'd rather release a smaller update we can verify than include changes we're not ready to support.|Я бы лучше выпустил небольшое обновление, которое можно проверить, чем добавлял изменения, которые не готов поддерживать.|Предложи, что можно оставить на следующий релиз.
+Рабочая речь|B2|Let me separate what we know from what we're assuming, so we can decide what to test next.|Отделю известное от предположений, чтобы выбрать следующую проверку.|Назови одно наблюдение и одно предположение.
