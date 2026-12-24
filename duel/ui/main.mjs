@@ -1,3 +1,4 @@
+import {feedback} from './feedback.mjs'
 import {exchange} from './combat.mjs?v=31'
 export function updateArena(state, enemy) {
   for (const [name,value,max] of [['player',state.playerHp,100],['enemy',state.enemyHp,enemy.hp]]) {
@@ -134,9 +135,7 @@ function next(steps = 1) {
       for(const entry of errors){
         const row=document.createElement('div');row.className='answer-result';
         paragraph(row,entry.item.prompt_ru);
-        paragraph(row,'Твой ответ — '+entry.answer);
-        paragraph(row,'Правильный ответ — '+entry.target);
-        paragraph(row,entry.item.explanation_ru);
+        feedback(row,entry);
         recap.append(row);
       }
       task.append(recap);
@@ -244,10 +243,14 @@ async function respond(item,answer,timeout=false) {
   paragraph(result,correct?(attack?'Соперник −'+damage+' HP':'Удар отражён · урона нет'):(timeout?'Время вышло':attack?'Контрудар':'Удар соперника')+' · Ты −'+damage+' HP','task-label')
   const target=item.type==='build'?item.answer_tokens.join(' '):item.options[item.correct_option];
   const given=timeout?'Время вышло':Array.isArray(answer)?answer.join(' '):item.options[answer];
-  if(!grade.correct)errors.push({item,target,answer:given});
-  paragraph(result,grade.correct?'Верно.':'Правильный ответ — '+target);
-  if(grade.extra)paragraph(result,'Лишнее слово — '+grade.extra);
-  paragraph(result,item.explanation_ru);
+  if(!grade.correct){
+    const entry={item,target,answer:given}
+    errors.push(entry)
+    feedback(result,entry)
+  }else{
+    paragraph(result,'Верно.')
+    paragraph(result,item.explanation_ru)
+  }
   if(item.type==='listen'){
     const text=paragraph(result,transcripts[item.audio_file]||target,'duel-transcript');text.lang='en';
   }
