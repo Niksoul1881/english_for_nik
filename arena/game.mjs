@@ -1,3 +1,4 @@
+const summary=s=>({code:s.code,players:s.players,phase:s.phase,mode:s.mode,levels:s.levels,place:s.place,cup:s.cup})
 const basics=[
  ['I ___ a parent.','am','Я родитель. После I нужна форма am.','is','are','be'],
  ['You ___ a teacher.','are','Ты учитель. С you ставим are.','am','is','be'],
@@ -57,7 +58,7 @@ function endGame(s,winner){
 }
 function settle(s,now){
  const [a,b]=s.answers
- const speed=a.ok&&b.ok&&!['sound','phonetics'].includes(s.mode)&&Math.abs(a.ms-b.ms)>=1000
+ const speed=!s.untimed&&a.ok&&b.ok&&!['sound','phonetics'].includes(s.mode)&&Math.abs(a.ms-b.ms)>=1000
  const win=a.ok!==b.ok?(a.ok?0:1):speed?(a.ms<b.ms?0:1):2
  const lost=1-win
  s.combo=s.combo.map((c,i)=>s.answers[i].ok?c+1:0)
@@ -95,7 +96,7 @@ function viewGame(s,i,now){
  }
  return v
 }
-async function matchAction(db,me,p,now,s,i,write){
+function turn(s,i,p,now,write=false){
  if(p.op==='giveup'&&s.phase!=='done'){
   endGame(s,1-i);write=true
  }
@@ -137,11 +138,5 @@ async function matchAction(db,me,p,now,s,i,write){
    write=true
   }
  }
- if(p.op==='again'&&s.phase==='done'&&!s.cup){
-  await run(db,"UPDATE bouts SET replay=NULL WHERE replay=? AND (phase IN ('closed','done') OR (phase='wait' AND updated<=?))",s.code,now-1800000)
-  const r=room(s.players[0],{level:s.levels[0],mode:s.mode,place:s.place},now)
-  r.players=s.players;r.ids=s.ids;r.levels=s.levels
-  return {value:{goto:await insert(db,r,now,s.code)}}
- }
- return {value:viewGame(s,i,now),write,at:now}
+ return write
 }

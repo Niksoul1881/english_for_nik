@@ -18,7 +18,7 @@ actions.fix=()=>{
 }
 actions.revise=()=>{
  if(!redo.length){
-  panel.innerHTML=title('Повтор закончен','Все ошибки исправлены')+'<p>Следующее повторение появится завтра в разделе «Ошибки».</p>'+btn('home','В зал')
+  panel.innerHTML=title('Повтор закончен','Все ошибки исправлены')+(last.solo?btn('again','Реванш','primary'):'<p>Следующее повторение появится завтра в разделе «Ошибки».</p>')+btn('home','В зал')
   return
  }
  const q=redo[0].question

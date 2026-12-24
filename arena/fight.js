@@ -28,7 +28,7 @@ function clockLabel(s){
 setInterval(()=>{
  if(!code||!last||!$('#clock'))return
  const before=Math.ceil((last.start-last.now-performance.now()+received)/1000)
- $('#clock').textContent=before>0?'Старт через '+before:clockLabel(last)+' с'
+ $('#clock').textContent=last.solo&&last.phase==='break'?'Пауза':before>0?'Старт через '+before:last.untimed?'Без таймера':clockLabel(last)+' с'
 },120)
 function vitals(s){
  $('.vitals').hidden=false
@@ -59,7 +59,7 @@ async function fight(s,n){
  received=performance.now()
  const {i,phase,seq}=s,enemy=1-i
  const k=[code,phase,seq,s.sent,!!s.q,s.ready[i]].join('/')
- if(scene===k)return phase==='done'?0:920
+ if(scene===k)return phase==='done'||s.solo&&phase==='break'?0:920
  scene=k
  sound?.pause()
  document.body.classList.add('live')
@@ -67,9 +67,9 @@ async function fight(s,n){
  suit(s.players[i].kit,s.players[enemy].kit,s.players[i].marks,s.players[enemy].marks)
  arena.dispatchEvent(new CustomEvent('livery',{detail:[s.players[i].crest,s.players[enemy].crest]}))
  $('#brand').innerHTML=phase==='done'?'': '<b id="clock"></b>'
- $('h1').textContent=types[s.mode]
+ $('h1').textContent=s.solo?soloModes[s.mode]:types[s.mode]
  $('#banner').textContent=places[s.place]
- under.innerHTML=phase==='done'?'':btn('giveup','Сдаться')
+ under.innerHTML=phase==='done'?'':(s.solo?'<small>Компьютер · '+esc(s.players[enemy].nick)+' · Урок '+s.levels[0]+'</small>':'')+btn('giveup','Сдаться')
  const l=s.log?.at(-1)
  if(l&&animated!==code+seq){
   animated=code+seq
@@ -78,6 +78,7 @@ async function fight(s,n){
   if(seq===1)vitals({...s,hp:[100,100]})
   const tech=draw?'guard':l.moves[l.win]||(['','','feint','riposte','press'][s.combo[l.win]%5])
   await exchange(arena,{round:seq,tech,kind:draw?'block':won?'attack':l.ok[i]?'hit':'counter',damage:l.damage,heavy:won&&s.combo[i]>=3,lethal:s.phase==='done'&&s.hp.includes(0)},()=>{
+   if(n!==serial)return
    vitals(s)
    if(localStorage.arenaBuzz==='on'&&!draw)try{navigator.vibrate?.(won?18:[28,28,45])}catch{}
   })
@@ -93,20 +94,24 @@ async function fight(s,n){
    const group=mistakes.filter(x=>x.question.type===k)
    return group.length?'<p>'+t+' · ошибок '+group.length+' · −'+group.reduce((v,x)=>v+x.damage,0)+' HP</p>':''
   }).join('')
-  panel.innerHTML=title('Итог · '+(s.delta>0?'+':'')+s.delta+' RP',draw?'Ничья':won?'Победа':'Поражение')+
+  if(s.solo)recordSolo(s)
+  panel.innerHTML=title(s.solo?'Тренировка · '+soloScore(s.tier):'Итог · '+(s.delta>0?'+':'')+s.delta+' RP',draw?'Ничья':won?'Победа':'Поражение')+
    '<p>'+esc(s.players[i].nick)+' · '+s.hp[i]+' HP　/　'+esc(s.players[enemy].nick)+' · '+s.hp[enemy]+' HP</p>'+
    '<p>Верных ответов '+s.log.filter(x=>x.ok[i]).length+' из '+s.log.length+'</p>'+
-   (s.cup?btn('cupView:'+s.cup,'В турнир','primary'):btn('again','Реванш','primary'))+(s.log.length?btn('ghost','Бой с призраком'):'')+btn('study','Повтор ошибок')+btn('home','В зал')+
+   (s.rescueNote?'<p>Последний шанс · '+(s.rescueNote.correct?'верно, +5 HP':'твой ответ «'+esc(s.rescueNote.attempt)+'». Правильно — '+esc(s.rescueNote.answer))+'</p>':'')+
+   (s.cup?btn('cupView:'+s.cup,'В турнир','primary'):btn('again','Реванш','primary'))+
+   (s.solo?btn('solo','Сменить соперника'):(s.log.length?btn('ghost','Бой с призраком'):'')+btn('study','Повтор ошибок')+btn('home','В зал'))+
    loss+(mistakes.length?btn('fix','Исправить ошибки этого боя','primary'):'')+
-   '<h3>Разбор по ходам</h3>'+s.log.map((x,j)=>'<details><summary>'+(j+1)+'　'+esc(x.question.prompt)+'　'+(x.ok[i]?'✓':'×')+'</summary>'+explanation(x)+btn('flag:'+j,'Вопрос неправильный')+'</details>').join('')
+   '<h3>Разбор по ходам</h3>'+s.log.map((x,j)=>'<details'+(s.solo&&j===s.log.length-1?' open':'')+'><summary>'+(j+1)+'　'+esc(x.question.prompt)+'　'+(x.ok[i]?'✓':'×')+'</summary>'+explanation(x)+(s.solo?rivalResult(s,x):btn('flag:'+j,'Вопрос неправильный'))+'</details>').join('')
   return 0
  }
  if(phase==='break'){
-  panel.innerHTML=title(l.win===2?'Без урона':l.win===i?'Соперник −'+l.damage+' HP':'Ты −'+l.damage+' HP',s.rescue!=null?'Последний шанс':l.ok[i]?'Верно':'Разбор')+
+  panel.innerHTML=title(!l.damage?'Без урона':l.win===i?'Соперник −'+l.damage+' HP':'Ты −'+l.damage+' HP',s.rescue!=null?'Последний шанс':l.ok[i]?'Верно':'Разбор')+
    (s.rescue!=null?'<p>Сейчас '+(s.rescue===i?'тебе':'сопернику')+' нужно напечатать слово, чтобы остаться в бою.</p>':'')+
    (l.moves.some(Boolean)?'<p>Ты · '+(moves[l.moves[i]]||'обычный ход')+'<br>Соперник · '+(moves[l.moves[enemy]]||'обычный ход')+'</p>':'')+
-   (s.ready[i]?'<p>Ждём соперника…</p>':btn('next','Дальше','primary'))+explanation(l)+btn('flag:'+(seq-1),'Вопрос неправильный')
-  return 850
+   (s.solo?explanation(l)+rivalResult(s,l)+btn('next','Дальше','primary'):
+    (s.ready[i]?'<p>Ждём соперника…</p>':btn('next','Дальше','primary'))+explanation(l)+btn('flag:'+(seq-1),'Вопрос неправильный'))
+  return s.solo?0:850
  }
  if(s.sent||phase==='save'&&s.rescue!==i){
   panel.innerHTML=title('Ход '+seq,s.sent?'Ответ принят':'Соперник спасается')+'<p>Ждём завершения хода…</p>'
@@ -115,7 +120,7 @@ async function fight(s,n){
  if(!s.q){
   if(innerWidth<941)window.scrollTo(0,0)
   if(seq===1)arena.dispatchEvent(new Event('salute'))
-  panel.innerHTML=title('Оба на арене',phase==='save'?'Последний шанс':'Приготовься')
+  panel.innerHTML=title('Оба на арене',phase==='save'?'Последний шанс':s.rescueNote?.seq===seq-1?'Верно · +5 HP':'Приготовься')
   return Math.min(1200,Math.max(120,s.start-s.now+40))
  }
  const q=s.q
@@ -127,6 +132,7 @@ async function fight(s,n){
  if(q.type!=='text')panel.insertAdjacentHTML('beforeend',tactics(s))
  if(q.audio){sound=new Audio('../audio/'+encodeURIComponent(q.audio)+'.mp3');sound.play().catch(()=>{})}
  if($('#rescue'))$('#rescue').onsubmit=e=>{e.preventDefault();send($('#typed').value)}
+ if(s.untimed)return 0
  return Math.min(1600,Math.max(250,s.end-s.now+60))
 }
 async function send(value){
@@ -141,4 +147,4 @@ actions.listen=()=>sound.play()
 actions.pick=j=>send(last.q.choices[j])
 actions.next=()=>refresh('next',{seq:last.seq})
 actions.giveup=()=>{if(confirm('Засчитать поражение и завершить бой?'))return refresh('giveup')}
-actions.again=()=>refresh('again')
+actions.again=()=>solo?rematch():refresh('again')

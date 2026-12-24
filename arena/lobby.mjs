@@ -1,6 +1,5 @@
 const level=x=>Math.min(70,Math.max(1,Math.trunc(Number(x)||1)))
 const modes=['casual','rank','grammar','words','sound','phonetics','build']
-const summary=s=>({code:s.code,players:s.players,phase:s.phase,mode:s.mode,levels:s.levels,place:s.place,cup:s.cup})
 async function home(db,me,now){
  const list=await rows(db,`SELECT code,a,b,phase,updated,mode,outcome,delta FROM bouts
  WHERE (a=? OR b=?) AND (phase='done' OR updated>?) AND phase!='closed' ORDER BY updated DESC LIMIT 25`,me.id,me.id,now-1800000)
@@ -69,4 +68,14 @@ async function lobby(db,me,p,now){
   if(s.phase==='closed'||s.phase==='wait')return {value:{...summary(s),ready:s.ready,i,now},write,at:now}
   return matchAction(db,me,p,now,s,i,write)
  })
+}
+async function matchAction(db,me,p,now,s,i,write){
+ write=turn(s,i,p,now,write)
+ if(p.op==='again'&&s.phase==='done'&&!s.cup){
+  await run(db,"UPDATE bouts SET replay=NULL WHERE replay=? AND (phase IN ('closed','done') OR (phase='wait' AND updated<=?))",s.code,now-1800000)
+  const r=room(s.players[0],{level:s.levels[0],mode:s.mode,place:s.place},now)
+  r.players=s.players;r.ids=s.ids;r.levels=s.levels
+  return {value:{goto:await insert(db,r,now,s.code)}}
+ }
+ return {value:viewGame(s,i,now),write,at:now}
 }

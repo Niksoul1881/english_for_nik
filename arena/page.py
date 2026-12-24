@@ -8,10 +8,10 @@ page="""<!doctype html>
 <title>Арена · Полевой английский</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../duel/ui/arena.css"><link rel="stylesheet" href="../duel/ui/citadel.css?v=34">
-<link rel="stylesheet" href="court.css?v=37">
-<script type="module" src="court.mjs?v=37"></script></head>
+<link rel="stylesheet" href="court.css?v=38">
+<script type="module" src="court.mjs?v=38"></script></head>
 <body><main id="court">
-<header><a href="../">‹ Курс</a><a href="../duel/">С компьютером</a><button id="user">Мой профиль</button></header>
+<header><a href="../">‹ Курс</a><a id="switch" href="#solo">С компьютером</a><button id="user">Мой профиль</button></header>
 <div id="titles"><div><small>ПОЛЕВОЙ АНГЛИЙСКИЙ　 /　 XV ВЕК</small><h1>Арена</h1></div><div id="brand"></div></div>
 <div id="inbox" hidden aria-live="polite"></div>
 <div class="ring"><div class="view">
@@ -19,5 +19,11 @@ page="""<!doctype html>
 <section id="panel" class="task"><p>Открываем ворота…</p></section></div>
 <div id="toast" role="status" hidden></div></main></body></html>"""
 Path('../app/arena/index.html').write_bytes(page.encode())
-for out,names in [('court.mjs','login.js hall.js fight.js replay.js tournament.js'),('court.css','theme.css match.css')]:
- Path('../app/arena',out).write_bytes(('\n'.join(Path(n).read_text('utf8') for n in names.split() if Path(n).exists())+'\n').encode())
+for out,names in [('court.mjs','login.js hall.js fight.js replay.js tournament.js solo.js'),
+                  ('opponent.mjs','bank.mjs game.mjs extra.mjs formats.mjs ai.mjs'),
+                  ('court.css','theme.css match.css solo.css')]:
+ Path('../app/arena',out).write_bytes(('\n'.join(Path(n).read_text('utf8') for n in names.split())+'\n').encode())
+# Use the course byte-range implementation for saved pronunciation clips.
+sw=Path('../app/sw.js').read_text('utf8')
+media=sw[sw.index('async function media'):sw.index("self.addEventListener('install'")]
+Path('../app/arena/offline.js').write_bytes((media+Path('offline.js').read_text('utf8')).encode())

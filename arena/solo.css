@@ -1,0 +1,35 @@
+#panel .ai-entry,#rivals button{display:flex;align-items:center;text-align:left;gap:12px;padding:12px 14px;min-width:0;margin:0}
+#panel .ai-entry{width:100%;margin-bottom:20px;border-color:#9c7946;background:linear-gradient(115deg,#493522,#262723);color:#ffda98}
+#panel .ai-entry i{font:30px Georgia;margin-left:auto}
+#panel .ai-entry:hover,#rivals button:hover{border-color:#ffe3af}
+.ai-entry span span,#rivals span span{display:block;color:#cad3cd;font:13px/1.5 system-ui;margin-top:3px}
+#rivals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+#rivals button{background:#122124;border:1px solid #526466;color:#f5efdd}
+#rivals button[aria-pressed=true]{border-color:#ffd187;background:linear-gradient(112deg,#503824,#2a2922);box-shadow:inset 0 0 0 1px #ffcf77;color:#ffdc9b}
+#rivals .shield,.ai-entry .shield{height:39px}
+#court #user[hidden]{display:none}
+.solo #under .tray button{margin:0;color:#ffdc9e}
+.solo #switch{margin-left:auto}
+.solo #style{min-height:3.1em;margin:10px 0 14px}
+#panel .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.solo #level:disabled{opacity:.55}
+#panel [data-act=beginSolo]{margin:0;width:100%}
+#court #rule,#court #tip{margin:10px 0 0;color:#bccdcf;font-size:14px}
+.solo-score,.solo.live #under{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.solo-score{margin:0 0 12px;color:#99b9b7;font-size:14px}
+.solo-score b{color:#ffd699;font-size:16px}
+.versus{color:#bcd1d0;line-height:1.55;font-size:15px;margin-top:14px}
+@media(max-width:600px){
+ #rivals button,#panel .ai-entry{padding:9px;gap:8px}
+ #rivals button{font-size:15px}
+ #rivals .shield{height:29px}
+ .solo #titles small{display:none}
+ .solo #titles h1{font-size:clamp(21px,6.2vw,29px);margin:0}
+ .solo #titles{margin:9px 0;gap:5px}
+ .solo #brand{font-size:12px}
+ .solo #panel h2{margin:5px 0 11px}
+ .solo #panel{padding:15px}
+ .solo #panel select,.solo #panel input[type=number]{padding:10px 7px;min-height:44px;margin:4px 0 10px}
+ .solo #style{min-height:0;margin-bottom:12px;font-size:14px}
+ .solo .settings{gap:8px}
+}

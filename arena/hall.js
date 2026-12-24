@@ -13,6 +13,7 @@ function backdrop(n){
 }
 function stop(){
  $('#inbox').hidden=true
+ solo=null
  clearTimeout(timer);sound?.pause();serial++;scene='';last=null
 }
 function resetBoard(){
@@ -26,12 +27,14 @@ function resetBoard(){
 }
 function enter(){
  const h=location.hash.slice(1)
+ if(h==='solo')return soloSetup()
+ if(document.body.classList.contains('solo'))return location.reload()
  if(/^[a-f0-9]{20}$/.test(h))return openRoom(h)
  if(h.startsWith('cup-'))return openCup(h.slice(4))
  return hall()
 }
 function hash(v){history.replaceState(null,'',location.pathname+(v?'#'+v:''))}
-addEventListener('hashchange',()=>{if(me)enter().catch(err=>say(err.message))})
+addEventListener('hashchange',()=>{if(me||location.hash==='#solo'||document.body.classList.contains('solo'))Promise.resolve(enter()).catch(err=>say(err.message))})
 function inviteStrip(items){
  const strip=$('#inbox')
  strip.hidden=!items.length
@@ -61,7 +64,7 @@ async function hall(){
  $('#brand').innerHTML='<b>'+rank(myself?.rp??1000)+' · '+Number(myself?.rp??1000)+' RP</b>'
  $('#user').onclick=()=>actions.board()
  $('h1').textContent='Арена'
- panel.innerHTML=title('01　/　ПОЕДИНОК','Вызови друга')+
+ panel.innerHTML=soloEntry()+title('01　/　ПОЕДИНОК','Вызови друга')+
  '<label>Формат<select id="mode">'+opts(types)+'</select></label><p id="explain"></p>'+
  '<div class="settings">'+picker()+'<label>Место<select id="place">'+opts(places)+'</select></label></div>'+
    btn('create','Создать поединок','primary')+
@@ -104,7 +107,7 @@ actions.land=d=>{
  }
  $('#banner').textContent='Выбор арены'
 }
-actions.home=hall
+actions.home=()=>last?.solo?soloSetup():hall()
 actions.fromCode=()=>{
  const ref=$('#joinCode').value.trim().split('#').pop()
  if(!/^(cup-)?[a-f0-9]{20}$/.test(ref))return say('Вставь ссылку от друга целиком.')
@@ -146,7 +149,7 @@ async function refresh(op='view',args={}){
  const n=++serial
  let wait=1150
  try{
-  const s=await api(op,{...args,code})
+  const s=solo?engine.playSolo(solo,{op,...args},performance.now()):await api(op,{...args,code})
   if(n!==serial)return
   if(s.goto)return openRoom(s.goto)
   last=s
@@ -154,6 +157,7 @@ async function refresh(op='view',args={}){
   else wait=await fight(s,n)
  }catch(err){
   if(n!==serial)return
+  if(solo){wait=0;panel.innerHTML=title('Тренировка',err.message)+btn('solo','К выбору соперника');return}
   if([403,404,410,401].includes(err.status)){
    panel.innerHTML=title('Поединок',err.message)+btn('home','В зал');return
   }

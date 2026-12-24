@@ -1,0 +1,66 @@
+// Browser-only rival. The human and the CPU use the same turn validator as a room.
+function check(ok,msg){if(!ok)throw Error(msg)}
+export const rivals=[
+ {nick:'Том',rank:'Оруженосец',crest:3,kit:0,accuracy:.46,pace:9200,moves:['guard','guard','press'],style:'Часто ошибается. Когда накопит инициативу, обычно прикрывается щитом.'},
+ {nick:'Гаррет',rank:'Стражник',crest:1,kit:3,accuracy:.65,pace:6500,moves:['press','press','guard'],style:'Любит натиск. Накопи два верных ответа и попробуй контратаку.'},
+ {nick:'Роланд',rank:'Рыцарь',crest:5,kit:6,accuracy:.81,pace:4300,moves:['feint','press','guard','riposte'],style:'Замечает твои прошлые приёмы. Меняй тактику, чтобы не попасться на финт.'},
+ {nick:'Эдмунд',rank:'Барон',crest:2,kit:8,accuracy:.94,pace:2850,moves:['press','feint','riposte'],style:'Быстро отвечает и подстраивается под твой стиль. Прибереги щит до решающего хода.'}
+]
+export const clips=level=>lexicon.slice((level-1)*17,level*17).map(row=>'../audio/'+encodeURIComponent(row[3])+'.mp3')
+function strategy(s,bot){
+ if(s.energy[1]!==2)return ''
+ if(s.tier>=2&&s.energy[0]===2){
+  const prev=s.history.map(h=>h.answers[0].move).filter(Boolean).at(-1)
+  if(prev&&Math.random()<.78)return ({guard:'feint',press:'riposte',riposte:'feint',feint:'press'})[prev]
+ }
+ if(s.hp[1]<=20&&s.energy[0]<2)return 'guard'
+ return pick(bot.moves)
+}
+function prepare(s,now){
+ const bot=rivals[s.tier],save=s.phase==='save'
+ const duration=s.end-s.start
+ s.start=now+(save?600:s.seq===1?1450:450)
+ s.end=s.untimed?Infinity:s.start+duration
+ if(save&&s.rescue===0)return
+ const q=s.qs[1]
+ const correct=Math.random()<bot.accuracy*(save ? .82 : 1)
+ const wrong=q.type==='b'?q.choices.join(' '):pick(q.choices.filter(x=>!accepted(q,x)))
+ // Commit before the player's first click. CPU times are simulated, so a quick
+ // player never has to wait for the full thinking time after answering.
+ const ms=Math.round(Math.min(duration-300,bot.pace*(.77+.46*Math.random())+(q.type==='b'?3300:q.audio?1100:0)))
+ const value=save?(correct?q.word:''):correct?q.target:wrong
+ s.cpu={op:'answer',seq:s.seq,phase:s.phase,value,move:save?'':strategy(s,bot),ms}
+}
+export function soloGame({code,player,tier,level,mode,place,untimed},now){
+ const bot=rivals[tier]
+ check(bot&&Number.isInteger(level)&&level>=1&&level<=70,'Выбери урок от 1 до 70')
+ check(['words','grammar','casual','build','sound','phonetics'].includes(mode),'Выбери формат тренировки')
+ const cpu={nick:bot.nick,crest:bot.crest===player.crest?4:bot.crest,kit:bot.kit}
+ const s={code,tier,mode,place,untimed,players:[player,cpu],levels:[level,level],hp:[100,100],
+  seq:0,history:[],combo:[0,0],ready:[false,false],saved:[false,false]}
+ startGame(s,now)
+ prepare(s,now)
+ return s
+}
+export function playSolo(s,p,now){
+ const key=()=>s.phase+'-'+s.seq
+ const before=key()
+ if(s.phase==='save'&&s.rescue===0&&p.op==='answer'&&now>=s.start&&now<s.end){
+  const q=s.qs[0]
+  s.rescueNote={correct:norm(p.value)===norm(q.word),answer:q.word,attempt:p.value,seq:s.seq}
+ }
+ if(s.phase==='live'&&now>=s.start&&!s.answers[1]){
+  turn(s,1,s.cpu,s.start+s.cpu.ms)
+ }
+ if(s.phase==='save'&&s.rescue===1&&now>=s.start+1400&&p.op!=='giveup'){
+  turn(s,1,s.cpu,now)
+ }else turn(s,0,p,now)
+ if(before!==key()){
+  if(s.phase==='live'||s.phase==='save')prepare(s,now)
+  if(s.phase==='break'){
+   s.until=Infinity
+   s.ready[1]=true
+  }
+ }
+ return {...viewGame(s,0,now),solo:true,tier:s.tier,untimed:s.untimed,rescueNote:s.rescueNote}
+}

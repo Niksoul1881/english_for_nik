@@ -25,6 +25,7 @@ function suit(own=equipped,enemy=0,marks=homeData?.marks||0,other=0){
 }
 arena.addEventListener('ready3d',()=>{
  suit()
+ if(!last&&$('#rivals'))paintRival()
  if(last?.players){
   const i=last.i||0
   suit(last.players[i]?.kit,last.players[1-i]?.kit,last.players[i]?.marks,last.players[1-i]?.marks)
@@ -54,7 +55,7 @@ document.addEventListener('click',async e=>{
  try{await actions[action](value,b)}catch(err){say(err.message)}finally{b.disabled=false}
 })
 function login(){
- panel.innerHTML=title('01　/　ИГРОВОЙ ПРОФИЛЬ','Твой герб')+
+ panel.innerHTML=soloEntry()+title('01　/　ДЛЯ БОЯ С ДРУГОМ','Твой герб')+
  '<form id="signup"><label>Игровой ник<input id="nickname" minlength="2" maxlength="18" required autocomplete="nickname" placeholder="Например, Сокол"></label><div class="crests">'+emblems.map((_,i)=>'<label><input type="radio" name="crest" value="'+i+'" '+(!i?'checked':'')+'>'+shield(i)+'</label>').join('')+
  '</div><p>Ник, герб и результаты увидят другие игроки. Не указывай полное имя.</p>'+
  (linked?'<p>Профиль привязан к твоему коду курса.</p>':'<p>Гостевой профиль останется в этом браузере. Для игры на разных устройствах сначала <a href="../?account=1">войди в курс</a>, затем вернись по приглашению.</p>')+
@@ -66,9 +67,9 @@ function login(){
 }
 async function boot(op='me',params={}){
  me=(await api(op,params)).me
+ if(location.hash==='#solo')return
  if(!me)return login()
  $('#user').innerHTML=shield(me.crest)+esc(me.nick)
  await enter()
 }
 actions.reload=()=>location.reload()
-boot().catch(err=>{panel.innerHTML=title('Связь с ареной',err.message)+btn('reload','Повторить','primary')})
