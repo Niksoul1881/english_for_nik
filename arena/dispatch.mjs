@@ -3,6 +3,11 @@ async function dispatch(db,digest,p,now){
  if(!me){check(['me','register'].includes(p.op),'Войди на арену',401);return {me:null}}
  if(['me','register'].includes(p.op))return {me}
  me.kit=Math.min(8,Math.max(0,p.kit|0))
+ if(p.op==='inbox'){
+  const items=await rows(db,`SELECT g.code,g.mode,g.phase,k.nick FROM bouts g JOIN knights k ON g.a=k.id
+   WHERE g.b=? AND g.phase='wait' AND g.updated>? ORDER BY g.updated DESC LIMIT 8`,me.id,now-1800000)
+  return {items}
+ }
  if(['cupCreate','cupList','cupJoin','cupView'].includes(p.op))return cups(db,me,p,now)
  if(p.op==='drill'||p.op==='learn')return reviewArena(db,me,p,now)
  if(p.op==='flag'){

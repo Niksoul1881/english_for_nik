@@ -12,6 +12,7 @@ function backdrop(n){
  $('#banner').textContent=places[n]
 }
 function stop(){
+ $('#inbox').hidden=true
  clearTimeout(timer);sound?.pause();serial++;scene='';last=null
 }
 function resetBoard(){
@@ -30,6 +31,27 @@ function enter(){
  return hall()
 }
 function hash(v){history.replaceState(null,'',location.pathname+(v?'#'+v:''))}
+addEventListener('hashchange',()=>{if(me)enter().catch(err=>say(err.message))})
+function inviteStrip(items){
+ const strip=$('#inbox')
+ strip.hidden=!items.length
+ if(!items.length)return
+ const text='<small>Тебя вызывают</small>'+items.map(x=>btn('open:'+x.code,x.nick+' · '+types[x.mode]+' ↗')).join('')
+ if(strip.innerHTML!==text)strip.innerHTML=text
+}
+let checking=false
+async function inbox(){
+ if(!me||checking||code||location.hash||document.hidden||!homeData)return
+ checking=true
+ const id=serial
+ try{
+  const h=await api('inbox')
+  if(id===serial&&h.items)inviteStrip(h.items)
+ }catch{}finally{checking=false}
+}
+setInterval(inbox,15000)
+document.addEventListener('visibilitychange',inbox)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&code&&last?.phase==='live'&&!posting)refresh()})
 async function hall(){
  stop();const n=serial;code='';hash('');resetBoard()
  const h=await api('home')
@@ -49,13 +71,32 @@ async function hall(){
  $('#mode').onchange=describe;describe()
  panel.insertAdjacentHTML('beforeend',btn('armour','Оружейная · '+solved.size*10+' XP')+
  '<details><summary>Есть приглашение?</summary><label>Ссылка или код комнаты<input id="joinCode" autocomplete="off"></label>'+btn('fromCode','Открыть приглашение')+'</details>')
- arena.dispatchEvent(new CustomEvent('livery',{detail:[me.crest,1]}));suit()
+ arena.dispatchEvent(new CustomEvent('livery',{detail:[me.crest,me.crest===1?0:1]}));suit()
  if($('#buzz'))$('#buzz').onchange=e=>localStorage.arenaBuzz=e.target.checked?'on':'off'
- $('#place').onchange=()=>backdrop(+$('#place').value)
- backdrop(0)
+ $('#place').value=localStorage.arenaPlace||'1'
+ $('#place').onchange=()=>{
+  const v=+$('#place').value
+  localStorage.arenaPlace=v
+  backdrop(v)
+  $('#placeName').textContent=places[v]
+  $('#placeNum').textContent='0'+(v+1)+' / 08'
+ }
  const open=h.list.filter(a=>a.phase!=='done')
- under.innerHTML=(open.length?'<div class="tray"><small>Незаконченные бои</small>'+open.map(a=>btn('open:'+a.code,types[a.mode]+' · '+(h.board.find(p=>p.id===(a.a===me.id?a.b:a.a))?.nick||'Ожидание'))).join('')+'</div>':'')+
+ inviteStrip(open.filter(a=>a.b===me.id&&a.phase==='wait').map(a=>({...a,nick:h.board.find(k=>k.id===a.a)?.nick||'Соперник'})))
+ under.innerHTML='<div class="scene-select">'+btn('land:-1','‹')+'<div><small id="placeNum"></small><b id="placeName"></b></div>'+btn('land:1','›')+'</div>'+
+ (open.length?'<div class="tray"><small>Незаконченные бои</small>'+open.map(a=>btn('open:'+a.code,types[a.mode]+' · '+(h.board.find(p=>p.id===(a.a===me.id?a.b:a.a))?.nick||'Ожидание'))).join('')+'</div>':'')+
  '<div class="tray"><small>Как победить</small><p>У каждого 100 HP. Один верный ответ против ошибки снимает 20 HP. Если оба правы, преимущество от секунды даёт 5 HP урона. Равный темп — блок. Через 10 обменов побеждает игрок с большим запасом здоровья.</p></div>'
+ $('#place').onchange()
+ $('#banner').textContent='Выбор арены'
+}
+actions.land=d=>{
+ const sel=$('#place')
+ const v=(Number(localStorage.arenaPlace||1)+Number(d)+8)%8
+ if(sel){sel.value=v;sel.onchange()}else{
+  localStorage.arenaPlace=v;backdrop(v)
+  $('#placeName').textContent=places[v];$('#placeNum').textContent='0'+(v+1)+' / 08'
+ }
+ $('#banner').textContent='Выбор арены'
 }
 actions.home=hall
 actions.fromCode=()=>{

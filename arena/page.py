@@ -8,11 +8,12 @@ page="""<!doctype html>
 <title>Арена · Полевой английский</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../duel/ui/arena.css"><link rel="stylesheet" href="../duel/ui/citadel.css?v=34">
-<link rel="stylesheet" href="court.css?v=34">
-<script type="module" src="court.mjs?v=34"></script></head>
+<link rel="stylesheet" href="court.css?v=35">
+<script type="module" src="court.mjs?v=35"></script></head>
 <body><main id="court">
 <header><a href="../">‹ Курс</a><a href="../duel/">С компьютером</a><button id="user">Мой профиль</button></header>
 <div id="titles"><div><small>ПОЛЕВОЙ АНГЛИЙСКИЙ　 /　 XV ВЕК</small><h1>Арена</h1></div><div id="brand"></div></div>
+<div id="inbox" hidden aria-live="polite"></div>
 <div class="ring"><div class="view">
 """+scene+"""<div id="under"></div></div>
 <section id="panel" class="task"><p>Открываем ворота…</p></section></div>

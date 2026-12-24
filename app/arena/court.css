@@ -26,6 +26,12 @@ header a{display:flex;align-items:center;min-height:44px;font-size:14px;text-dec
 #court button{touch-action:manipulation}
 @media(max-width:940px){.ring{display:block}.view{margin-bottom:12px}#titles{margin:12px 0}#titles h1{font-size:31px}#court header{gap:9px}#court header a,#user{font-size:13px}#user{gap:5px;padding:3px 8px}#user svg{height:22px}#court{padding-top:6px}.keep{height:clamp(160px,24vh,280px)}.task{padding:16px}}
 
+#inbox,.scene-select{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #ffc96f50;background:linear-gradient(100deg,#3b3024,#212624);border-radius:14px;margin:12px 0;flex-wrap:wrap}
+.scene-select{justify-content:space-between;text-align:center;background:transparent;border-color:#ffffff20}
+.scene-select b{font:23px Georgia,serif}
+.scene-select button{border-radius:100%;font-size:28px;padding:0;line-height:1}
+#inbox button{background:#ffcf80;color:#38200a;font-weight:650}
+@media(max-width:500px){.scene-select b{font-size:17px}.scene-select{gap:4px;padding:8px}}
 .answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px;gap:6px}
 .answers button{font-size:clamp(15px,1.15vw,19px);min-height:64px;overflow-wrap:anywhere}
 .result{border-left:3px solid #e1b06b;background:#0d191e;padding:14px;margin:12px 0}
