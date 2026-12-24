@@ -1,0 +1,37 @@
+main>section[hidden],#block-clock[hidden],#route-exit,#notice:empty{display:none!important}
+main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+main>header{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:8px 0}
+#sos-open{position:static!important;inset:auto;transform:none;margin-left:auto;border-radius:22px;min-height:44px;background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:none;padding:0 14px}
+body>nav{grid-template-columns:repeat(4,1fr)}
+body>nav button[aria-current=page]{background:var(--accent);color:#142d28}
+body>nav button{min-width:0}
+#school{overflow-wrap:anywhere;max-width:760px;margin:auto}
+#school h1{font:800 clamp(30px,7vw,46px)/1.08 system-ui;letter-spacing:-.04em;margin:10px 0 22px}
+#school h2{font:750 27px/1.16 system-ui;letter-spacing:-.03em;margin:12px 0 18px}
+#school h3{margin:0 0 12px;font-size:20px}
+#school .kicker,#school small{font-weight:750;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+#school .sheet,#school details,#school .focus,#block-clock,#storage-alert:not(:empty){border-radius:20px;background:var(--paper);border:1px solid var(--line);padding:clamp(15px,4vw,25px);margin:12px 0;box-shadow:0 6px 18px #122e2607}
+#school .focus{background:#153d35;color:#fff8e9;border:0;padding:24px}
+#school .focus small{color:#ffd47d}
+#school .focus h2,#school .focus p{color:inherit}
+#school p{line-height:1.55;margin:10px 0 15px}
+#school button,#block-clock button{min-height:46px;max-width:100%;margin:4px 5px 4px 0;border-radius:14px;padding:11px 15px;font:650 15px/1.35 system-ui;color:var(--ink);background:var(--paper);border:1px solid var(--line);text-align:left;cursor:pointer}
+#school details button,#school .sheet>button{width:100%;margin-right:0}
+#school button.go{background:var(--accent);color:#142e29;font-weight:800;border-color:transparent;width:100%;padding:16px}
+#school button:active{transform:scale(.985)}
+#school button:disabled{opacity:.55}
+#school label{display:block;font-weight:600;margin:12px 0}
+#school :is(select,textarea,input:not([type=checkbox])){display:block;font:400 16px/1.45 system-ui;width:100%;min-height:48px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;margin:6px 0;padding:11px}
+#school input[type=checkbox]{width:21px;height:21px;vertical-align:middle;accent-color:#248570}
+#school summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700}
+#school audio,#school progress{display:block;width:100%;margin:10px 0;accent-color:#288677}
+#school .phrase,#school .statusline{border-bottom:1px solid var(--line);padding:12px 0}
+#notice:not(:empty){padding:12px;border-left:4px solid var(--accent)}
+#block-clock{padding:7px 12px;font-size:14px;margin:0 0 8px}
+body:has(.reader:not([hidden])) main{height:calc(100dvh - 84px - env(safe-area-inset-bottom));display:flex;flex-direction:column;padding-block:0}
+body:has(.reader:not([hidden])) main>header{margin:0}
+#school.reader{flex:1;min-height:0;display:flex;flex-direction:column;width:100%}
+.reader h1,.reader .kicker{display:none}
+#school.reader button{align-self:flex-start;min-height:44px;padding:8px 16px}
+.reader iframe{width:100%;flex:1;border:0;min-height:0;border-radius:14px}
+@media(max-width:390px){main{padding-inline:14px}body>nav button span{font-size:11px}}

@@ -1,0 +1,13 @@
+{
+  "playerHp": 100,
+  "damage": 10,
+  "comboStep": 0.1,
+  "comboCap": 2,
+  "specialEvery": 3,
+  "specialMultiplier": 2,
+  "helpAfter": 3,
+  "rounds": [6, 8, 10],
+  "lightRounds": 3,
+  "timeLimits": [0, 30, 15],
+  "weights": {"due": 60, "recent": 30, "weak": 10}
+}

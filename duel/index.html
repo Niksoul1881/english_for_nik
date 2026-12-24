@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f0e5">
+<title>Дуэль слов · Полевой английский</title>
+<link rel="stylesheet" href="ui/arena.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="../ledger.js"></script><script src="../review.js"></script>
+<script src="../lesson-packs.js"></script>
+<script type="module" src="ui/main.mjs"></script>
+</head>
+<body>
+<main class="duel">
+  <header class="duel-bar"><a href="../" aria-label="Вернуться в курс">‹ Курс</a><span>ПОЛЕВОЙ АНГЛИЙСКИЙ</span></header>
+  <h1>Дуэль слов</h1>
+  <section class="arena" aria-label="Арена">
+    <div class="vitals">
+      <div class="vital"><span>Ты</span><meter id="player-hp" value="100" max="100" aria-label="Стойкость игрока"></meter><output id="player-value">100 / 100</output></div>
+      <div class="vital"><span id="enemy-name">Стражник</span><meter id="enemy-hp" value="60" max="60" aria-label="Стойкость соперника"></meter><output id="enemy-value">60 / 60</output></div>
+    </div>
+    <svg class="arena-scene" viewBox="0 0 360 112" aria-hidden="true">
+      <defs><pattern id="paper-grain" width="11" height="9" patternUnits="userSpaceOnUse"><path d="M1 7h3m5-5h1" fill="none" stroke="#382a20" opacity=".14"/></pattern></defs>
+      <path d="M2 102h356V1H2z" fill="#dcc18b"/><path d="M2 102h356V1H2z" fill="url(#paper-grain)"/>
+      <path d="M3 83l38-30L65 67l24-15 35 27 54-29 34 22 42-19 35 21 23-38 45 38v27H3z" fill="#bd925a" opacity=".4"/>
+      <path d="M12 96h336M15 102h331" stroke="#61472c" stroke-dasharray="7 3" opacity=".45"/>
+      <circle cx="180" cy="52" r="20" fill="#f3dea8" opacity=".7"/>
+      <path d="M180 31v42m-21-21h42m-34-13 26 26m0-26-26 26" stroke="#9e6d3e" opacity=".45"/>
+      <g id="player-art" transform="translate(77 8)" stroke="#262f39" stroke-width="2" stroke-linejoin="round">
+        <path d="M-25 43l-13 37 34-10 15-33z" fill="#555b73"/>
+        <path d="M-12 70l-12 24h13l11-18 10 18h13L12 67z" fill="#353b4d"/>
+        <path d="M-16 42l22-8 17 10-10 30-29-3z" fill="#666f84"/>
+        <path d="M-15 37V22l10-15 18 2 7 11-2 17-11 5z" fill="#f1d49b"/>
+        <path d="M-14 25l32-2m-5 5h4" fill="none"/>
+        <path d="M-22 44l-10 6 2 20 15 11 14-13 1-19z" fill="#273a52"/><path d="M-16 53v19m-8-10h16" stroke="#f1d49b"/>
+        <path d="M23 51l27-23 4 1-20 30m-15-9 12 11" fill="none"/>
+      </g>
+      <g id="enemy-art" transform="translate(278 8) scale(-1 1)" stroke="#472c25" stroke-width="2" stroke-linejoin="round">
+        <path d="M-12 70l-12 24h13l11-18 10 18h13L12 67z" fill="#4a3f34"/>
+        <path id="enemy-tunic" d="M-23 43l17-11 27 12-10 30-25-3z" fill="#97573d"/>
+        <path d="M-16 41l-2-26 14-9 19 9 2 24-13 5z" fill="#73503e"/>
+        <path d="M-7 26l20-4-1 13-13 2z" fill="#e1b580"/>
+        <path d="M-23 49l-11 7 5 17 16 7 12-13-3-18z" fill="#813d35"/><path id="enemy-crest" d="M-24 59l15 7m-12 3 10-13" fill="none" stroke="#e1b580"/>
+        <path d="M19 54l30-26 5 3-24 27m-13-6 15 8" fill="none"/>
+      </g>
+    </svg>
+    <div class="arena-status"><span id="round">Раунд 1 / 6</span><strong id="banner" aria-live="polite">Поединок</strong><span id="combo">Комбо 0</span></div>
+  </section>
+  <section class="task" id="task" aria-label="Задание">
+    <p>Собери фразу для атаки. Для защиты выбери ответ.</p>
+    <div class="duel-settings"><label><input id="duel-sound" type="checkbox"> Звук</label><label><input id="duel-vibration" type="checkbox"> Вибрация</label></div>
+    <div class="duel-settings"><label>Уровень <select id="duel-level"><option value="1">1 · без таймера</option><option value="2">2 · 30 секунд</option><option value="3">3 · 15 секунд</option></select></label></div>
+    <div class="duel-settings"><label><input id="duel-light" type="checkbox"> Лёгкий день · 3 раунда</label><label><input id="duel-timer" type="checkbox"> Таймер</label></div>
+    <button type="button" class="primary" id="start">Начать бой</button>
+  </section>
+</main>
+</body>
+</html>
