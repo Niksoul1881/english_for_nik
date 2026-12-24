@@ -1,3 +1,4 @@
+import {exchange} from './combat.mjs?v=31'
 export function updateArena(state, enemy) {
   for (const [name,value,max] of [['player',state.playerHp,100],['enemy',state.enemyHp,enemy.hp]]) {
     const meter = document.getElementById(name+'-hp');
@@ -17,7 +18,7 @@ try {
   document.body.classList.toggle('dark', Boolean(preferences.dark || preferences.studyMode === 'night'));
 } catch {}
 import {createBattle,Phase} from '../engine/state.mjs';
-import {advance,resolve,useHint} from '../engine/rules.mjs';
+import {advance,resolve,useHint} from '../engine/rules.mjs?v=31';
 import {checkAnswer} from '../engine/checker.mjs';
 import {selectQuestion} from '../engine/selector.mjs';
 import {button,renderBuild,renderChoices} from './task.mjs';
@@ -43,7 +44,7 @@ const xp=()=>Number(localStorage.getItem('field-duel-honour')||0)
 function medal(){score.textContent=['Оруженосец','Страж','Рыцарь','Маршал'][Math.min(3,Math.floor(xp()/150))]+'  ·  '+xp()+' XP'}
 medal()
 if(practice)document.querySelector('#start').textContent='Начать тренировочный бой'
-import('./keep.mjs').catch(e=>console.warn('2D mode',e.message))
+import('./keep.mjs?v=31').catch(e=>console.warn('2D mode',e.message))
 
 let enemy, enemies, enemyIndex=0, state, bank, config, question, used, errors=[], retry=[], previous=[];
 const listening = new Audio();
@@ -219,21 +220,28 @@ function draw(skipSpecial = false) {
     countdown=()=>{clearInterval(tick);document.removeEventListener('visibilitychange',pause);countdown=null;};
   }
 }
-function respond(item,answer,timeout=false) {
+async function respond(item,answer,timeout=false) {
   if(![Phase.PLAYER_ATTACK,Phase.ENEMY_ATTACK].includes(state.phase)||item!==question)return;
   const grade=checkAnswer(item,answer);
   listening.pause();
   countdown?.();
   const attack=state.phase===Phase.PLAYER_ATTACK;
   state=resolve(state,{correct:grade.correct,type:item.type,timeout},config);
-  arena.dataset.pose=attack?(grade.correct?'attack':'idle'):(grade.correct?'block':'hit');
-  emit('swing',attack?(grade.correct?'attack':'miss'):(grade.correct?'block':'hit'))
-  effects.cue(grade.correct);
-  updateArena(state,enemy);
-  banner.textContent=grade.correct?(attack?'Удар!':'Блок!'):(attack?'Промах':'Ответ соперника');
+  mainButton(null)
+  task.querySelectorAll('button').forEach(b=>b.disabled=true)
+  const {damage,correct,special}=state.resolution
+  const kind=correct?(attack?'attack':'block'):(attack?'counter':'hit')
+  const lethal=!state.playerHp||!state.enemyHp
+  const heavy=correct&&attack&&(special||state.combo>=5)
+  const beat=exchange(arena,{kind,damage,heavy,lethal,round:state.round},()=>{
+    updateArena(state,enemy)
+    result.hidden=false
+    effects.cue(correct)
+  })
   task.replaceChildren();
   const result=document.createElement('div');
-  result.className='answer-result';
+  result.className='answer-result';result.hidden=true;
+  paragraph(result,correct?(attack?'Соперник −'+damage+' HP':'Удар отражён · урона нет'):(timeout?'Время вышло':attack?'Контрудар':'Удар соперника')+' · Ты −'+damage+' HP','task-label')
   const target=item.type==='build'?item.answer_tokens.join(' '):item.options[item.correct_option];
   const given=timeout?'Время вышло':Array.isArray(answer)?answer.join(' '):item.options[answer];
   if(!grade.correct)errors.push({item,target,answer:given});
@@ -248,8 +256,10 @@ function respond(item,answer,timeout=false) {
       correct:grade.correct,answer:given,
       id:globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)});
   }catch{paragraph(result,'Не удалось сохранить результат в этом браузере.');}
-  const action=button('Дальше',()=>next(),'primary');
-  task.append(result,action);
+  task.append(result)
+  await beat
+  const action=button(lethal?'Итоги боя':'Дальше',()=>next(),'primary');
+  task.append(action);
   mainButton(action);
 }
 function begin(rematch = {}) {
