@@ -29,6 +29,22 @@ import {readProgress,finishBattle} from '../adapter/storage.mjs';
 const task = document.querySelector('#task');
 const banner = document.querySelector('#banner');
 const arena = document.querySelector('.arena');
+const emit=(name,detail)=>arena.dispatchEvent(new CustomEvent(name,{detail}))
+const practice=!completedIntro()
+const trainingKey='field-training-opponent'
+const opponent=()=>practice?Number(localStorage.getItem(trainingKey)||0):Number(readProgress(localStorage).enemyIndex)||0
+arena.addEventListener('ready3d',()=>emit('rival',enemy?enemyIndex:opponent()))
+document.querySelectorAll('.route i').forEach((el,i)=>el.classList.toggle('current',i===opponent()))
+document.querySelector('#enemy-name').textContent=['Стражник','Бродяга','Странствующий рыцарь','Барон'][opponent()]
+document.querySelector('#enemy-value').textContent=[90,60,100,120][opponent()]+' / '+[90,60,100,120][opponent()]
+
+const score=document.querySelector('#honour')
+const xp=()=>Number(localStorage.getItem('field-duel-honour')||0)
+function medal(){score.textContent=['Оруженосец','Страж','Рыцарь','Маршал'][Math.min(3,Math.floor(xp()/150))]+'  ·  '+xp()+' XP'}
+medal()
+if(practice)document.querySelector('#start').textContent='Начать тренировочный бой'
+import('./keep.mjs').catch(e=>console.warn('2D mode',e.message))
+
 let enemy, enemies, enemyIndex=0, state, bank, config, question, used, errors=[], retry=[], previous=[];
 const listening = new Audio();
 const transcripts = {
@@ -99,6 +115,11 @@ function next(steps = 1) {
     schoolLedger.scope(null);
     updateArena(state,enemy);task.replaceChildren();
     const won=state.result==='win';
+    emit('victor',won)
+    const reward=state.correct*5+(won?25:0)
+    localStorage.setItem('field-duel-honour',String(xp()+reward));medal()
+    paragraph(task,'Награда за бой · +'+reward+' XP')
+
     banner.textContent=won?'Победа':'Бой окончен';
     const title=document.createElement('h2');
     title.textContent=won?'Победа':'Попробуем ещё раз?';
@@ -120,7 +141,7 @@ function next(steps = 1) {
       task.append(recap);
     }
     let updated;
-    try {updated=finishBattle(localStorage,state,enemyIndex,enemies.length);}
+    try {if(practice&&won)localStorage.setItem(trainingKey,String((enemyIndex+1)%enemies.length));if(!practice)updated=finishBattle(localStorage,state,enemyIndex,enemies.length);}
     catch {paragraph(task,'Итог не сохранился на этом устройстве.');}
     if(updated?.unlockedLevel>state.level)paragraph(task,'Доступен уровень '+updated.unlockedLevel+'.');
     const action=button(won?'Следующий соперник':'Реванш',()=>{
@@ -141,7 +162,7 @@ function draw(skipSpecial = false) {
   const special=attack&&state.special&&soundBox.checked&&!skipSpecial;
   const types=attack?(special?['listen']:['build']):['cloze','translate'];
   const pools=questionPools(localStorage,fieldReview);
-  question=selectQuestion(bank,{unlocked:courseLevel(localStorage),current:2,types,used,retry,previous,weights:config.weights,...pools});
+  question=selectQuestion(bank,{unlocked:Math.max(2,courseLevel(localStorage)),current:2,types,used,retry,previous,weights:config.weights,...pools});
   if(!question){task.textContent='Не хватает вопросов для боя.';return;}
   used.push(question.id);
   task.replaceChildren();
@@ -206,6 +227,7 @@ function respond(item,answer,timeout=false) {
   const attack=state.phase===Phase.PLAYER_ATTACK;
   state=resolve(state,{correct:grade.correct,type:item.type,timeout},config);
   arena.dataset.pose=attack?(grade.correct?'attack':'idle'):(grade.correct?'block':'hit');
+  emit('swing',attack?(grade.correct?'attack':'miss'):(grade.correct?'block':'hit'))
   effects.cue(grade.correct);
   updateArena(state,enemy);
   banner.textContent=grade.correct?(attack?'Удар!':'Блок!'):(attack?'Промах':'Ответ соперника');
@@ -222,7 +244,7 @@ function respond(item,answer,timeout=false) {
     const text=paragraph(result,transcripts[item.audio_file]||target,'duel-transcript');text.lang='en';
   }
   try{
-    recordAnswer({store:localStorage,review:fieldReview,deck:window.fieldLessonDecks?.[2]||[],question:item,
+    if(!practice)recordAnswer({store:localStorage,review:fieldReview,deck:window.fieldLessonDecks?.[2]||[],question:item,
       correct:grade.correct,answer:given,
       id:globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)});
   }catch{paragraph(result,'Не удалось сохранить результат в этом браузере.');}
@@ -233,25 +255,20 @@ function respond(item,answer,timeout=false) {
 function begin(rematch = {}) {
   schoolLedger.scope(7,'Дуэль слов');
   enemy=enemies[enemyIndex];
+  emit('rival',enemyIndex)
+  document.querySelectorAll('.route i').forEach((el,i)=>el.classList.toggle('current',i===enemyIndex))
   state=createBattle(config,enemy,battleOptions);
   used=[];errors=[];retry=rematch.retry||[];previous=rematch.previous||[];
   next(2);
 }
 document.querySelector('#start').addEventListener('click',async event=>{
   const start=event.currentTarget;
-  if(!completedIntro()){
-    task.replaceChildren();
-    paragraph(task,'Заверши задания уроков 01 и 02. В каждом пройди слух, практику, письмо и речь. Исправь ошибки в заданиях с автоматической проверкой.');
-    const link=document.createElement('a');link.href='../';link.textContent='Вернуться к курсу';task.append(link);
-    mainButton(null);
-    return;
-  }
   start.disabled=true;
   battleOptions={level:Number(levelBox.value),light:lightBox.checked,timer:timerBox.checked};
   effects.arm();
   try {
     [config,bank,enemies]=await Promise.all([load('../config.json'),load('../content/questions.json'),load('../content/enemies.json')]);
-    enemyIndex=Math.max(0,Math.min(enemies.length-1,Number(readProgress(localStorage).enemyIndex)||0));
+    enemyIndex=Math.max(0,Math.min(enemies.length-1,opponent()));
     begin();
   } catch {
     start.disabled=false;
@@ -259,3 +276,11 @@ document.querySelector('#start').addEventListener('click',async event=>{
   }
 });
 mainButton(document.querySelector('#start'));
+
+document.addEventListener('keydown',e=>{
+ if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input,select,textarea'))return
+ const items=task.querySelectorAll('.choices button:not([hidden]),.word-bank button')
+ if(/^[1-9]$/.test(e.key)&&items[+e.key-1]){e.preventDefault();items[+e.key-1].click()}
+ if(e.key==='Backspace'&&task.querySelector('.word-line button')){e.preventDefault();task.querySelector('.word-line button:last-child').click()}
+ if(e.key==='Enter'&&task.querySelector('.primary')){e.preventDefault();task.querySelector('.primary').click()}
+})
