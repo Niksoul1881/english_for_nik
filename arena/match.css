@@ -20,8 +20,15 @@ audio{max-width:100%}
 #panel button:disabled{opacity:.6}
 #court a:focus-visible,#court button:focus-visible,#court select:focus-visible{outline:2px solid #ffca85}
 @media(max-width:500px){
+ #titles>div:first-child small{font-size:9px;letter-spacing:.06em}
+ #titles{gap:4px}
+ #titles>div:first-child{min-width:0}
+ #court #brand{white-space:nowrap}
+ #court header a{padding-right:5px}
+ #court header{gap:12px}
+ #titles>div:first-child small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
  #court .settings{grid-template-columns:30% minmax(0,1fr)}
- #court input:not([type=radio]),#court select{font-size:16px;padding:10px}
+ #court input:not([type=radio],[type=checkbox]),#court select{font-size:16px;padding:10px}
  #court .vital{min-width:0;display:flex;flex-wrap:wrap}
  #court .vital span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:58%}
  #court .vital meter{width:100%;order:3}
@@ -31,6 +38,16 @@ audio{max-width:100%}
  #court #user{max-width:36%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
  #court #user svg{flex-shrink:0}
  #court .line .fighter{max-width:100%}
+}
+@media(max-width:940px){
+ #under:has(.scene-select){display:contents}
+ #under .tray{order:4}
+ #under .scene-select{margin:0;padding:0 6px;border:none}
+ .scene-select button{font-size:24px}
+ body:has(.scene-select) .arena-status{display:none}
+ .ring:has(.scene-select) .keep{height:clamp(150px,27vh,320px)}
+ .ring:has(.scene-select) #panel h2{margin:4px 0 12px}
+ .ring:has(.scene-select) #panel #explain{margin:5px 0 14px}
 }
 @media(max-height:710px) and (max-width:940px){.live header{display:none!important}.live .keep{height:143px}.live #panel p{font-size:13px}.live .answers button{min-height:48px}}
 [hidden]{display:none!important}

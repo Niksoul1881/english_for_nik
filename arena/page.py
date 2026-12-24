@@ -8,7 +8,7 @@ page="""<!doctype html>
 <title>Арена · Полевой английский</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../duel/ui/arena.css"><link rel="stylesheet" href="../duel/ui/citadel.css?v=34">
-<link rel="stylesheet" href="court.css?v=35">
+<link rel="stylesheet" href="court.css?v=36">
 <script type="module" src="court.mjs?v=35"></script></head>
 <body><main id="court">
 <header><a href="../">‹ Курс</a><a href="../duel/">С компьютером</a><button id="user">Мой профиль</button></header>
