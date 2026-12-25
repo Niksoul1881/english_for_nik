@@ -26,6 +26,7 @@ function suit(own=equipped,enemy=0,marks=homeData?.marks||0,other=0){
 arena.addEventListener('ready3d',()=>{
  suit()
  if(!last&&$('#rivals'))paintRival()
+ if(!last&&$('#trail'))paintQuest()
  if(last?.players){
   const i=last.i||0
   suit(last.players[i]?.kit,last.players[1-i]?.kit,last.players[i]?.marks,last.players[1-i]?.marks)
@@ -67,7 +68,7 @@ function login(){
 }
 async function boot(op='me',params={}){
  me=(await api(op,params)).me
- if(location.hash==='#solo')return
+ if(['#solo','#campaign'].includes(location.hash))return
  if(!me)return login()
  $('#user').innerHTML=shield(me.crest)+esc(me.nick)
  await enter()

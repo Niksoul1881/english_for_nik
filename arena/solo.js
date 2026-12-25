@@ -1,5 +1,5 @@
 let engine,solo=null,selection=0,recordKey='',records=[],prefs={}
-const soloEntry=()=>'<button class="ai-entry" data-act="solo">'+shield(2)+'<span><b>С компьютером</b><span>Четыре соперника · без регистрации</span></span><i>›</i></button>'
+const soloEntry=()=>campaignEntry()+'<button class="ai-entry" data-act="solo">'+shield(2)+'<span><b>Быстрый бой</b><span>С компьютером · свои настройки</span></span><i>›</i></button>'
 function saveSolo(){
  try{localStorage.setItem(recordKey,JSON.stringify({records,prefs}))}catch{say('Не удалось сохранить результат в браузере')}
 }
@@ -43,8 +43,8 @@ function soloSettings(){
  const speed=timed&&!['sound','phonetics'].includes(mode)
  $('#rule').textContent=timed?'На ответ '+({words:'13,5',grammar:'16',casual:'13,5–20'}[mode]||'20')+' секунд. '+(speed?'Если оба правы, отрыв в секунду даёт 5 урона. Время соперника смоделировано.':'Скорость не даёт бонуса.'):'Думай сколько нужно. Если оба правы, удар блокируется.'
 }
-async function soloSetup(){
- stop();const n=serial;code='';hash('solo');resetBoard();under.innerHTML=''
+async function loadSolo(route){
+ stop();const n=serial;code='';hash(route);resetBoard();under.innerHTML=''
  document.body.classList.add('solo')
  $('#switch').href='./';$('#switch').textContent='С другом'
  $('#user').hidden=true
@@ -52,7 +52,7 @@ async function soloSetup(){
  $('#brand').innerHTML='<b>Без рейтинга</b>'
  panel.innerHTML='<p>Готовим тренировку…</p>'
  try{
-  engine=await import('./opponent.mjs?v=38')
+  engine=await import('./opponent.mjs?v=39')
   recordKey='arenaSolo1.'+(await credential).slice(0,20)
  }catch{
   if(n===serial)panel.innerHTML=title('Тренировка','Не удалось загрузить задания')+btn('reload','Повторить','primary')
@@ -65,7 +65,11 @@ async function soloSetup(){
  records=engine.rivals.map((_,j)=>({games:Number(saved.records?.[j]?.games)||0,wins:Number(saved.records?.[j]?.wins)||0}))
  selection=Number.isInteger(prefs.tier)&&engine.rivals[prefs.tier]?prefs.tier:0
  level=Math.max(1,Math.min(70,Math.trunc(+prefs.level||level)))
- panel.innerHTML=title('Тренировка　/　до 10 ходов','Выбери соперника')+
+ return true
+}
+async function soloSetup(){
+ if(!await loadSolo('solo'))return
+ panel.innerHTML=campaignEntry()+title('Свободный бой　/　до 10 ходов','Выбери соперника')+
  '<div id="rivals">'+engine.rivals.map((bot,i)=>'<button data-act="rival:'+i+'">'+shield(bot.crest===me?.crest?4:bot.crest)+'<span><b>'+bot.nick+'</b><span>'+['Легко','Средне','Сложно','Мастер'][i]+'</span></span></button>').join('')+'</div>'+
  '<p id="style" aria-live="polite"></p>'+
  '<div class="settings">'+picker()+'<label>Формат<select id="mode">'+opts(soloModes)+'</select></label></div>'+
@@ -98,18 +102,19 @@ async function missing(cache,files){
  return result
 }
 actions.download=async()=>{
- remember()
- const info=$('#offlineInfo'),chosen=prefs.mode==='phonetics'?1:prefs.level,place=prefs.place
+ const stage=$('#trail')?engine.mission(current):null
+ if(!stage)remember()
+ const info=$('#offlineInfo'),chosen=stage?.level??(prefs.mode==='phonetics'?1:prefs.level),place=stage?.place??prefs.place
  info.textContent='Сохраняю арену и записи урока '+chosen+'…'
  try{
   await navigator.serviceWorker.register('./offline.js',{scope:'./'})
   await navigator.serviceWorker.ready
   const cache=await caches.open(cacheKey)
-  const core=['./','court.css?v=38','court.mjs?v=38','opponent.mjs?v=38',
+  const core=['./','court.css?v=39','court.mjs?v=39','opponent.mjs?v=39',
    ...['arena.css','citadel.css?v=34','combat.mjs?v=34','keep.mjs?v=37','merge.mjs','three.mjs','yard.png'].map(x=>'../duel/ui/'+x)]
   if(place)core.push('place-'+place+'.png')
-  const files=await missing(cache,core.concat(engine.clips(chosen)))
-  if(files.length)await cache.addAll(files)
+  const files=await missing(cache,core.slice(1).concat(engine.clips(chosen)))
+  await cache.addAll([new Request(new URL('./',location.href),{cache:'reload'}),...files])
   info.textContent='Сохранено · '+places[place]+' и звук урока '+chosen+'. Добавь эту страницу в закладки. Текстовые режимы работают без сети для всех уроков.'
  }catch{info.textContent='Сохранить не удалось. Проверь интернет, свободное место и доступ к хранилищу браузера.'}
 }
@@ -136,7 +141,8 @@ function rivalResult(s,l){
  const block=l.win===2?'Оба ответили '+(l.ok[0]?'верно':'с ошибкой')+'.':l.damage===0?'Щит поглотил урон.':''
  return '<div class="versus">'+esc(s.players[1].nick)+(l.ok[1]?' ответил верно':' ошибся')+(timing?them+'<br>Ты'+you:'')+(block?'<br>'+block:'')+'</div>'
 }
-if(location.hash==='#solo'||(!navigator.onLine&&!location.hash))soloSetup()
+if(location.hash==='#campaign'||(!navigator.onLine&&!location.hash))campaign()
+else if(location.hash==='#solo')soloSetup()
 else boot().catch(err=>{
- if(location.hash!=='#solo')panel.innerHTML=soloEntry()+title('Связь с ареной',err.message)+btn('reload','Повторить','primary')
+ if(!['#solo','#campaign'].includes(location.hash))panel.innerHTML=soloEntry()+title('Связь с ареной',err.message)+btn('reload','Повторить','primary')
 })

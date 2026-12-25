@@ -141,3 +141,49 @@ audio{max-width:100%}
  .solo .settings{gap:8px}
 }
 
+#panel .journey{background:linear-gradient(120deg,#56341e,#272420 72%);border-color:#e4b26e;margin-bottom:9px}
+#panel .journey+.ai-entry{background:#102225;border-color:#496464;color:#f1e7ce}
+.chapter,.challenger,.ladder>div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.chapter{font-size:14px;color:#ffcf80}
+#trail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;gap:7px;margin:17px 0 24px}
+#trail:before{content:'';position:absolute;top:50%;height:2px;background:#ad8d58;left:8px;right:8px}
+#trail button{position:relative;background:#102123;color:#ffe1a3;display:grid;justify-items:center;align-content:center;gap:6px;min-width:0;margin:0;padding:12px 0;border-radius:6px 6px 22px 22px;border:1px solid #6a6249;min-height:71px}
+#trail button[disabled]{opacity:1;color:#92a6a6;background:#1f3034;border-color:#3e5152}
+#trail button[aria-current]{background:linear-gradient(#ffdc90,#ebb45e);border-color:#ffe9b0;color:#36230c;box-shadow:0 6px 18px #13121284}
+#trail b{font:bold 20px Georgia,serif}
+.stars{color:#ffd579;letter-spacing:2px;font:18px/1 system-ui}
+#trail .stars{letter-spacing:1px;font-size:clamp(10px,1vw,13px)}
+.stars em{font-style:normal;color:#59645e}
+#trail button[aria-current] .stars{color:#533409}
+#trail button[aria-current] .stars em{color:#b38542}
+#court .challenger{justify-content:flex-start;gap:14px;background:#102024;padding:13px;border-radius:12px}
+.challenger svg{height:40px}
+.challenger span,.ladder span span{display:block;color:#a6c1bf;font-size:14px;margin-top:3px}
+#panel [data-act=march],#panel [data-act=advance]{width:100%;margin:2px 0 10px}
+#panel .path-options label{min-height:44px;display:flex;gap:10px;align-items:center;cursor:pointer}
+#panel .path-options input{width:20px;height:20px;accent-color:#ffc674;margin:0}
+#court .tip{color:#b5cbc9;font-size:14px;line-height:1.55;border-top:1px solid #ffffff24;padding-top:12px;margin:8px 0}
+.ladder,.spoils{padding:16px;border:1px solid #ac855646;border-radius:12px;background:linear-gradient(120deg,#352b20,#202629);margin-bottom:14px}
+.ladder>div{justify-content:flex-start;gap:12px}
+.ladder strong{margin-left:auto;color:#ffd88e}
+.ladder progress{width:100%;height:9px;margin:14px 0 5px;border:none;accent-color:#ffc479;background:#081113}
+.ladder progress::-webkit-progress-bar{background:#081113;border-radius:20px}
+.ladder progress::-webkit-progress-value{background:linear-gradient(90deg,#c98942,#ffdf94);border-radius:20px}
+#court .ladder p,#court .spoils p{margin:0;color:#ecd3a5;font-size:14px}
+.spoils strong{display:block;margin:10px 0 5px;font:22px/1.26 Georgia,serif}
+#panel .read-more{width:100%;background:transparent}
+#titles h1{overflow-wrap:anywhere}
+#titles>div:first-child{min-width:0}
+#brand{flex-shrink:0}
+@media(min-width:941px){.solo.live #titles h1{font-size:clamp(30px,3vw,48px)}}
+@media(max-width:600px){
+ #trail{gap:4px;margin:11px 0 16px}
+ #trail button{min-height:57px;padding:8px 0;gap:4px;border-radius:5px 5px 16px 16px}
+ #trail b{font-size:17px}
+ #trail .stars{letter-spacing:0}
+ #court .plot{font-size:14px;margin:10px 0}
+ #court .challenger{padding:9px}
+ .challenger svg{height:32px}
+ .ladder{padding:12px}
+}
+

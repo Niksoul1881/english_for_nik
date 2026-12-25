@@ -23,7 +23,7 @@ function prepare(s,now){
  s.end=s.untimed?Infinity:s.start+duration
  if(save&&s.rescue===0)return
  const q=s.qs[1]
- const correct=Math.random()<bot.accuracy*(save ? .82 : 1)
+ const correct=Math.random()<(s.quest?.accuracy??bot.accuracy)*(save ? .82 : 1)
  const wrong=q.type==='b'?q.choices.join(' '):pick(q.choices.filter(x=>!accepted(q,x)))
  // Commit before the player's first click. CPU times are simulated, so a quick
  // player never has to wait for the full thinking time after answering.
@@ -31,16 +31,29 @@ function prepare(s,now){
  const value=save?(correct?q.word:''):correct?q.target:wrong
  s.cpu={op:'answer',seq:s.seq,phase:s.phase,value,move:save?'':strategy(s,bot),ms}
 }
-export function soloGame({code,player,tier,level,mode,place,untimed},now){
+export function soloGame({code,player,tier,level,mode,place,untimed,campaign=false,audio=true},now){
  const bot=rivals[tier]
  check(bot&&Number.isInteger(level)&&level>=1&&level<=70,'Выбери урок от 1 до 70')
  check(['words','grammar','casual','build','sound','phonetics'].includes(mode),'Выбери формат тренировки')
  const cpu={nick:bot.nick,crest:bot.crest===player.crest?4:bot.crest,kit:bot.kit}
  const s={code,tier,mode,place,untimed,players:[player,cpu],levels:[level,level],hp:[100,100],
   seq:0,history:[],combo:[0,0],ready:[false,false],saved:[false,false]}
+ if(campaign){
+  s.quest=mission(level)
+  s.deck=itinerary(level,audio)
+  s.untimed=true
+  if(s.quest.boss)cpu.kit=Math.min(8,cpu.kit+2)
+ }
  startGame(s,now)
  prepare(s,now)
  return s
+}
+export function silentQuestion(s){
+ const old=s.qs[0]
+ if(!old.audio)return
+ const q=old.type==='s'?{...old,type:'w',audio:null,prompt:old.word}:
+  {...old,type:'r',audio:null,prompt:lexicon[Number(old.key.slice(1))][1]}
+ s.qs=[q,q]
 }
 export function playSolo(s,p,now){
  const key=()=>s.phase+'-'+s.seq
@@ -62,5 +75,5 @@ export function playSolo(s,p,now){
    s.ready[1]=true
   }
  }
- return {...viewGame(s,0,now),solo:true,tier:s.tier,untimed:s.untimed,rescueNote:s.rescueNote}
+ return {...viewGame(s,0,now),solo:true,tier:s.tier,untimed:s.untimed,rescueNote:s.rescueNote,quest:s.quest}
 }

@@ -45,7 +45,7 @@ function question(type,lvl,seen=[],fixed=null){
 function startGame(s,now){
  s.energy??=[0,0]
  s.seq++;s.phase='live';s.answers=[null,null];s.start=now+(s.seq===1?3500:2200)
- const type=({grammar:'g',sound:'s',words:s.seq%2?'w':'r',phonetics:'f',build:'b'})[s.mode]||(['w','r','w','g','r','w','g','b','r','b'][s.seq-1])
+ const type=s.deck?.[s.seq-1]||({grammar:'g',sound:'s',words:s.seq%2?'w':'r',phonetics:'f',build:'b'})[s.mode]||(['w','r','w','g','r','w','g','b','r','b'][s.seq-1])
  const ranked=s.mode==='rank',low=Math.min(...s.levels)
  const next=(l,i)=>question(type,l,s.history.map(h=>h.qs[i].key))
  const a=next(ranked?low:s.levels[0],0)
