@@ -64,6 +64,7 @@ with sync_playwright() as w:
   p.wait_for_selector('.answers button')
   assert 'Бой 02' in p.inner_text('h1')
   click('suspend')
+  p.wait_for_selector('[data-act=giveUpJourney]')
   assert '1 / 70' in p.inner_text('#brand')
   p.once('dialog',lambda d:d.accept())
   click('giveUpJourney')

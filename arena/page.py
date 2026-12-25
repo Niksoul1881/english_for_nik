@@ -21,11 +21,19 @@ page="""<!doctype html>
 <div id="toast" role="status" hidden></div></main></body></html>"""
 Path('../app/arena/index.html').write_bytes(page.encode())
 topics=[json.loads(Path(f'../app/units/{i}.json').read_text('utf8'))['titleRu'] for i in range(1,71)]
+effects=[Path('../app/arena',f'contact-{name}.mp3') for name in ('swing','shield','plate')]
+if any(p.exists() for p in effects) and not all(p.is_file() and p.stat().st_size>500 for p in effects):
+ raise RuntimeError('Provide the three reviewed contact recordings together')
 for out,names in [('court.mjs','login.js hall.js fight.js replay.js tournament.js campaign.js solo.js'),
                   ('opponent.mjs','bank.mjs game.mjs extra.mjs formats.mjs ai.mjs journey.mjs'),
                   ('court.css','theme.css match.css solo.css campaign.css')]:
  prefix='const topics='+json.dumps(topics,ensure_ascii=False)+'\n' if out=='opponent.mjs' else ''
- Path('../app/arena',out).write_bytes((prefix+'\n'.join(Path(n).read_text('utf8') for n in names.split())+'\n').encode())
+ code=prefix+'\n'.join(Path(n).read_text('utf8') for n in names.split())+'\n'
+ if out=='court.mjs' and effects[0].exists():
+  code=code.replace('import {exchange}', 'import {exchange as combatExchange}',1)
+  code=code.replace("const core=['./',","const core=['./',"+json.dumps([p.name for p in effects])[1:-1]+',',1)
+  code=Path('weapons.mjs').read_text('utf8')+'\nconst exchange=withCombatAudio(combatExchange,armCombatAudio())\n'+code
+ Path('../app/arena',out).write_bytes(code.encode())
 # Use the course byte-range implementation for saved pronunciation clips.
 sw=Path('../app/sw.js').read_text('utf8')
 media=sw[sw.index('async function media'):sw.index("self.addEventListener('install'")]
