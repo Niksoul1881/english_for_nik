@@ -4,6 +4,11 @@ const el=document.createElement('section')
 el.id='school';document.querySelector('main').append(el)
 const head=document.querySelector('main>header'),sosBtn=document.querySelector('#sos-open')
 head.insertBefore(sosBtn,document.querySelector('#theme'))
+const accountOpen=document.createElement('button')
+accountOpen.id='account-open';accountOpen.type='button'
+accountOpen.textContent=localStorage.linkCode?'Профиль':'Войти'
+accountOpen.onclick=()=>devices()
+head.insertBefore(accountOpen,sosBtn)
 const nav=[...document.querySelectorAll('body>nav button')]
 const titles=['Сегодня','Курс','Практика','Прогресс']
 let active=0,cleanup=()=>{},actions=[],screen=null
@@ -201,14 +206,17 @@ function home(){
  panel('Мой день',list.map(([id,name,m])=>btn(id+' · '+name+'　'+Math.floor(sum(day(),Infinity,null,id)/60000)+' / '+m+' мин'+(db.done[day()+'-'+id]?' ✓':''),()=>startBlock(id,m))).join('')+btn('Есть несколько минут',shortBlock))+
  panel((dayIndex()===6?'Сегодня · ':'')+'Боевая задача',btn(taskTitle(i)+' · '+(db.tasks[i]?.status||'Попробовать'),()=>mission(i)))+
  panel('Повторения',btn('Карточки · '+repeatCount(),review)+db.reminders.map(h).join(' · '))+
- btn('Открыть урок '+position()+' · '+lessonName,()=>lesson(position(),point().block)))
+ btn('Фонетика · 44 звука',()=>phonics(()=>go(0)))+btn('Открыть урок '+position()+' · '+lessonName,()=>lesson(position(),point().block)))
 }
 function shortBlock(){render('Есть N минут',()=>panel('Один блок',input('Сколько минут?','mins',10,'number','min="1" max="120"')+pick('Занятие','kind',['Теория','Карточки','Слух'])+btn('Начать',()=>{
  const m=+q('#mins').value;if(!Number.isInteger(m)||m<1||m>120)return info('Введи от 1 до 120 минут.')
  startBlock('ABC'[q('#kind').selectedIndex],m,true)
 },true)))}
 function lesson(num,block=0){
- render('Урок '+String(num).padStart(2,'0'),()=>btn('Назад',()=>go(active))+'<iframe title="Урок"></iframe>')
+ render('Урок '+String(num).padStart(2,'0'),()=>'<div class="reader-nav">'+btn('Назад',()=>go(active))+btn('Фонетика',()=>{
+  const p=point(),origin=active
+  phonics(()=>{active=origin;desk.select([0,1,2,6][origin]);lesson(p.lesson,p.block)})
+ })+btn(localStorage.linkCode?'Аккаунт · '+(localStorage.accountLabel||'Ученик'):'Войти',devices)+'</div><iframe title="Урок"></iframe>')
  el.classList.add('reader');clock()
  const f=q('iframe')
  f.onload=()=>{desk.reader(f);L.bind(f.contentDocument);f.contentWindow.addEventListener('pagehide',()=>L.flush())}
@@ -235,9 +243,24 @@ function legacy(id,track,fn){
  reset();tab(id);if(fn)fn()
  L.scope(track,fn?.name||id)
 }
+function phonics(leave=()=>go(2)){
+ active=2;desk.select(3)
+ render('Фонетика',()=>'<div id="ph-studio"></div>',0)
+ el.classList.add('phonetic')
+ const release=window.mountPronunciation(q('#ph-studio'),leave,kind=>{
+  const back=()=>phonics(leave)
+  bankSection=1
+  legacy('sounds',0,()=>{
+   if(kind==='images')imageCards(0)
+   if(kind==='game')openSoundGame(back)
+   routeBar('Фонетика',back)
+  })
+ })
+ cleanup=()=>{release();el.replaceChildren();el.classList.remove('phonetic')}
+}
 function review(){legacy('sounds',3,()=>openReview(()=>go(2)))}
 function practiceHub(){
- render('Практика',()=>panel('Выбери занятие',btn('Звуки · 44',()=>{bankSection=1;legacy('sounds',0)})+btn('Карточки · '+repeatCount(),review)+btn('Слова и разговорники',()=>{bankSection=0;legacy('sounds',3)})+btn('Аудирование',()=>lesson(position(),4))+btn('Письмо и речь',()=>lesson(position(),6))+btn('Видео и субтитры',video)+btn('Живой разговор',meeting)+btn('Архив записей',()=>legacy('sounds',2,()=>openVoiceArchive(()=>go(2))))+btn('Дуэль слов',()=>location.assign('./arena/?v=34'))+btn('SOS-фразы',()=>sosBtn.click()))+btn('Грамматика',grammar)+btn('Боевые задачи',missions))
+ render('Практика',()=>panel('Выбери занятие',btn('Фонетика · 44 звука',()=>phonics(),true)+btn('Карточки · '+repeatCount(),review)+btn('Слова и разговорники',()=>{bankSection=0;legacy('sounds',3)})+btn('Аудирование',()=>lesson(position(),4))+btn('Письмо и речь',()=>lesson(position(),6))+btn('Видео и субтитры',video)+btn('Живой разговор',meeting)+btn('Архив записей',()=>legacy('sounds',2,()=>openVoiceArchive(()=>go(2))))+btn('Дуэль слов',()=>location.assign('./arena/?v=34'))+btn('SOS-фразы',()=>sosBtn.click()))+btn('Грамматика',grammar)+btn('Боевые задачи',missions))
 }
 function hours(){
  const from=nowWeek()
@@ -249,11 +272,17 @@ function hours(){
 function weekly(){
  render('Итоги недели',()=>panel('Факт · '+format(sum(nowWeek()))+' из 12 ч',Array.from({length:4},(_,i)=>`<p>С ${dt(add(nowWeek(),-7*i))} · ${format(sum(add(nowWeek(),-7*i),add(nowWeek(),7-7*i)))}</p>`).join(''))+panel('Задачи за неделю',(db.fieldHistory||[]).filter(t=>t.at>=nowWeek()).map(t=>`<p>${h(t.topic)} · ${h(t.status)} · ${h(t.note)}</p>`).join('')||btn('Выбрать первую задачу',missions))+hours()+backupPanel()+btn('К репетитору',tutor),7)
 }
+function soundProgress(){
+ const table=phoneticState()
+ const complete=window.fieldSounds.filter(([sym])=>{const x=table[sym];return x?.spoken&&x.total&&x.correct===x.total}).length
+ const studied=(id,items)=>items.filter((_,i)=>table[id+i]?.studied).length
+ return panel('Фонетика',"<p>Звуки · "+complete+" из 44<br>Мини-проверки · "+studied('guide',window.pronunciationGuides)+" из 18<br>Диалоги · "+studied('story',window.pronunciationStories)+" из 4</p>"+btn('К фонетике',()=>phonics(()=>go(3))))
+}
 function progressView(){
  const d=db.diagnostic
  const graded=attempts().filter(a=>typeof a.correct==='boolean'),success=graded.filter(a=>a.correct).length
  const totals='<div class="scoreline">'+[[graded.length,'Проверено ответов'],[success,'Верных'],[graded.length-success,'Ошибок'],[graded.length?Math.round(success*100/graded.length)+'%':'—','Точность']].map(([n,t])=>'<div><strong>'+n+'</strong>'+t+'</div>').join('')+'</div>'
- render('Прогресс',()=>totals+btn('Личный аккаунт и устройства',devices)+panel('Этап '+db.stage+' · '+S.names[db.stage],(d.at?`<p>Старт ${dt(d.at)} · EF SET ${h(d.ef)}</p>`+S.skills.map(k=>h(k)+' · '+h(d[k])).join('<br>'):'Проверь четыре навыка, чтобы увидеть стартовый уровень.')+'<p>Боевые задачи · '+S.tasksDone()+' из 5</p>'+btn('Итоги недели',weekly)+btn('Мои задачи',missions)+btn('Ошибки недели · '+errors().length,()=>legacy('sounds',7,()=>openErrorLog(()=>go(3))))+btn('Обмен с репетитором',tutor)+btn('Настройки',settings))+history()+backupPanel()+hours())
+ render('Прогресс',()=>totals+btn('Личный аккаунт и устройства',devices)+soundProgress()+panel('Этап '+db.stage+' · '+S.names[db.stage],(d.at?`<p>Старт ${dt(d.at)} · EF SET ${h(d.ef)}</p>`+S.skills.map(k=>h(k)+' · '+h(d[k])).join('<br>'):'Проверь четыре навыка, чтобы увидеть стартовый уровень.')+'<p>Боевые задачи · '+S.tasksDone()+' из 5</p>'+btn('Итоги недели',weekly)+btn('Мои задачи',missions)+btn('Ошибки недели · '+errors().length,()=>legacy('sounds',7,()=>openErrorLog(()=>go(3))))+btn('Обмен с репетитором',tutor)+btn('Настройки',settings))+history()+backupPanel()+hours())
 }
 function backupPanel(){
  return panel('Резервная копия',`<p>${Date.now()-db.backup>604800000?'Сохрани копию на этой неделе.':'Последняя выгрузка '+dt(db.backup)} Включает записи и ответы. При очистке браузера восстановить данные можно только из файла.</p>`+
@@ -272,8 +301,10 @@ function backupPanel(){
 }
 const grammarTopics=['Порядок слов','I am и you are','Вопросы с be','A и an','The','Множественное число','Местоимения','Чей предмет','Настоящее время','Do и does','Отрицания','Вопросительные слова','Время и даты','Место и направление','There is и there are','Can и could','Просьбы','Сколько и сколько стоит','Исчисляемые слова','Прилагательные','Сравнение','Команды','Действие сейчас','Обычно или сейчас','Was и were','Прошлое с ed','Неправильные глаголы','Вопросы с did','Will','Going to','Наречия частоты','Длительность','Советы и необходимость','Связки мысли','Present Perfect','Прошлое и результат','Условия','Страдательный залог','Косвенные вопросы','Описание данных']
 function grammar(){
- render('Грамматика',()=>panel('40 тем · ориентир 40 часов','<p>Выбери пробел. Посмотри до 15 минут объяснения и составь пять своих предложений.</p><a href="https://www.youtube.com/@englishplaylists" target="_blank" rel="noopener">English Galaxy</a>')+grammarTopics.map((t,i)=>pick((i+1)+'. '+t,'g'+i,['Не начата','Пробел','Закрыта'],db.grammar[i])).join('')+btn('К практике',()=>lesson(position(),3)),4)
- el.querySelectorAll('select').forEach((s,i)=>s.onchange=()=>{db.grammar[i]=s.value;save()})
+ render('Грамматика',()=>panel('Где изучать грамматику','<p>Начни с урока 2. В разделе «Теория» посмотри на примеры с переводом. Затем открой «Практику» и проверь ответы. Отметки в списке ниже ты ставишь сам.</p>'+
+ [[2,'Как представиться · I am, you are, a и an'],[3,'Действия и отрицания'],[4,'Вопросы с Do you']].map(([n,title])=>'<div class="grammar-route"><b>'+n+' · '+title+'</b>'+btn('Теория',()=>lesson(n,3))+btn('Практика',()=>lesson(n,5))+'</div>').join(''))+
+ panel('40 тем · самооценка','<p>Выбери пробел. Посмотри до 15 минут объяснения и составь пять своих предложений.</p><a href="https://www.youtube.com/@englishplaylists" target="_blank" rel="noopener">English Galaxy</a>')+grammarTopics.map((t,i)=>pick((i+1)+'. '+t,'g'+i,['Не начата','Пробел','Закрыта'],db.grammar[i])).join('')+btn('К практике',()=>lesson(position(),5)),4)
+ el.querySelectorAll('select').forEach((s,i)=>s.onchange=()=>{db.grammar[i]=s.value;db.grammarAt=db.grammarAt||{};db.grammarAt[i]=Date.now();save();window.dispatchEvent(new Event('grammar-progress'))})
 }
 function dated(){
  const d=new Date();return input('Дата','date',[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),'date')+input('Минуты вне приложения','duration',20,'number','min="1" max="1440"')+input('Тема','topic')
@@ -317,9 +348,10 @@ function welcome(i=0){
  if(i===1)persistPrefs()
  if(i===2){let m=+q('#minutes').value;if(!Number.isInteger(m)||m<15||m>600)return info('Укажи от 15 до 600 минут.');db.settings.minutes=m;db.ready=true}
  db.welcome=i+1;save();i===2?go(1):welcome(i+1)
- },true)+btn('Начать с уроков',()=>{db.ready=true;save();go(1)})))
+ },true)+btn('Фонетика · 44 звука',()=>phonics(()=>welcome(0)))+btn('Начать с уроков',()=>{db.ready=true;save();go(1)})))
 }
 function devices(){
+ active=3;desk.select(7)
  render('Аккаунт',()=>panel('Личный прогресс','<div id="pair"></div>')+backupPanel())
  if(window.mountPair)mountPair(q('#pair'))
 }
@@ -327,17 +359,18 @@ const desk=fieldDesktop({pos:position,point,blocks,render,button:btn,lesson,sett
  if(i<3)return go(i)
  if(i===6)return go(3)
  active=i===7?3:2
- if(i===3){bankSection=1;legacy('sounds',0)}
+ if(i===3)return phonics()
  if(i===4)review()
  if(i===5)location.assign('./arena/?v=34')
  if(i===7)devices()
 }})
 function go(i){active=i;desk.select([0,1,2,6][i]);[home,course,practiceHub,progressView][i]();clock()}
 nav.forEach((b,i)=>{b.querySelector('span').textContent=titles[i];b.onclick=()=>go(i)})
-document.addEventListener('play',e=>{if(e.target.closest?.('#school')&&screen!=='Диагностика'&&!screen.startsWith('Проверка'))L.scope(1,'Слух')},true)
-document.addEventListener('ended',e=>{if(e.target.closest?.('#school')&&screen!=='Диагностика'&&!screen.startsWith('Проверка'))L.scope(2,'Сцена')},true)
+document.addEventListener('play',e=>{if(e.target.closest?.('#school')&&screen!=='Фонетика'&&screen!=='Диагностика'&&!screen.startsWith('Проверка'))L.scope(1,'Слух')},true)
+document.addEventListener('ended',e=>{if(e.target.closest?.('#school')&&screen!=='Фонетика'&&screen!=='Диагностика'&&!screen.startsWith('Проверка'))L.scope(2,'Сцена')},true)
 document.querySelector('#route-exit').removeAttribute('autofocus')
 window.schoolGo=go
-if(new URLSearchParams(location.search).has("account"))devices();else if(db.ready||desk.wide.matches)go(0);else welcome(db.welcome||0)
+const query=new URLSearchParams(location.search)
+if(query.has('account'))devices();else if(query.has('phonetics'))phonics();else if(db.ready||desk.wide.matches||localStorage.linkCode)go(0);else welcome(db.welcome||0)
 clock()
 })()

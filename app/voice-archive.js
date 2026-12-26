@@ -1,6 +1,6 @@
 // Voice never leaves this browser. IndexedDB stores the original audio Blob.
 const fieldVoice=(()=>{
-  const key='field-voice-archive', period=28;
+  const key=localStorage.voiceLibrary||'field-voice-archive', period=28;
   const connect=()=>new Promise((resolve,reject)=>{
     const req=indexedDB.open(key,1);
     req.onupgradeneeded=()=>req.result.createObjectStore('records',{keyPath:'id'});

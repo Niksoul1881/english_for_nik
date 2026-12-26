@@ -185,7 +185,16 @@ function phoneticWord([row,i]){
 const phoneticStateKey='field-phonetics-v1';
 function phoneticState(){try{return JSON.parse(localStorage.getItem(phoneticStateKey)||'{}')||{};}catch{return {};}}
 function phoneticSave(symbol,detail){
-  try{const state=phoneticState();state[symbol]={...state[symbol],...detail};localStorage.setItem(phoneticStateKey,JSON.stringify(state));}catch{}
+  try{
+    const state=phoneticState(),old=state[symbol]||{}
+    const next={...old,...detail,updated:Date.now()}
+    if(detail.total&&old.total&&old.correct*detail.total>detail.correct*old.total){
+      next.correct=old.correct;next.total=old.total
+    }
+    state[symbol]=next
+    localStorage.setItem(phoneticStateKey,JSON.stringify(state))
+    window.dispatchEvent(new Event('phonetic-progress'))
+  }catch{}
 }
 function mouthDrawing(kind){
   const vowels={'high':[68,45],'near-high':[89,65],'low-front':[104,121],'mid-front':[79,90],'mid-centre':[133,105],'centre':[136,81],
@@ -365,7 +374,7 @@ async function record(btn, feedback){
       if(id!==generation)return;
       if(recordingURL)URL.revokeObjectURL(recordingURL);
       recordingURL=URL.createObjectURL(new Blob(chunks,{type:chunks[0]?.type||'audio/webm'}));
-      const audio=$('#recording');
+      const audio=btn.closest('.ph-record')?.querySelector('audio')||$('#recording');
       audio.src=recordingURL;audio.hidden=false;btn.textContent='● Перезаписать';
     };
     recorder.start();btn.textContent='■ Остановить';

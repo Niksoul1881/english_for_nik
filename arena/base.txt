@@ -2,13 +2,14 @@ const pages='https://niksoul1881.github.io'
 const reply=(body,status=200,extra={})=>new Response(body,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Access-Control-Allow-Origin':pages,'Access-Control-Expose-Headers':'X-Revision',...extra}})
 export default {async fetch(request,env){
  const u=new URL(request.url)
- if(u.pathname!='/api/progress')return env.ASSETS?env.ASSETS.fetch(request):reply('Missing assets',404)
+ const login=u.pathname==='/api/account'
+ if(!login&&u.pathname!='/api/progress')return env.ASSETS?env.ASSETS.fetch(request):reply('Missing assets',404)
  const k=request.headers.get('X-Field-Id')||''
  const origin=request.headers.get('Origin')
  if(origin&&origin!==u.origin&&origin!==pages)return reply('',403)
  if(request.method==='OPTIONS')return reply(null,204,{'Access-Control-Allow-Methods':'GET, PUT','Access-Control-Allow-Headers':'X-Field-Id, X-Revision, Content-Type','Access-Control-Max-Age':'600'})
  if(!/^[a-f0-9]{64}$/.test(k))return reply('',403)
- const name='journals/'+k
+ const name=(login?'account-v1/':'journals/')+k
  if(request.method==='GET'){
   const obj=await env.BUCKET.get(name)
   return obj?reply(obj.body,200,{'X-Revision':obj.etag,'Content-Type':'application/octet-stream'}):reply('',404)
@@ -17,6 +18,8 @@ export default {async fetch(request,env){
  const rev=request.headers.get('X-Revision')
  if(!/^(new|[a-f0-9]{32})$/.test(rev||''))return reply('',400)
  const size=Number(request.headers.get('content-length'))
+ // A login can only be claimed once. Its encrypted key is never replaced by a journal write.
+ if(login&&(rev!=='new'||size!==76))return reply('',400)
  if(size<30||size>1000000||!Number.isInteger(size))return reply('',413)
  const body=await request.arrayBuffer()
  if(body.byteLength!==size)return reply('',400)

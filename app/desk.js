@@ -6,7 +6,7 @@ rail.id='rail'
 document.body.append(rail)
 const paths=['M3 11 12 3l9 8v10h-6v-7H9v7H3Z','M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15','M6 4v16l14-8Z','M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4','M5 5h16v16H5ZM2 17V2h15M9 10h8m-8 5h5','M3 19 18 4l2 2L5 21H3ZM4 4l5 5m6 6 6 6','M4 20v-6m7 6V5m7 15V9','M20 9A8 8 0 0 0 5 7L3 9m0-5v5h5m-4 6a8 8 0 0 0 15 2l2-2m0 5v-5h-5']
 const icon=i=>'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[i]+'"/></svg>'
-const menu=['Сегодня','Все уроки','Практика','Фонетика','Словарь','Дуэль слов','Прогресс','Устройства']
+const menu=['Сегодня','Все уроки','Практика','Фонетика','Словарь','Дуэль слов','Прогресс','Аккаунт']
 rail.innerHTML='<div class="wordmark"><b>↗</b>ПОЛЕВОЙ<br>АНГЛИЙСКИЙ</div>'+menu.map((t,i)=>(i===0?'<small>Обучение</small>':i===3?'<small>Тренажёры</small>':i===6?'<small>Личный раздел</small>':'')+'<button>'+icon(i)+t+'</button>').join('')+'<div class="footmark">FIELD ENGLISH　/　70</div>'
 rail.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{api.route(i);select(i)})
 function select(i){rail.querySelectorAll('button').forEach((b,n)=>b.classList.toggle('chosen',n===i))}
@@ -30,7 +30,7 @@ api.render('Сегодня',()=>`<div class="dash"><section class="trail">${pic}
 <section class="sheet todaygoal"><h3>Цель на сегодня</h3><div class="donut" style="--pct:${pct}%"><strong>${pct}%</strong></div><b>${Math.floor(ms/60000)} из ${target} мин</b>${api.button('Изменить план',api.settings)}</section>
 <section class="sheet agenda"><h3>План занятий</h3>${rows.map(([id,t,m,done])=>api.button((done?'✓':id)+'　　 '+t+'　 ·　 '+m+' мин',()=>api.start(id,m))).join('')}${api.button('Есть несколько минут?',api.short)}</section>
 <section class="sheet"><h3>Эта неделя</h3><b>${L.format(L.sum(L.week(Date.now())))}</b> из 12 ч<div class="bars">${chart}</div>${api.button('Моя статистика',()=>api.route(6))}</section>
-<section class="sheet fast"><h3>Быстрая практика</h3>${api.button('Слова · '+api.repeat(),api.review)}${api.button('Аудирование',()=>api.lesson(n,4))}${api.button('Звуки · 44',()=>api.route(3))}${api.button('Задача дня',api.mission)}</section></div>`)
+<section class="sheet fast"><h3>Быстрая практика</h3>${api.button('Слова · '+api.repeat(),api.review)}${api.button('Аудирование',()=>api.lesson(n,4))}${api.button('Фонетика · 44 звука',()=>api.route(3))}${api.button('Задача дня',api.mission)}</section></div>`)
 }
 function reader(frame){
 const doc=frame.contentDocument
@@ -46,7 +46,7 @@ if(!side){side=document.createElement('aside');side.className='lessonTools';root
 const doc=frame.contentDocument
 if(!doc)return
 const key='field-note-'+n
-side.innerHTML='<small>УРОК '+n+'　/　70</small><h3>Содержание</h3>'+names.map((name,i)=>'<button class="'+(i===j?'here':'')+'">'+(i+1)+'　'+name+'</button>').join('')+'<details><summary>Слова и аудио</summary><div></div></details><label>Мои заметки<textarea rows="4" placeholder="Фраза или вопрос…"></textarea></label><small>Сохранение на устройстве</small>'
+side.innerHTML='<small>УРОК '+n+'　/　70</small><h3>Содержание</h3>'+names.map((name,i)=>'<button class="'+(i===j?'here':'')+'">'+(i+1)+'　'+name+'</button>').join('')+'<details><summary>Слова и аудио</summary><div></div></details><label>Мои заметки<textarea rows="4" placeholder="Фраза или вопрос…"></textarea></label><small>Заметки только на этом устройстве</small>'
 side.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const s=doc.querySelector('#section');s.value=i;s.dispatchEvent(new Event('change'))})
 const ta=side.querySelector('textarea');ta.value=localStorage.getItem(key)||'';ta.oninput=()=>localStorage.setItem(key,ta.value)
 const details=side.querySelector('details')
