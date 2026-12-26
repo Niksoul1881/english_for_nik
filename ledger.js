@@ -26,7 +26,7 @@ if(!blocked&&!localStorage.getItem(K)){
 }
 let mode=null,started=0,last=0,restoring=false
 function flush(now=Date.now()){
- if(!mode||!started||restoring)return
+ if(!mode||!started||restoring||window.fieldChanging)return
  const end=Math.min(now,last+180000)
  let cursor=started
  while(cursor<end){
@@ -54,7 +54,7 @@ function forecast(){
  return [['A2',190],['B1',375],['B2',550]].map(([label,h])=>[label,sum()>=h*36e5?'часы набраны':pace>=.01?new Date(add(now,Math.ceil((h-sum()/36e5)/pace))).toLocaleDateString('ru-RU'):'мало данных'])
 }
 function records(write){return new Promise((ok,no)=>{
- const req=indexedDB.open('field-voice-archive',1)
+ const req=indexedDB.open(localStorage.voiceLibrary||'field-voice-archive',1)
  req.onupgradeneeded=()=>req.result.createObjectStore('records',{keyPath:'id'})
  req.onerror=()=>no(req.error)
  req.onsuccess=()=>{const conn=req.result,tx=conn.transaction('records',write?'readwrite':'readonly'),store=tx.objectStore('records')

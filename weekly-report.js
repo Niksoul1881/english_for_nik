@@ -16,7 +16,7 @@ const fieldStudyStats=(()=>{
     return data;
   }
   function flush(now=Date.now()){
-    if(start===null)return;
+    if(start===null||window.fieldChanging)return;
     const end=Math.min(now,last+idle);
     if(end>start){
       try{
