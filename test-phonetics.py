@@ -30,6 +30,9 @@ with sync_playwright() as pl:
         p.set_default_timeout(12000 if live else 4500)
         p.on('pageerror',lambda e: errors.append(str(e)))
         p.on('dialog',lambda d:d.accept())
+        if live:
+            p.on('response',lambda r:print(w,r.request.method,r.url.split('/api/')[-1].split('?')[0],r.status,flush=True) if '/api/' in r.url else None)
+            p.on('requestfailed',lambda r:print(w,r.method,r.failure,flush=True) if '/api/' in r.url else None)
         p.route('https://telegram.org/**',lambda r:r.fulfill(status=200,body=''))
         if not live:p.route('**/api/*',vault)
         p.add_init_script('window.plays=[]; const original=HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play=function(){window.plays.push(this);return original.call(this)}')
@@ -125,7 +128,11 @@ with sync_playwright() as pl:
     a.locator('#pair details details summary').click()
     a.fill('#account-name','Test')
     a.click('#make')
-    a.wait_for_selector('#show-code',timeout=25000)
+    try:
+        a.wait_for_selector('#show-code',timeout=25000)
+    except Exception:
+        print('legacy',a.locator('#pair-status').all_text_contents(),a.evaluate('[!!localStorage.linkCode,!!localStorage.linkGroup]'),errors,flush=True)
+        raise
     code=a.input_value('#code')
     import secrets
     who='ctp'+secrets.token_hex(7)
