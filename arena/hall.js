@@ -1,4 +1,49 @@
 const types={casual:'Дружеский',rank:'Рейтинговый',grammar:'Грамматика',words:'Словарь',sound:'На слух',build:'Собрать фразу',phonetics:'Фонетика'}
+const modeText={
+ casual:['Смешанный','Разные задания','Переводи слова, вставляй пропуски и собирай фразы.'],
+ words:['Слова','EN ↔ RU','Выбирай перевод с английского на русский и обратно.'],
+ grammar:['Грамматика','I ___ Alex','Заполни пропуск. После каждого ответа увидишь разбор правила.'],
+ build:['Предложения','Собрать фразу','Прочитай перевод и поставь английские слова в нужном порядке.'],
+ sound:['На слух','Слово → перевод','Прослушай запись и выбери перевод. Можно включить её повторно.'],
+ phonetics:['Фонетика','Различить звуки','Сравни похожие по звучанию слова из первого урока.'],
+ rank:['Рейтинг','±16 RP','Одинаковые вопросы на общем уровне. Рейтинг меняется после трёх и более ходов.']
+}
+const modePaths={
+ casual:'M4 5h4c4 0 4 14 8 14h4m-3-3 3 3-3 3M4 19h4c2 0 3-3 4-6m1-5q1-3 3-3h4m-3-3 3 3-3 3',
+ words:'M3 5h18M8 3v2m6 0C13 12 9 16 3 18M6 9q2 5 6 6m1 6 4-10 4 10m-6-4h5',
+ grammar:'M2 5q6-2 10 1 4-3 10-1v15q-6-2-10 1-4-3-10-1zM12 6v15M5 9h4m6 0h4m-14 4h3m7 0h3',
+ build:'M2 4h7v6H2zm11 0h9v6h-9zM2 14h12v6H2zm16 0h4v6h-4z',
+ sound:'M3 14v-3a9 9 0 0 1 18 0v3M3 13h4v7H5a2 2 0 0 1-2-2zM21 13h-4v7h2a2 2 0 0 0 2-2z',
+ phonetics:'M3 10v4m4-8v12m5-16v20m5-15v10m4-7v4',
+ rank:'M6 3h12v5q0 7-6 7T6 8zM6 5H2q0 6 5 6m11-6h4q0 6-5 6m-5 4v5m-5 1h10'
+}
+function modeCards(select,locked=false){
+ const wrap=document.createElement('div')
+ wrap.className='mode-picker'
+ const modes=Object.keys(modeText).filter(k=>Array.from(select.options).some(o=>o.value===k))
+ wrap.innerHTML='<small>Тип боя</small><div class="modes-grid" role="group" aria-label="Тип боя">'+modes.map(k=>'<button type="button" data-mode="'+k+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+modePaths[k]+'"/></svg><span>'+modeText[k][0]+'<small>'+modeText[k][1]+'</small></span></button>').join('')+'</div><p class="mode-note" aria-live="polite"></p>'
+ const label=select.closest('label')
+ label.classList.add('mode-source')
+ select.tabIndex=-1
+ select.setAttribute('aria-hidden','true')
+ label.after(wrap)
+ const paint=()=>{
+  const mode=select.value
+  for(const b of wrap.querySelectorAll('button')){
+   b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
+   b.disabled=locked
+  }
+  wrap.querySelector('.mode-note').textContent=locked?'Уже идёт бой. Новый формат можно выбрать после него.':modeText[mode][2]
+ }
+ wrap.onclick=e=>{
+  const b=e.target.closest('button[data-mode]')
+  if(!b||locked)return
+  select.value=b.dataset.mode
+  select.dispatchEvent(new Event('change'))
+ }
+ select.addEventListener('change',paint)
+ paint()
+}
 const places=['Двор стражи','Королевский турнир','Мост крепости','Деревня','Лесная дорога','Ночная стража','После битвы','Тронный зал']
 let code='',timer,serial=0,scene='',homeData=null,level=1,last=null,posting=false
 try{level=Number(JSON.parse(localStorage.fullCoursePoint).lesson)||1}catch{}
@@ -17,6 +62,8 @@ function stop(){
  clearTimeout(timer);sound?.pause();serial++;scene='';last=null
 }
 function resetBoard(){
+ delete arena.dataset.fallen;delete arena.dataset.ending;arena.dataset.pose='idle'
+ arena.querySelectorAll('.hit-number').forEach(x=>x.remove())
  document.body.classList.remove('live')
  $('#brand').textContent=''
  $('#round').textContent='Англия'
@@ -79,6 +126,7 @@ async function hall(){
   else describe()
  }
  describe()
+ modeCards($('#mode'))
  panel.insertAdjacentHTML('beforeend',btn('armour','Оружейная · '+solved.size*10+' XP')+
  '<details><summary>Есть приглашение?</summary><label>Ссылка или код комнаты<input id="joinCode" autocomplete="off"></label>'+btn('fromCode','Открыть приглашение')+'</details>')
  arena.dispatchEvent(new CustomEvent('livery',{detail:[me.crest,me.crest===1?0:1]}));suit()
@@ -123,7 +171,9 @@ actions.dress=j=>{if(+j<=unlocked){equipped=+j;localStorage.arenaKit=j;suit();ac
 const rank=rp=>['Оруженосец','Стражник','Воин','Рыцарь','Барон','Граф','Герцог','Король'][Math.max(0,Math.min(7,Math.floor(rp/200)-3))]
 actions.board=()=>{
  if(code||location.hash)return
- panel.innerHTML=title('Личный круг','Таблица лидеров')+homeData.board.map((k,j)=>{
+ const selectedMode=$('#mode')?.value||'casual'
+ if($('#level'))selected()
+ panel.innerHTML=title('Личный круг','Таблица лидеров')+'<label>Тип боя для вызова<select id="friend-mode">'+opts(types)+'</select></label>'+homeData.board.map((k,j)=>{
   const stats=homeData.rivals[k.id]
   const fmt=f=>[0,1].map(f).join(' / ')
   const detail=stats?'<details><summary>Очные бои · '+stats.results.slice(0,5).join(' ')+'</summary>'+
@@ -133,8 +183,9 @@ actions.board=()=>{
    '<br>Лучшая серия　'+stats.best.join(' / ')+'</p></details>':''
   return '<div class="line">'+(j+1)+'. '+person(k)+'<b>'+k.rp+' RP</b></div><small>'+rank(k.rp)+'</small><p>Победы '+k.wins+' · ничьи '+k.draws+' · поражения '+(k.games-k.wins-k.draws)+'</p>'+detail+(k.id===me.id?'':btn('challenge:'+k.id,homeData.now-k.seen<60000?'Вызвать · в сети':'Вызвать'))
  }).join('')+'<p>После боя друг остаётся здесь. Вызов появится у него при открытии зала. RP начисляются за рейтинговые бои от трёх ходов.</p>'+btn('home','В зал')
+ $('#friend-mode').value=selectedMode
 }
-actions.challenge=async id=>openRoom((await api('create',{mode:'casual',invite:id,level})).code)
+actions.challenge=async id=>openRoom((await api('create',{mode:$('#friend-mode').value,invite:id,level,place:+localStorage.arenaPlace||0})).code)
 actions.create=async()=>openRoom((await api('create',{level:selected(),mode:$('#mode').value,place:+$('#place').value})).code)
 actions.open=id=>openRoom(id)
 async function openRoom(id){

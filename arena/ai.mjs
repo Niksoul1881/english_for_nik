@@ -39,8 +39,9 @@ export function soloGame({code,player,tier,level,mode,place,untimed,campaign=fal
  const s={code,tier,mode,place,untimed,players:[player,cpu],levels:[level,level],hp:[100,100],
   seq:0,history:[],combo:[0,0],ready:[false,false],saved:[false,false]}
  if(campaign){
+  check(mode!=='phonetics','Для фонетики выбери быстрый бой')
   s.quest=mission(level)
-  s.deck=itinerary(level,audio)
+  s.deck=itinerary(level,audio,mode)
   s.untimed=true
   if(s.quest.boss)cpu.kit=Math.min(8,cpu.kit+2)
  }

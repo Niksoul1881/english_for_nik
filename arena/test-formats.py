@@ -20,7 +20,8 @@ with sync_playwright() as w:
   return p
  a=player(0,base)
  for mode in ('build','phonetics'):
-  a.select_option('#mode',mode)
+  a.click('[data-mode="'+mode+'"]')
+  assert a.input_value('#mode')==mode
   a.fill('#level','45')
   a.click('[data-act=create]')
   link=a.input_value('#invite').replace(base,site)
@@ -51,6 +52,7 @@ with sync_playwright() as w:
   for p in (a,c):
    p.wait_for_selector('[data-act=again]')
   if mode=='build':
+   assert a.locator('[data-act=fix]').count(),a.inner_text('#panel')[:230]
    a.click('[data-act=fix]')
    a.wait_for_selector('#tokens')
    c.click('[data-act=ghost]')

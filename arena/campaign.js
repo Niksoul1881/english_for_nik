@@ -59,17 +59,30 @@ async function campaign(j){
  '<div id="trail">'+nodes+'</div>'+
  '<small>'+(q.boss?'Бой с командиром':'Поединок')+' · Урок '+pad(current)+'</small><h2>'+esc(q.topic)+'</h2>'+
  '<div class="challenger">'+shield(bot.crest===me?.crest?4:bot.crest)+'<div><b>'+bot.rank+' '+bot.nick+'</b><span>'+places[q.place]+' · '+(q.boss?'командир':'до 10 ходов')+'</span></div></div>'+
- '<p class="plot">'+esc(q.story)+'</p>'+btn('march',heading,'primary')+
+ '<p class="plot">'+esc(q.story)+'</p>'+
+ '<label>Формат<select id="quest-mode">'+opts({casual:'Смешанный',words:'Слова',grammar:'Грамматика',build:'Предложения',sound:'На слух'})+'</select></label>'+
+ btn('march',heading,'primary')+
  (pending?btn('giveUpJourney','Сдаться и вернуться на карту'):'')+
  '<div class="path-options"><label><input id="flow" type="checkbox" '+(pathOptions.auto===false?'':'checked')+'> Автоход после верного ответа</label>'+
- (!pending?'<label><input id="speech" type="checkbox" '+(pathOptions.audio===false?'':'checked')+'> Задания на слух</label>':'')+'</div>'+
- '<p class="tip">Победи по здоровью или ответь верно 8 раз при ничьей. Ошибки можно разбирать без таймера.</p>'+
+ (!pending?'<label id="audio-option"><input id="speech" type="checkbox" '+(pathOptions.audio===false?'':'checked')+'> Задания на слух</label>':'')+'</div>'+
+ '<p class="tip">Верно — бьёшь ты, ошибка — удар по тебе. Если ответы разные, базовый урон 20, при одинаковом результате — 10. У соперника при нуле HP бой окончен. Ошибки можно разбирать без таймера.</p>'+
  (prev||next?'<div class="chapter">'+(prev?btn('stage:'+(start-5),'‹ Глава '+q.chapter):'')+(next?btn('stage:'+(start+5),'Глава '+(q.chapter+2)+' ›'):'')+btn('campaign','К текущему')+'</div>':'')
  under.innerHTML=ladder(r)+
  '<details class="tray"><summary>Опыт и награды</summary><p>За верный ответ — 5 XP, за прохождение боя — ещё 100. Вторая звезда даётся за точность от 80%, третья — за бой без ошибок. Каждая дополнительная звезда даёт 25 XP.</p><p>Засчитывается лучший результат боя. Повтори его, чтобы получить недостающий опыт. Снаряжение надевается само и меняет внешний вид. Каждая глава добавляет знак на щит, до восьми знаков.</p><p>Бои сохраняются на этом устройстве отдельно от оценок курса и рейтинга друзей.</p></details>'+
  (canSave()?'<div class="tray">'+btn('download','Сохранить бой без сети')+'<p id="offlineInfo" role="status">Карта, задания и озвучка этого урока.</p></div>':'')+btn('solo','Быстрый бой · выбрать условия')
  $('#flow').onchange=e=>{pathOptions.auto=e.target.checked;writeJourney()}
  if($('#speech'))$('#speech').onchange=e=>{pathOptions.audio=e.target.checked;writeJourney()}
+ const selector=$('#quest-mode')
+ selector.value=suspended?.mode||pathOptions.mode||'casual'
+ selector.disabled=!!pending
+ selector.onchange=()=>{
+  if(pending)return
+  pathOptions.mode=selector.value
+  $('#audio-option').hidden=selector.value!=='casual'
+  writeJourney()
+ }
+ modeCards(selector,!!pending)
+ if(!pending)$('#audio-option').hidden=selector.value!=='casual'
  paintQuest()
  window.scrollTo(0,0)
 }
@@ -80,9 +93,11 @@ async function march(level=current){
  const r=engine.report(book)
  if(level<1||level>r.front||suspended&&suspended.quest.level!==level)return
  const q=engine.mission(level),n=serial
- let audio=pathOptions.audio!==false
+ const mode=suspended?.mode||pathOptions.mode||'casual'
+ let audio=mode==='sound'||mode==='casual'&&pathOptions.audio!==false
  if(!navigator.onLine&&audio){
   try{audio=canSave()&&!(await missing(await caches.open(cacheKey),engine.clips(level))).length}catch{audio=false}
+  if(!audio&&mode==='sound'&&!suspended){say('Для этого боя нужна озвучка. Сохрани её с интернетом или выбери другой тип боя.');return}
   if(!audio)say('Озвучка не сохранена. Этот бой пройдёт с текстом.')
  }
  if(n!==serial)return
@@ -92,11 +107,11 @@ async function march(level=current){
  if(suspended){
   solo=suspended;solo.code=code
   solo.start=performance.now()+500;solo.end=Infinity;solo.until=Infinity
-  if(!audio&&solo.deck)solo.deck=engine.itinerary(level,false)
+  if(!audio&&solo.deck)solo.deck=engine.itinerary(level,false,mode)
   if(solo.phase==='live'&&solo.qs[0].audio&&!audio)engine.silentQuestion(solo)
  }else{
   const player={nick:me?.nick||'Ты',crest:me?.crest||0,kit:Math.max(equipped,r.kit),marks:Math.floor(r.wins/5)}
-  solo=engine.soloGame({code,level,player,tier:q.tier,place:q.place,mode:'casual',campaign:true,audio},performance.now())
+  solo=engine.soloGame({code,level,player,tier:q.tier,place:q.place,mode,campaign:true,audio},performance.now())
  }
  window.scrollTo(0,0)
  return refresh()

@@ -8,9 +8,9 @@ page="""<!doctype html>
 <meta name="theme-color" content="#101817"><meta name="referrer" content="no-referrer">
 <title>Арена · Полевой английский</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="../duel/ui/arena.css"><link rel="stylesheet" href="../duel/ui/citadel.css?v=34">
-<link rel="stylesheet" href="court.css?v=39">
-<script type="module" src="court.mjs?v=39"></script></head>
+<link rel="stylesheet" href="../duel/ui/arena.css"><link rel="stylesheet" href="../duel/ui/citadel.css?v=41">
+<link rel="stylesheet" href="court.css?v=41">
+<script type="module" src="court.mjs?v=41"></script></head>
 <body><main id="court">
 <header><a href="../">‹ Курс</a><a id="switch" href="#campaign">Прохождение</a><button id="user">Мой профиль</button></header>
 <div id="titles"><div><small>ПОЛЕВОЙ АНГЛИЙСКИЙ　 /　 XV ВЕК</small><h1>Арена</h1></div><div id="brand"></div></div>
@@ -26,7 +26,7 @@ if any(p.exists() for p in effects) and not all(p.is_file() and p.stat().st_size
  raise RuntimeError('Provide the three reviewed contact recordings together')
 for out,names in [('court.mjs','login.js hall.js fight.js replay.js tournament.js campaign.js solo.js'),
                   ('opponent.mjs','bank.mjs game.mjs extra.mjs formats.mjs ai.mjs journey.mjs'),
-                  ('court.css','theme.css match.css solo.css campaign.css')]:
+                  ('court.css','theme.css match.css solo.css campaign.css choices.css')]:
  prefix='const topics='+json.dumps(topics,ensure_ascii=False)+'\n' if out=='opponent.mjs' else ''
  code=prefix+'\n'.join(Path(n).read_text('utf8') for n in names.split())+'\n'
  if out=='court.mjs' and effects[0].exists():

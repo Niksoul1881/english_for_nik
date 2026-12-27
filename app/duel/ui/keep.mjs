@@ -239,7 +239,7 @@ function mantle(k,stride,shock,angle){
  }
  attr.needsUpdate=true;geo.computeVertexNormals()
 }
-const sparks=Array.from({length:18},()=>{const m=box(scene,new T.MeshBasicMaterial({color:rand()<.5?0xffdb73:0xff6f12}),0,0,0,.009,.055,.009);m.visible=false;m.castShadow=false;return [m,rand()*8-4,rand()*6-1,rand()*5-2]})
+const sparks=Array.from({length:32},()=>{const m=box(scene,new T.MeshBasicMaterial({color:rand()<.5?0xffdb73:0xff6f12}),0,0,0,.008,.074,.008);m.visible=false;m.castShadow=false;return [m,rand()*8-4,rand()*6-1,rand()*5-2]})
 const flash=new T.PointLight(0xffb541,0,4);flash.position.set(0,1.43,.5);scene.add(flash)
 const arena=document.querySelector('.arena')
 scene.environmentIntensity=1.28
@@ -287,6 +287,113 @@ const ramp=(t,a,b)=>{const x=S((t-a)/(b-a));return x*x*(3-2*x)}
 const pulse=(t,a,b,c,d)=>ramp(t,a,b)-ramp(t,c,d)
 const touch=new V(),aim=new V(),grip=new V(),q=new T.Quaternion(),mixQ=new T.Quaternion()
 let motion=null,last=0,pan=0,winner=null,fall=0,clock=0,ready=0
+// The hip is the pivot. As the cuirass tips over, slide the heels ahead of it.
+// Equipment leaves the hand in world space with the orientation from the release frame.
+let knocked=false
+const drops=[]
+function resetFinish(){
+ winner=null;fall=0;knocked=false
+ for(const d of drops)scene.remove(d.mesh)
+ drops.length=0
+ for(const k of [hero,rival]){
+  k.weapon.visible=k.shield.visible=true
+  k.cloth.visible=true
+ }
+}
+function disarm(k,shield){
+ const held=shield?k.shield:k.weapon
+ if(!held.visible)return
+ const mesh=held.clone()
+ held.getWorldPosition(mesh.position);held.getWorldQuaternion(mesh.quaternion)
+ held.getWorldScale(mesh.scale);scene.add(mesh);held.visible=false
+ const to=new V(shield?1.31*k.side:.87*k.side,shield?.055:.043,shield?.57:.83)
+ const end=shield?new T.Quaternion().setFromEuler(new T.Euler(-pi/2,0,k.side*.65)):
+  new T.Quaternion().setFromEuler(new T.Euler(0,-k.side*.22,k.side*pi/2,'YXZ'))
+ drops.push({mesh,from:mesh.position.clone(),q:mesh.quaternion.clone(),to,end,shield,side:k.side,at:clock})
+}
+function tumble(){
+ for(const d of drops){
+  const u=reduced.matches?1:S((clock-d.at)/(d.shield?.72:.87))
+  const f=Math.min(1,u/.76)
+  const {mesh}=d
+  mesh.position.lerpVectors(d.from,d.to,1-(1-u)**1.56)
+  mesh.position.y=d.to.y+(d.from.y-d.to.y)*(1-f*f)+.59*f*(1-f)
+  mesh.quaternion.copy(d.q).slerp(d.end,ramp(u,.02,.72))
+  if(u<.76){
+   mesh.rotateOnWorldAxis(up,d.side*(d.shield?2:1)*2*pi*f)
+   if(d.shield)mesh.rotateX(2*pi*f)
+  }else if(u<1){
+   const b=sin(pi*(u-.76)/.24)
+   mesh.position.y+=b*(d.shield?.064:.096)
+   mesh.rotateY(b*.29)
+  }
+ }
+}
+function finalPose(k,i,age){
+ const defeated=winner!==i
+ const d=-k.side
+ const ageIn=reduced.matches?4:age
+ const fade=ramp(ageIn,.12,1.05)
+ const approach=(v,t,p=fade)=>v+(t-v)*p
+ if(!defeated){
+  // Let the sword continue its cut before recovering to a quiet high guard.
+  const salute=ramp(ageIn,.52,1.48)
+  k.g.position.x=approach(k.g.position.x,-d*.94)
+  k.body.rotation.x=approach(k.body.rotation.x,.065)
+  k.body.rotation.y=approach(k.body.rotation.y,.12*d)
+  k.head.rotation.x=approach(k.head.rotation.x,.33)
+  k.arms[1].rotation.x=approach(k.arms[1].rotation.x,-.33,salute)
+  k.arms[1].rotation.z=approach(k.arms[1].rotation.z,.3,salute)
+  k.weapon.rotation.set(approach(k.weapon.rotation.x,1.42,salute),.05,approach(k.weapon.rotation.z,-.24,salute))
+  k.arms[0].rotation.x=approach(k.arms[0].rotation.x,.65)
+  return
+ }
+ const bend=ramp(ageIn,.08,.54)
+ const topple=knocked?ramp(ageIn,.29,1.04):0
+ const crush=pulse(ageIn,.025,.165,.22,.52)
+ const rebound=pulse(ageIn,1.01,1.12,1.14,1.35)
+ const collapse=knocked?topple:bend
+ const sway=sin(ageIn*pi*2)*.1*(1-fade)
+ k.g.position.x=approach(k.g.position.x,-d*(knocked?.66:1.04),collapse)-d*.32*crush
+ k.g.position.z=approach(k.g.position.z,-.065,fade)
+ k.g.rotation.y=approach(k.g.rotation.y,d*(knocked?1.39:1.13),fade)
+ k.body.position.y=approach(k.body.position.y,.483,bend)-.284*topple+.044*rebound
+ k.body.rotation.order='XYZ'
+ k.body.rotation.x=approach(k.body.rotation.x,knocked?-.28:.65,bend)-.53*crush-1.255*topple+.093*rebound
+ k.body.rotation.y=approach(k.body.rotation.y,.09*d,fade)+sway
+ k.body.rotation.z=approach(k.body.rotation.z,knocked?-.085*d:.12*d,fade)
+ k.head.rotation.set(approach(k.head.rotation.x,knocked?.08:.66,fade)-.28*crush+.18*rebound,
+  approach(k.head.rotation.y,.52*d,fade),approach(k.head.rotation.z,-.15*d,fade))
+ k.cloth.visible=topple<.85
+ for(const leg of k.legs){
+  const lead=leg.s===d
+  const planted=knocked?(lead?.755:.605):(lead?.396:-.385)
+  const offset=approach(leg.foot.position.z,planted,bend)+(knocked?.126*topple:0)
+  const lift=sin(pi*bend)*(lead?.08:.14)+.012*topple
+  plant(k,leg,offset,lift)
+  leg.foot.rotation.x-=1.29*topple
+  leg.foot.rotation.z+=leg.s*.36*topple
+ }
+ for(const [j,arm] of k.arms.entries()){
+  const sign=j?1:-1
+  arm.rotation.x=approach(arm.rotation.x,knocked?.31:j?.32:.56,fade)
+  arm.rotation.y=approach(arm.rotation.y,-sign*.27,fade)
+  arm.rotation.z=approach(arm.rotation.z,sign*(knocked?.8:.25),fade)+sign*crush*.38
+  k.elbows[j].rotation.x=approach(k.elbows[j].rotation.x,knocked?1.54:.32,fade)
+ }
+ if(!knocked){
+  k.weapon.rotation.x=approach(k.weapon.rotation.x,1.08,fade)
+  k.shield.rotation.y=approach(k.shield.rotation.y,i?1.36:-.32,fade)
+ }
+ if(ageIn>.16)disarm(k,false)
+ if(knocked&&ageIn>.31)disarm(k,true)
+}
+function victory(blue){
+ const victor=blue?0:1,ko=arena.dataset.ending==='knockout'
+ if(winner===victor&&ko===knocked)return
+ resetFinish()
+ winner=victor;knocked=ko;ready=clock
+}
 function resize(){
  const w=canvas.clientWidth,h=canvas.clientHeight
  if(!w||!h)return
@@ -319,7 +426,7 @@ const motes=new T.Points(dust,new T.PointsMaterial({color:0xc2a076,size:.031,tra
 motes.frustumCulled=false;scene.add(motes)
 const fan=new T.BufferGeometry(),strips=8,points=new Float32Array(strips*18)
 fan.setAttribute('position',new T.BufferAttribute(points,3))
-const blur=new T.Mesh(fan,new T.MeshBasicMaterial({color:0xfff8de,transparent:true,opacity:.15,side:T.DoubleSide,depthWrite:false}))
+const blur=new T.Mesh(fan,new T.MeshBasicMaterial({color:0xfff8de,transparent:true,opacity:.22,side:T.DoubleSide,depthWrite:false}))
 blur.frustumCulled=false;scene.add(blur)
 const sweep=[]
 function streak(k,visible){
@@ -340,7 +447,7 @@ function pose(k,i,t,a){
  const heavy=a?.heavy
  const high=a?.style===1
  const thrust=a?.style===2
- const lost=winner!==null&&winner!==i
+ const low=active&&a?.style===3
  const sway=reduced.matches?0:sin(clock*2.7+i*2.9)
  const shuffle=reduced.matches?0:pulse((clock+i*2.7)%6,.3,1,1.9,2.7)
  const brace=guard?pulse(t,-.38,-.045,.13,.61):0
@@ -352,20 +459,18 @@ function pose(k,i,t,a){
  const drive=active?pulse(t,-.295,-.005,.112,.72):0
  const recover=active?pulse(t,.055,.18,.21,.6):0
  const recoil=!active&&a?pulse(t,.016,.17,.22,.71)*(guard?.4:1):0
- const stagger=lost?fall:0
- const win=winner===i?fall:0
- const reach=heavy?.84:guard?.57:.755
+ const reach=heavy?.884:guard?.595:thrust?.895:.805
  const base=1.145-.077*shuffle
- const center=drive*reach-wind*.136+feint*.295-recoil*.31
+ const center=drive*reach-wind*.136+feint*.295-recoil*(heavy?.442:.354)
  k.g.position.x=direction*(center-base)
- k.g.position.z=.06*sin(clock*1.52+i)*Number(!reduced.matches)+.185*pivot-.32*slip+.09*recoil
+ k.g.position.z=.06*sin(clock*1.52+i)*Number(!reduced.matches)+.285*pivot-.43*slip+.185*recoil
  k.g.rotation.y=direction*(1.23+.23*pivot-.22*slip+.09*recoil)
- k.body.position.y=.883+.018*sway-.092*drive-.042*wind-.09*recoil-.138*feint-.158*slip-.36*stagger
- mantle(k,drive+.7*feint,stagger+recoil,i)
- k.body.rotation.set(.135+.043*sway+.29*drive-.195*wind-.55*recoil+.24*feint+.6*stagger,
+ k.body.position.y=.883+.018*sway-.092*drive-.042*wind-.09*recoil-.138*feint-.158*slip
+ mantle(k,drive+.7*feint,recoil,i)
+ k.body.rotation.set(.135+.043*sway+.29*drive-.195*wind-.71*recoil+.24*feint,
    direction*.19+.08*sway-.73*wind+.52*drive-.46*brace-.48*recoil,
    -.035*sway+.17*wind-.16*drive+.18*recoil)
- k.head.rotation.set(-.088-.18*drive+.14*wind-.31*recoil+.4*stagger,
+ k.head.rotation.set(-.088-.18*drive+.14*wind-.31*recoil,
    direction*.25-k.body.rotation.y*.83,.066*sway+.2*recoil)
  for(const leg of k.legs){
   const lead=leg.s===direction
@@ -374,14 +479,14 @@ function pose(k,i,t,a){
   const retreat=active?0:pulse(t,lead?.11:0,lead?.32:.155,lead?.39:.44,lead?.62:.714)
   const offset=phase*(lead?reach+.08:reach-.16)-retreat*.275+feint*(lead?.38:.17)
   const lift=sin(phase*pi)*.113+sin(retreat*pi)*.075+sin(feint*pi)*.082
-  plant(k,leg,forward+offset-center*.94+stagger*(lead?.23:-.28),lift)
+  plant(k,leg,forward+offset-center*.94,lift)
  }
  // Elbow flexion is independent of the shoulder windup.
  const [left,right]=k.arms
- right.rotation.set(-.11-.047*sway-(thrust?.26:1.04)*wind-.97*drive-.43*feint+.31*recoil-1.42*win,
+ right.rotation.set(-.11-.047*sway-(thrust?.26:1.04)*wind-.97*drive-.43*feint+.31*recoil,
   -.25+wind*.22-.34*drive+.14*recoil,.16+.52*wind+.16*drive)
- k.elbows[1].rotation.x=-.07-.38*wind+.83*drive+.32*recover+.26*stagger
- left.rotation.set(.16+.075*sway-.97*brace+.32*drive+.55*recoil+.41*stagger,
+ k.elbows[1].rotation.x=-.07-.38*wind+.83*drive+.32*recover
+ left.rotation.set(.16+.075*sway-.97*brace+.32*drive+.55*recoil,
    -.1+.58*brace-.55*drive-.72*recoil,-.08-.41*drive)
  k.elbows[0].rotation.x=-.12+.55*brace+.24*recoil
  k.shield.rotation.z=0
@@ -393,14 +498,28 @@ function pose(k,i,t,a){
   k.body.position.y-=.036*brace
   k.body.rotation.y-=.33*brace
  }
- k.weapon.rotation.set(1.02+.18*sway-(thrust?.4:1.59)*wind+.35*feint+.45*recoil+.6*stagger-.2*win,
+ k.weapon.rotation.set(1.02+.18*sway-(thrust?.4:1.59)*wind+.35*feint+.45*recoil,
    .06,.09+.48*wind-.36*drive)
  if(active){
   const cut=high?0:thrust?0:wind
+  const follow=pulse(t,.001,.155,.205,.515)
+  if(low){
+   k.body.position.y-=.196*drive
+   k.body.rotation.x+=.26*drive
+   right.rotation.x+=.43*drive
+   right.rotation.z+=.45*drive
+  }
+  if(high){
+   k.body.rotation.x+=.24*follow
+   right.rotation.x+=.51*follow
+  }else if(!thrust){
+   k.body.rotation.y+=.61*follow
+   right.rotation.y+=.53*follow
+  }
   k.body.rotation.y-=.53*cut
   right.rotation.z+=.84*cut
-  right.rotation.x-=high?.91*wind:0
-  k.weapon.rotation.x-=high?.36*wind:0
+  right.rotation.x-=high?1.1*wind:0
+  k.weapon.rotation.x-=high?.54*wind:0
   if(thrust){
    k.body.position.y-=.095*drive
    right.rotation.y+=.36*wind
@@ -415,7 +534,7 @@ function pose(k,i,t,a){
 function animate(ms){
  requestAnimationFrame(animate)
  if(document.hidden||ms-last<(motion?10:24))return
- const dt=Math.max(0,Math.min(.051,(ms-last)/1000))
+ const dt=Math.max(0,Math.min(motion||winner!==null?.115:.055,(ms-last)/1000))
  last=ms;clock+=dt
  brazier.intensity=[5,6,7].includes(setting)?3+.32*sin(clock*11)+.24*cos(clock*27):0
  floating.visible=!reduced.matches&&setting>=4
@@ -431,7 +550,7 @@ function animate(ms){
   }
   air.attributes.position.needsUpdate=true
  }
- if(winner!==null)fall=ramp(clock-ready,0,.71)
+ if(winner!==null)fall=reduced.matches?1:ramp(clock-ready,.12,1.3)
  let a=motion
  if(a){
   if(a.pre && a.t>.62){
@@ -442,26 +561,29 @@ function animate(ms){
   a.t+=dt*(slow?.48:a.heavy?.86:1)
   if(prev<0&&a.t>=0)a.t=0
  }
- const freeze=a?.heavy?.132:.077
+ const freeze=a?.lethal&&!a.pre?.144:a?.heavy?.099:.061
  const t=a?Math.min(0,a.t)+Math.max(0,a.t-freeze):2
  const blue=a?.kind==='attack',block=a?.kind==='block'||a?.pre
  const attacker=blue?hero:rival,defender=blue?rival:hero
  const left=pose(hero,0,t,a),right=pose(rival,1,t,a)
- const {drive}=blue?left:right
- const kick=t>=0?Math.exp(-t*14):0
+ if(winner!==null){
+  finalPose(hero,0,clock-ready);finalPose(rival,1,clock-ready);tumble()
+ }
+ const kick=a&&t>=0?Math.exp(-t*14):0
  if(a){
   // Aim the blade at the moving shield boss or pauldron at contact.
   if(t<=0){
    if(block)defender.shield.localToWorld(touch.set(0,.04,.11))
-   else defender.body.localToWorld(touch.set(-.04,a.style===1?.59:.405,.222))
+   else defender.body.localToWorld(touch.set(-.04,a.style===3?.166:a.style===1?.59:.405,.222))
   }
   const weapon=attacker.weapon
   weapon.getWorldPosition(grip)
   aim.copy(touch).sub(grip)
-  const arc=pulse(t,-.21,-.006,.17,.57)
-  if(t>0){aim.y+=(block?.66:-.46)*ramp(t,0,.21);aim.z+=.24*ramp(t,0,.25)}
+  const arc=pulse(t,-.262,-.006,.17,.57)
+  if(t>0){aim.y+=(block?.66:a.style===3?.62:a.style===1?-.86:-.46)*ramp(t,0,.21);aim.z+=(a.style===0?-.92:a.style===3?.95:.24)*ramp(t,0,.25)}
   const path=sin(pi*ramp(t,-.21,0))
-  if(a.style===0){aim.z+=.83*path;aim.y+=.14*path}
+  if(a.style===0){aim.z+=1.17*path;aim.y+=.23*path}
+  if(a.style===3){aim.z-=1.29*path;aim.y-=.62*path}
   if(a.style===1)aim.y+=1.38*path
   if(a.style===2&&t>0&&!block)aim.y+=.46*ramp(t,0,.21)
   const len=aim.length()
@@ -475,15 +597,15 @@ function animate(ms){
    a.impact()
   }
  }
- streak(attacker,a&&a.style!==2&&t>-.189&&t<.12)
+ streak(attacker,a&&a.style!==2&&t>-.201&&t<.16)
  const elapsed=a?a.t:2
  for(const [m,vx,vy,vz] of sparks){
-  m.visible=elapsed>=0&&elapsed<.32
+  m.visible=elapsed>=0&&elapsed<.42
   if(!m.visible)continue
-  m.position.copy(touch);m.position.x+=vx*elapsed*.53;m.position.y+=vy*elapsed*.52-5*elapsed**2;m.position.z+=vz*elapsed*.48
-  m.rotation.z=vx*elapsed*4;m.scale.setScalar(1-elapsed/.32)
+  m.position.copy(touch);m.position.x+=vx*elapsed*.61;m.position.y+=vy*elapsed*.52-5*elapsed**2;m.position.z+=vz*elapsed*.48
+  m.rotation.z=vx*elapsed*4;m.scale.setScalar((1-elapsed/.42)*(a?.heavy?1.41:1))
  }
- flash.position.copy(touch);flash.position.z+=.18;flash.intensity=(a?.heavy?2.1:1.1)*kick
+ flash.position.copy(touch);flash.position.z+=.18;flash.intensity=(a?.heavy?3.5:2.1)*kick
  motes.visible=!!a&&t>-.1&&t<.56
  if(motes.visible){
   const d=t+.1
@@ -494,30 +616,43 @@ function animate(ms){
   }
   motes.material.opacity=.62*(1-d/.66);dust.attributes.position.needsUpdate=true
  }
- const zoom=a?pulse(t,-.42,-.01,.082,.685):0
- const drift=reduced.matches?0:sin(clock*.52)*.22
+ const grounded=winner!==null&&knocked&&!reduced.matches?clock-ready-.91:2
+ if(grounded>=0&&grounded<.95){
+  motes.visible=true
+  const side=winner===0?1:-1
+  for(let n=0;n<50;n++){
+   const u=grounded*(.69+(n%7)*.23)
+   grit[3*n]=side*(.8+cos(n*7.37)*(.65+.4*u))
+   grit[3*n+1]=Math.max(0,u*(.35+n%9*.23)-u*u*2.7)
+   grit[3*n+2]=.04+sin(n*3.23)*(.23+.52*u)
+  }
+  motes.material.opacity=.86*(1-grounded/.95)
+  dust.attributes.position.needsUpdate=true
+ }
+ const zoom=a?pulse(t,-.47,-.02,.087,.72):0
+ const drift=reduced.matches?0:sin(clock*.52)*.19*(1-fall)
  const focus=blue?1:-1
- const intro=reduced.matches||a?0:1-ramp(clock-enterAt,0,2.1)
- camera.position.set((reduced.matches?0:pan)+drift+focus*(a?.lethal?.85:.42)*zoom+.046*kick*sin(clock*130),
-   1.24-.245*zoom+.039*kick*cos(clock*156),Math.max(4.14,6.32/camera.aspect)-zoom*(a?.heavy?.68:.53))
+ const intro=reduced.matches||a||winner!==null?0:1-ramp(clock-enterAt,0,2.1)
+ camera.position.set((reduced.matches?0:pan)+drift+focus*(a?.lethal?.97:a?.style===3?-.71:.62)*zoom+.076*kick*cos(clock*108),
+   1.24-(a?.style===3?.4:.215)*zoom+.068*kick*sin(clock*143)+fall*.39,Math.max(4.14,6.32/camera.aspect)-zoom*(a?.heavy?.94:.75)+.21*fall)
  camera.position.x-=intro*1.14;camera.position.y-=intro*.61;camera.position.z-=intro*.7
- camera.lookAt(.32*focus*zoom-.8*intro,1.052+.05*zoom+.13*intro,0)
+ camera.lookAt(.29*focus*zoom-.8*intro,1.052+(a?.style===3?-.19:.05)*zoom+.13*intro-.119*fall,0)
  renderer.render(scene,camera)
- if(a&&t>=.715){motion=null;a.finish()}
+ if(a&&t>=.715&&!a.pre&&(!a.lethal||clock-ready>1.55)){motion=null;a.finish()}
 }
 arena.addEventListener('exchange',e=>{
  if(renderer.getContext().isContextLost()||reduced.matches)return
  const spec=e.detail
  spec.claimed=true
  motion={...spec,t:spec.heavy||spec.tech==='feint'?-.63:-.54}
- if(spec.kind==='counter'||spec.heavy||spec.tech==='riposte'){
+ if(!spec.lethal&&(spec.kind==='counter'||spec.heavy||spec.tech==='riposte')){
   const next=motion
-  motion={...spec,kind:spec.tech==='riposte'&&spec.kind==='attack'?'hit':'attack',pre:true,next,t:-.45,style:0,heavy:false,impact(){
+  motion={...spec,kind:spec.kind==='attack'?'hit':'attack',pre:true,next,t:-.45,style:0,heavy:false,impact(){
    arena.querySelector('#banner').textContent=spec.tech==='riposte'?'Отбив клинка':spec.heavy?'Смена удара':'Соперник отбил клинок'
   }}
  }
 })
-arena.addEventListener('rival',e=>{const i=e.detail;winner=null;rival.team.color.set([0x772419,0x324331,0x2b313c,0x551726][i])})
+arena.addEventListener('rival',e=>{const i=e.detail;motion=null;resetFinish();rival.team.color.set([0x772419,0x324331,0x2b313c,0x551726][i])})
 arena.addEventListener('livery',e=>{
  for(const [i,k] of [hero,rival].entries()){
   k.team.color.set([0x205861,0x954531,0x545584,0x536329,0x772945,0x395680][e.detail[i]])
@@ -526,8 +661,9 @@ arena.addEventListener('livery',e=>{
 })
 arena.addEventListener('kit',e=>dress.forEach((fn,i)=>fn(e.detail[i]||0)))
 arena.addEventListener('honours',e=>honours.forEach((marks,i)=>marks.forEach((m,j)=>m.visible=j<e.detail[i])))
-arena.addEventListener('victor',e=>{winner=e.detail?0:1;ready=clock})
-canvas.addEventListener('webglcontextlost',()=>{canvas.hidden=true;host.style.display='block';motion?.finish();motion=null})
+arena.addEventListener('victor',e=>victory(e.detail))
+if(arena.dataset.fallen)victory(arena.dataset.fallen==='enemy')
+canvas.addEventListener('webglcontextlost',()=>{canvas.hidden=true;host.style.display='block';motion?.finish();motion=null;import('./film.mjs?v=41').catch(()=>{})},{once:true})
 host.after(canvas);host.style.display='none'
 new ResizeObserver(resize).observe(canvas)
 resize();arena.dispatchEvent(new Event('ready3d'));requestAnimationFrame(animate)

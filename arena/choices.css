@@ -1,0 +1,22 @@
+/* One set of choices in the campaign, local skirmish and invitation hall. */
+#panel .mode-source{position:absolute!important;width:1px!important;height:1px!important;opacity:0;pointer-events:none;overflow:hidden;padding:0;margin:0}
+#panel .mode-picker{margin:12px 0 10px;display:grid;gap:8px;grid-column:1/-1}
+#panel .mode-picker>small{font-weight:700;color:#e8c389}
+#panel .modes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#panel .modes-grid button{display:flex;align-items:center;text-align:left;gap:9px;padding:10px 11px;font:bold 15px/1.26 system-ui;min-height:60px;border-radius:10px;border:1px solid #81929252;background:#112228;color:#f6eedb;margin:0;overflow-wrap:normal;transition:background .16s,border-color .16s}
+#panel .modes-grid svg{width:22px;flex-shrink:0;color:#8ab9b1}
+#panel .modes-grid small{display:block;color:#a6bcbe;letter-spacing:0;font:400 12px/1.35 system-ui;text-transform:none;margin-top:3px}
+#panel .modes-grid [aria-pressed=true]{color:#ffe7b0;border-color:#e8b266;background:linear-gradient(120deg,#563e25,#382b1f);box-shadow:inset 0 0 0 1px #e8b26635;opacity:1}
+#panel .modes-grid button:hover:enabled{border-color:#e8b266}
+#panel .modes-grid [aria-pressed=true] :is(svg,small){color:#ffd185}
+#panel .modes-grid button:last-child:nth-child(odd){grid-column:1/-1}
+#panel .mode-note{margin:2px 0;font:14px/1.45 system-ui;color:#c5d6d6}
+#panel:has(#explain) .mode-note,#panel:has(#rivals) .mode-note,#panel .modes-grid:has(button:disabled) button[aria-pressed=false]{display:none}
+#panel .modes-grid:has(button:disabled) button[aria-pressed=true]{grid-column:1/-1}
+#panel .settings:has(.mode-picker){grid-template-columns:1fr}
+#panel .settings:has(.mode-picker)>label:first-child{display:flex;align-items:center;gap:15px}
+#panel .settings:has(.mode-picker) input{width:85px}
+#panel:has(#quest-mode) .plot{font-size:14px}
+#panel:has(#quest-mode) h2{font-size:clamp(23px,2.1vw,32px);line-height:1.13}
+@media(max-width:1270px){#panel .modes-grid button{padding:9px 7px;gap:6px;font-size:13px}#panel .modes-grid svg{width:17px}}
+@media(max-width:385px){#panel .modes-grid button{font-size:12px}#panel .modes-grid svg{display:none}#panel .modes-grid small{font-size:11px}}

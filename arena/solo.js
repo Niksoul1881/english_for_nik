@@ -41,7 +41,7 @@ function soloSettings(){
   phonetics:'Различай близкие звуки на слух. Здесь используются записи первого урока.'
  })[mode]
  const speed=timed&&!['sound','phonetics'].includes(mode)
- $('#rule').textContent=timed?'На ответ '+({words:'13,5',grammar:'16',casual:'13,5–20'}[mode]||'20')+' секунд. '+(speed?'Если оба правы, отрыв в секунду даёт 5 урона. Время соперника смоделировано.':'Скорость не даёт бонуса.'):'Думай сколько нужно. Если оба правы, удар блокируется.'
+ $('#rule').textContent=timed?'На ответ '+({words:'13,5',grammar:'16',casual:'13,5–20'}[mode]||'20')+' секунд. '+(speed?'Если оба правы, отрыв в секунду даёт 5 урона. Время соперника смоделировано.':'Скорость не даёт бонуса.'):'Без таймера. Если оба правы, ты наносишь 10 урона. Если оба ошиблись, теряешь 10.'
 }
 async function loadSolo(route){
  stop();const n=serial;code='';hash(route);resetBoard();under.innerHTML=''
@@ -52,7 +52,7 @@ async function loadSolo(route){
  $('#brand').innerHTML='<b>Без рейтинга</b>'
  panel.innerHTML='<p>Готовим тренировку…</p>'
  try{
-  engine=await import('./opponent.mjs?v=39')
+  engine=await import('./opponent.mjs?v=41')
   recordKey='arenaSolo1.'+(await credential).slice(0,20)
  }catch{
   if(n===serial)panel.innerHTML=title('Тренировка','Не удалось загрузить задания')+btn('reload','Повторить','primary')
@@ -76,7 +76,7 @@ async function soloSetup(){
  '<div class="settings pair"><label>Темп<select id="pace"><option value="calm">Без таймера</option><option value="timed">На время</option></select></label><label>Арена<select id="place">'+opts(places)+'</select></label></div>'+
  btn('beginSolo','Начать бой','primary')+'<p id="tip"></p><p id="rule"></p>'
  under.innerHTML='<div class="solo-score"><b id="score"></b><span>На этом устройстве</span></div>'+
- '<details class="tray"><summary>Как победить</summary><p>У тебя и соперника по 100 HP. Когда один отвечает верно, а второй ошибается, верный ответ наносит 20 урона. Два верных ответа заряжают приём. Выбери его перед следующим ответом.</p><p>При нуле HP есть один шанс вернуть 5 HP. Напечатай ответ на одно из заданий, в которых ошибся. После десятого хода побеждает тот, у кого больше здоровья.</p><p>Разбор ждёт тебя после каждого хода. Результат сохраняется в этом браузере и не меняет рейтинг боёв с друзьями.</p></details>'+
+ '<details class="tray"><summary>Как победить</summary><p>У тебя и соперника по 100 HP. Если один прав, а второй ошибся, базовый урон равен 20. Без таймера при двух верных ответах ты наносишь 10 урона, при двух ошибках получаешь 10. У соперника нет второго шанса при нуле HP. Два верных ответа заряжают приём. Выбери его перед следующим ответом.</p><p>При нуле HP есть один шанс вернуть 5 HP. Напечатай ответ на одно из заданий, в которых ошибся. После десятого хода побеждает тот, у кого больше здоровья.</p><p>Разбор ждёт тебя после каждого хода. Результат сохраняется в этом браузере и не меняет рейтинг боёв с друзьями.</p></details>'+
   (canSave()?'<div class="tray">'+btn('download','Сохранить для игры без сети')+'<p id="offlineInfo" role="status">Все текстовые задания, выбранная арена и звук для текущего урока. Открывай эту страницу в том же браузере.</p></div>':'')+
   '<a href="../duel/">Классическая тренировка · уроки 1–2</a>'
  $('#mode').value=Object.hasOwn(soloModes,prefs.mode)?prefs.mode:'casual'
@@ -85,6 +85,7 @@ async function soloSetup(){
  $('#place').onchange=()=>backdrop(+$('#place').value)
  $('#level').onchange=()=>{$('#level').value=selected()}
  $('#mode').onchange=$('#pace').onchange=soloSettings
+ modeCards($('#mode'))
  $('#place').onchange();soloSettings();paintRival()
  window.scrollTo(0,0)
 }
@@ -95,7 +96,7 @@ function remember(){
  saveSolo()
 }
 const canSave=()=>window.isSecureContext&&'serviceWorker' in navigator&&'caches' in window
-const cacheKey='solo-v38-'+new URL('./',location.href).pathname
+const cacheKey='solo-v41-'+new URL('./',location.href).pathname
 async function missing(cache,files){
  const result=[]
  for(const path of files)if(!await cache.match(path))result.push(path)
@@ -110,8 +111,9 @@ actions.download=async()=>{
   await navigator.serviceWorker.register('./offline.js',{scope:'./'})
   await navigator.serviceWorker.ready
   const cache=await caches.open(cacheKey)
-  const core=['./','court.css?v=39','court.mjs?v=39','opponent.mjs?v=39',
-   ...['arena.css','citadel.css?v=34','combat.mjs?v=34','keep.mjs?v=37','merge.mjs','three.mjs','yard.png'].map(x=>'../duel/ui/'+x)]
+  const core=['./','court.css?v=41','court.mjs?v=41','opponent.mjs?v=41',
+   ...['arena.css','citadel.css?v=41','combat.mjs?v=41','keep.mjs?v=41','merge.mjs','three.mjs','yard.png'].map(x=>'../duel/ui/'+x)]
+  if($('.film'))core.push('../duel/ui/film.mjs?v=41',...['rest','defend','win','loss','bow0','bow1','blue0','blue1','blue2','blue3','red0','red1','red2','red3'].map(x=>'../duel/ui/motions/'+x+'.webp'))
   if(place)core.push('place-'+place+'.png')
   const files=await missing(cache,core.slice(1).concat(engine.clips(chosen)))
   await cache.addAll([new Request(new URL('./',location.href),{cache:'reload'}),...files])

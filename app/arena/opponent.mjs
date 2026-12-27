@@ -62,10 +62,12 @@ function endGame(s,winner){
 function settle(s,now){
  const [a,b]=s.answers
  const speed=!s.untimed&&a.ok&&b.ok&&!['sound','phonetics'].includes(s.mode)&&Math.abs(a.ms-b.ms)>=1000
- const win=a.ok!==b.ok?(a.ok?0:1):speed?(a.ms<b.ms?0:1):2
+ // Only the local, untimed CPU encounter uses pressure damage. Network rooms keep symmetric turns.
+ const pressure=s.untimed&&!!s.cpu&&a.ok===b.ok
+ const win=pressure?(a.ok?0:1):a.ok!==b.ok?(a.ok?0:1):speed?(a.ms<b.ms?0:1):2
  const lost=1-win
  s.combo=s.combo.map((c,i)=>s.answers[i].ok?c+1:0)
- let damage=win===2?0:speed?5:20
+ let damage=win===2?0:speed?5:pressure?10:20
  const moves=s.answers.map(a=>a.move||'')
  if(win!==2){
   if(moves[win]==='press')damage+=5
@@ -79,7 +81,7 @@ function settle(s,now){
  s.history.push({qs:s.qs,answers:s.answers,win,damage,hp:[...s.hp],combo:[...s.combo]})
  s.phase='break';s.until=now+8500;s.ready=[false,false]
  if(damage&&s.hp[lost]===0){
-  if(!s.saved[lost]&&s.history.some(h=>!h.answers[lost].ok)){
+  if(!(s.cpu&&lost===1)&&!s.saved[lost]&&s.history.some(h=>!h.answers[lost].ok)){
    s.rescue=lost;s.saved[lost]=true
   }else endGame(s,win)
  }else if(s.seq===10)endGame(s,s.hp[0]===s.hp[1]?2:s.hp[0]>s.hp[1]?0:1)
@@ -250,7 +252,10 @@ function assembly(n){
  if(n===35)variants.push('Usually he starts at nine','He starts at nine usually')
  if(n===36)variants.push('I am now checking the numbers')
  if(n===59)variants.push('The pipeline has twice failed')
- return {key:'g'+n,type:'b',prompt,target,word,choices,why,retry:sentence,variants}
+ const item={key:'g'+n,type:'b',prompt,target,word,choices,why,retry:sentence,variants}
+ // A correct alternative such as a fronted time expression must also be scrambled.
+ for(let j=0;j<choices.length&&accepted(item,choices.join(' '));j++)choices.push(choices.shift())
+ return item
 }
 function accepted(q,answer){
  if(norm(q.target)===norm(answer))return true
@@ -299,8 +304,9 @@ export function soloGame({code,player,tier,level,mode,place,untimed,campaign=fal
  const s={code,tier,mode,place,untimed,players:[player,cpu],levels:[level,level],hp:[100,100],
   seq:0,history:[],combo:[0,0],ready:[false,false],saved:[false,false]}
  if(campaign){
+  check(mode!=='phonetics','Для фонетики выбери быстрый бой')
   s.quest=mission(level)
-  s.deck=itinerary(level,audio)
+  s.deck=itinerary(level,audio,mode)
   s.untimed=true
   if(s.quest.boss)cpu.kit=Math.min(8,cpu.kit+2)
  }
@@ -365,7 +371,9 @@ export function mission(level){
  return {level,chapter,slot,title,story,place,boss,tier,topic:topics[level-1],
   accuracy:Math.min(.94,.39+.022*chapter+.036*slot+(boss?.11:0))}
 }
-export function itinerary(level,audio){
+export function itinerary(level,audio,mode='casual'){
+ const pattern={words:'wr',grammar:'g',build:'b',sound:audio?'s':'wr'}[mode]
+ if(pattern)return Array.from({length:10},(_,i)=>pattern[i%pattern.length])
  const deck=level===1?'wrwfrswfrs':level%5===0?'wgsbrgwbsr':level%2?'rwsgwrbgsr':'wrsgrwgsrb'
  return [...deck].map((t,j)=>!audio&&'fs'.includes(t)?j%2?'w':'r':t)
 }

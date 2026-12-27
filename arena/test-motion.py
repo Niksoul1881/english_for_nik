@@ -6,7 +6,7 @@ with sync_playwright() as w:
  errors=[]
  p.on('pageerror',lambda e: errors.append(str(e)))
  base='https://polevoy-angliyskiy.vocalcress1.chatgpt.site/arena/' if 'live' in sys.argv else 'http://127.0.0.1:8039/arena/'
- p.goto(base+'?v=39#campaign')
+ p.goto(base+'?v=41#campaign')
  p.wait_for_selector('#trail')
  p.wait_for_selector('.keep')
  p.evaluate("document.querySelector('.arena').dispatchEvent(new CustomEvent('kit',{detail:[8,5]}))")
@@ -15,7 +15,7 @@ with sync_playwright() as w:
  p.locator('.arena').screenshot(path='../../course/mantle.png')
  for tech,kind in [('guard','block'),('press','attack'),('feint','attack'),('riposte','attack'),('press','counter'),('riposte','hit')]:
   print(tech,kind,p.evaluate("""async ([tech,kind])=>{
-   const a=document.querySelector('.arena'),{exchange}=await import('../duel/ui/combat.mjs?v=34')
+   const a=document.querySelector('.arena'),{exchange}=await import('../duel/ui/combat.mjs?v=41')
    delete a.dataset.reach
    let n=0,contact=0,pose=''
    await exchange(a,{tech,round:2,kind,damage:kind==='block'?0:15,heavy:false,lethal:false},()=>{

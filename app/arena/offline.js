@@ -15,7 +15,7 @@ async function media(saved,request){
 // Scoped to /arena/ only and installed on an explicit download. No API responses.
 const root=self.registration.scope
 const home=new URL(root).pathname
-const cacheName='solo-v38-'+home
+const cacheName='solo-v41-'+home
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()))
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
 self.addEventListener('fetch',e=>{

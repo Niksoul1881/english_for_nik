@@ -1,6 +1,6 @@
 import {guide} from './guide.mjs'
 import {feedback} from './feedback.mjs?v=33'
-import {exchange} from './combat.mjs?v=34'
+import {exchange} from './combat.mjs?v=41'
 export function updateArena(state, enemy) {
   for (const [name,value,max] of [['player',state.playerHp,100],['enemy',state.enemyHp,enemy.hp]]) {
     const meter = document.getElementById(name+'-hp');
@@ -46,7 +46,7 @@ const xp=()=>Number(localStorage.getItem('field-duel-honour')||0)
 function medal(){score.textContent=['Оруженосец','Страж','Рыцарь','Маршал'][Math.min(3,Math.floor(xp()/150))]+'  ·  '+xp()+' XP'}
 medal()
 if(practice)document.querySelector('#start').textContent='Начать тренировочный бой'
-import('./keep.mjs?v=34').catch(e=>console.warn('2D mode',e.message))
+import('./keep.mjs?v=41').catch(()=>import('./film.mjs?v=41')).catch(()=>{})
 
 let enemy, enemies, enemyIndex=0, state, bank, config, question, used, errors=[], retry=[], previous=[];
 const listening = new Audio();
@@ -118,6 +118,8 @@ function next(steps = 1) {
     schoolLedger.scope(null);
     updateArena(state,enemy);task.replaceChildren();
     const won=state.result==='win';
+    arena.dataset.fallen=won?'enemy':'player'
+    arena.dataset.ending=!state.playerHp||!state.enemyHp?'knockout':'yield'
     emit('victor',won)
     const reward=state.correct*5+(won?25:0)
     localStorage.setItem('field-duel-honour',String(xp()+reward));medal()
@@ -270,6 +272,7 @@ async function respond(item,answer,timeout=false) {
 function begin(rematch = {}) {
   schoolLedger.scope(7,'Дуэль слов');
   enemy=enemies[enemyIndex];
+  delete arena.dataset.fallen;delete arena.dataset.ending;arena.dataset.pose='idle'
   emit('rival',enemyIndex)
   document.querySelectorAll('.route i').forEach((el,i)=>el.classList.toggle('current',i===enemyIndex))
   state=createBattle(config,enemy,battleOptions);

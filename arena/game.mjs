@@ -59,10 +59,12 @@ function endGame(s,winner){
 function settle(s,now){
  const [a,b]=s.answers
  const speed=!s.untimed&&a.ok&&b.ok&&!['sound','phonetics'].includes(s.mode)&&Math.abs(a.ms-b.ms)>=1000
- const win=a.ok!==b.ok?(a.ok?0:1):speed?(a.ms<b.ms?0:1):2
+ // Only the local, untimed CPU encounter uses pressure damage. Network rooms keep symmetric turns.
+ const pressure=s.untimed&&!!s.cpu&&a.ok===b.ok
+ const win=pressure?(a.ok?0:1):a.ok!==b.ok?(a.ok?0:1):speed?(a.ms<b.ms?0:1):2
  const lost=1-win
  s.combo=s.combo.map((c,i)=>s.answers[i].ok?c+1:0)
- let damage=win===2?0:speed?5:20
+ let damage=win===2?0:speed?5:pressure?10:20
  const moves=s.answers.map(a=>a.move||'')
  if(win!==2){
   if(moves[win]==='press')damage+=5
@@ -76,7 +78,7 @@ function settle(s,now){
  s.history.push({qs:s.qs,answers:s.answers,win,damage,hp:[...s.hp],combo:[...s.combo]})
  s.phase='break';s.until=now+8500;s.ready=[false,false]
  if(damage&&s.hp[lost]===0){
-  if(!s.saved[lost]&&s.history.some(h=>!h.answers[lost].ok)){
+  if(!(s.cpu&&lost===1)&&!s.saved[lost]&&s.history.some(h=>!h.answers[lost].ok)){
    s.rescue=lost;s.saved[lost]=true
   }else endGame(s,win)
  }else if(s.seq===10)endGame(s,s.hp[0]===s.hp[1]?2:s.hp[0]>s.hp[1]?0:1)

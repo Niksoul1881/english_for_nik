@@ -67,18 +67,26 @@ async function fight(s,n){
  suit(s.players[i].kit,s.players[enemy].kit,s.players[i].marks,s.players[enemy].marks)
  arena.dispatchEvent(new CustomEvent('livery',{detail:[s.players[i].crest,s.players[enemy].crest]}))
  $('#brand').innerHTML=phase==='done'?'': '<b id="clock"></b>'
- $('h1').textContent=s.quest?'Бой '+pad(s.quest.level)+' · '+s.quest.topic:s.solo?soloModes[s.mode]:types[s.mode]
+ $('h1').textContent=s.quest?'Бой '+pad(s.quest.level)+' · '+modeText[s.mode][0]:s.solo?soloModes[s.mode]:types[s.mode]
  $('#banner').textContent=places[s.place]
  under.innerHTML=phase==='done'?'':(s.solo?'<small>Компьютер · '+esc(s.players[enemy].nick)+' · Урок '+s.levels[0]+'</small>':'')+btn('giveup','Сдаться')
  if(s.quest&&phase!=='done')under.innerHTML=btn('suspend','‹ Сохранить и выйти')+btn('giveup','Сдаться')
  const l=s.log?.at(-1)
- if(l&&animated!==code+seq){
-  animated=code+seq
-  const won=l.win===i,draw=l.damage===0
+ const ko=phase==='done'&&s.outcome!==2&&s.hp[1-s.outcome]===0
+ const key=code+':'+seq
+ const decider=ko&&animated===key
+ if(l&&(animated!==key||decider)){
+  animated=decider?key+':end':key
+  const won=ko?s.outcome===i:l.win===i,draw=!ko&&l.damage===0
   panel.innerHTML=title('Обмен '+seq,draw?'Клинки скрестились':won?'Твой удар':'Удар соперника')
-  if(seq===1)vitals({...s,hp:[100,100]})
+  if(!decider)vitals({...s,hp:s.hp.map((x,j)=>l.win===1-j?Math.min(100,x+l.damage):x)})
+  else vitals(s)
   const tech=draw?'guard':l.moves[l.win]||(['','','feint','riposte','press'][s.combo[l.win]%5])
-  await exchange(arena,{round:seq,tech,kind:draw?'block':won?'attack':l.ok[i]?'hit':'counter',damage:l.damage,heavy:won&&s.combo[i]>=3,lethal:s.phase==='done'&&s.hp.includes(0)},()=>{
+  const combo=draw?0:s.combo[l.win]
+  const heavy=ko||!draw&&(tech==='press'||combo>=3&&combo%3===0)
+  const kind=draw?'block':won?'attack':l.ok[i]||ko?'hit':'counter'
+  if(ko)panel.innerHTML=title(decider?'Последний шанс исчерпан':'Решающий удар',won?'Пробиваешь защиту':'Удар соперника')
+  await exchange(arena,{round:seq,tech,kind,damage:decider?0:l.damage,heavy,lethal:ko,decider},()=>{
    if(n!==serial)return
    vitals(s)
    if(localStorage.arenaBuzz==='on'&&!draw)try{navigator.vibrate?.(won?18:[28,28,45])}catch{}
@@ -88,7 +96,13 @@ async function fight(s,n){
  vitals(s)
  if(phase==='done'){
   const draw=s.outcome===2,won=s.outcome===i
-  if(!draw)arena.dispatchEvent(new CustomEvent('victor',{detail:won}))
+  if(!draw){
+   arena.dataset.fallen=won?'enemy':'player'
+   arena.dataset.ending=ko?'knockout':'yield'
+   arena.dispatchEvent(new CustomEvent('victor',{detail:won}))
+  }
+  $('#banner').textContent=draw?'Ничья':ko?(won?'Соперник повержен':'Ты повержен'):(won?'Соперник сложил оружие':'Ты уступил бой')
+  $('#round').textContent='Итог · '+s.seq+' из 10'
   const mistakes=s.log.filter(x=>!x.ok[i])
   const topics={g:'Грамматика',r:'Русский → английский',s:'Слух',w:'Английский → русский',b:'Порядок слов',f:'Фонетика'}
   const loss=Object.entries(topics).map(([k,t])=>{
@@ -97,6 +111,7 @@ async function fight(s,n){
   }).join('')
   if(s.solo&&!s.quest)recordSolo(s)
   panel.innerHTML=title(s.quest?'Поход · Бой '+pad(current):s.solo?'Тренировка · '+soloScore(s.tier):'Итог · '+(s.delta>0?'+':'')+s.delta+' RP',draw?'Ничья':won?'Победа':'Поражение')+
+   '<p class="verdict">'+(draw?'Силы равны':ko?'Нокаут · 0 HP':seq===10?'Бой решён по здоровью':'Бой завершён сдачей')+'</p>'+
    '<p>'+esc(s.players[i].nick)+' · '+s.hp[i]+' HP　/　'+esc(s.players[enemy].nick)+' · '+s.hp[enemy]+' HP</p>'+
    '<p>Верных ответов '+s.log.filter(x=>x.ok[i]).length+' из '+s.log.length+'</p>'+
    (s.rescueNote?'<p>Последний шанс · '+(s.rescueNote.correct?'верно, +5 HP':'твой ответ «'+esc(s.rescueNote.attempt)+'». Правильно — '+esc(s.rescueNote.answer))+'</p>':'')+

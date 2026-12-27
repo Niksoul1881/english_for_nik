@@ -1,5 +1,5 @@
-import {exchange} from '../duel/ui/combat.mjs?v=34'
-import('../duel/ui/keep.mjs?v=37').catch(()=>{})
+import {exchange} from '../duel/ui/combat.mjs?v=41'
+import('../duel/ui/keep.mjs?v=41').catch(()=>import('../duel/ui/film.mjs?v=41')).catch(()=>{})
 const $=s=>document.querySelector(s), panel=$('#panel'),under=$('#under'),arena=$('.arena')
 const esc=x=>String(x??'').replace(/[<>&"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const btn=(action,text,style='')=>'<button class="'+style+'" data-act="'+action+'">'+esc(text)+'</button>'

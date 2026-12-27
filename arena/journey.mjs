@@ -25,7 +25,9 @@ export function mission(level){
  return {level,chapter,slot,title,story,place,boss,tier,topic:topics[level-1],
   accuracy:Math.min(.94,.39+.022*chapter+.036*slot+(boss?.11:0))}
 }
-export function itinerary(level,audio){
+export function itinerary(level,audio,mode='casual'){
+ const pattern={words:'wr',grammar:'g',build:'b',sound:audio?'s':'wr'}[mode]
+ if(pattern)return Array.from({length:10},(_,i)=>pattern[i%pattern.length])
  const deck=level===1?'wrwfrswfrs':level%5===0?'wgsbrgwbsr':level%2?'rwsgwrbgsr':'wrsgrwgsrb'
  return [...deck].map((t,j)=>!audio&&'fs'.includes(t)?j%2?'w':'r':t)
 }

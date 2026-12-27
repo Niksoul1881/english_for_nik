@@ -17,7 +17,9 @@ for(let level=1;level<=70;level++)for(let tier=0;tier<4;tier++)for(const mode of
   assert.deepEqual(cpu,s.cpu)
   const h=r.log.at(-1)
   assert(h.ok[0])
-  assert.equal(h.damage===0,h.ok[1])
+  assert.equal(h.win,0)
+  assert(h.damage>0||h.moves[1]==='guard')
+  if(s.hp[1]===0)assert.equal(s.phase,'done')
   if(h.ok[1])stats[tier]++
   if(h.moves[1])moves.add(h.moves[1])
   if(r.phase==='done')break

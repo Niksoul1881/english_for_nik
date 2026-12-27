@@ -39,7 +39,10 @@ function assembly(n){
  if(n===35)variants.push('Usually he starts at nine','He starts at nine usually')
  if(n===36)variants.push('I am now checking the numbers')
  if(n===59)variants.push('The pipeline has twice failed')
- return {key:'g'+n,type:'b',prompt,target,word,choices,why,retry:sentence,variants}
+ const item={key:'g'+n,type:'b',prompt,target,word,choices,why,retry:sentence,variants}
+ // A correct alternative such as a fronted time expression must also be scrambled.
+ for(let j=0;j<choices.length&&accepted(item,choices.join(' '));j++)choices.push(choices.shift())
+ return item
 }
 function accepted(q,answer){
  if(norm(q.target)===norm(answer))return true
