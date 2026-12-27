@@ -37,7 +37,7 @@ function playClip(id, script, rate, feedback, playbackRate=1, onEnd) {
   if(!window.fieldCanPlay()){feedback.textContent=window.fieldSoundOff;return;}
   stopAudio();
   if (!files.has(id)) { speak(script, rate, feedback,onEnd); return; }
-  mp3.src = 'audio/' + id + '.mp3';
+  mp3.src = 'audio/' + id + '.mp3?v=46';
   mp3.playbackRate = playbackRate;
   if(onEnd)mp3.onended=()=>{mp3.onended=null;if(feedback.isConnected)onEnd();};
   mp3.play().catch(e => { if(feedback.isConnected&&e.name!=='AbortError') speak(script, rate, feedback,onEnd); });
@@ -331,7 +331,7 @@ function soundBank(){
     return `<button class="${cls}" data-clip="${n}" aria-label="Послушать ${safe(label)}">${safe(label)} <span aria-hidden="true">▶</span></button>`;
   }
   const body = rows.map(([title,text,note],row)=>{
-    if(title==='alphabet')return `<div class="letters">${[...text].map((l,i)=>button(l,'letter-'+i,l==='Z'?'zee':'The letter '+l+'.','letter')).join('')}</div><div class="panel">${button('Z · UK','letter-z-uk','zed')}</div>`;
+    if(title==='alphabet')return `<div class="letters">${[...text].map((l,i)=>button(l,'letter-'+i,l==='Z'?'zee':l,'letter')).join('')}</div><div class="panel">${button('Z · UK','letter-z-uk','zed')}</div>`;
     if(title==='letter-notes')return `<p class="muted">${safe(text)}</p>`;
     if(title==='ipa-notes')return `<details class="panel ipa" open><summary>Что за значки в уроке?</summary><p>${safe(text)}</p><dl>${ipa.map(([mark,meaning])=>`<dt>${mark}</dt><dd>${safe(meaning)}</dd>`).join('')}</dl></details>`;
     const prefix='bank-'+bankSection+'-'+row;

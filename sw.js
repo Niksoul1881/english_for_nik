@@ -30,6 +30,7 @@ self.addEventListener('fetch',event=>{
   if(url.origin!==location.origin)return;
   url.search='';
   const clip=url.origin===location.origin&&url.pathname.includes('/audio/')&&url.pathname.endsWith('.mp3');
+  if((clip&&/\/(?:lesson01-v3-(?:letter-|word-|chapter-1-1)|letter-|\d{2}-word-|usage-|model-)/.test(url.pathname))||url.pathname.includes('/units/'))url.search='?v=46';
   if(!files.has(url.href)&&!clip&&!url.pathname.startsWith(new URL('./units/',self.registration.scope).pathname))return;
   event.respondWith((async()=>{
     const cache=await caches.open(CACHE);

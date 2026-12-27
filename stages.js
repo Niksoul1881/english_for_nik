@@ -14,7 +14,7 @@ function finish(n,checks,voice,note,weak){
  save();return pass
 }
 function diagnostic(d){
- if(db.stage!==0||!d.voice||!d.listened||!d.writing?.trim()||!d.reading?.trim()||!d.ear?.trim()||!d.ef?.trim()||skills.some(x=>!d[x]))return false
+ if(db.stage!==0||!d.voice||!d.listened||!d.writing?.trim()||!d.reading?.trim()||!d.ear?.trim()||skills.some(x=>!d[x]))return false
  db.diagnostic={...d,at:Date.now()};db.stage=1;save();return true
 }
 let mic,stream,preview
