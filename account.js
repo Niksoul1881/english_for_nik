@@ -8,7 +8,7 @@ window.fieldAccounts=(()=>{
  const group=code=>hash('field-progress:'+code)
  const service=location.origin==='https://niksoul1881.github.io'?'https://polevoy-angliyskiy.vocalcress1.chatgpt.site':''
  const account=(id,body)=>fetch(service+'/api/account',{
-  method:body?'PUT':'GET',body,signal:AbortSignal.timeout(15000),cache:'no-store',
+  method:body?'PUT':'GET',body,signal:AbortSignal.timeout(30000),cache:'no-store',
   headers:{'X-Field-Id':id,...(body?{'X-Revision':'new'}:{})}
  })
  async function wrapKey(password,salt){
@@ -128,7 +128,7 @@ window.fieldAccounts=(()=>{
    q('#enter').onclick=()=>select(false)
    q('#register').onclick=()=>select(true)
    const tip=document.createElement('p')
-   tip.textContent='Один логин для телефона и компьютера. Если ты уже учился по коду, сначала войди по нему ниже.'
+   tip.textContent='В Telegram и на компьютере войди с одним логином и паролем курса. Telegram сам по себе не подключает прогресс. Для входа по коду раскрой раздел ниже.'
    box.prepend(tip)
    el.prepend(box)
   }else if(!st.accountLogin){
