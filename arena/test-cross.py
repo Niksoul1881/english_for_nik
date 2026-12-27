@@ -7,8 +7,7 @@ live='live' in sys.argv
 motion='motion' in sys.argv
 urls=['https://niksoul1881.github.io/english_for_nik/arena/','https://polevoy-angliyskiy.vocalcress1.chatgpt.site/arena/'] if live else [local,local]
 slug=str(time.time_ns())[-9:]
-words=json.loads(Path('../app/units/1.json').read_text('utf8'))['phrases']
-pairs={a:b for x in words for a,b in [(x['en'],x['ru']),(x['ru'],x['en'])]}
+from lesson_one import words,pairs,target
 def correct(prompt):
  if prompt in pairs:return pairs[prompt]
  if prompt.startswith('I ___'):return 'am'
@@ -36,7 +35,7 @@ with sync_playwright() as pw:
   p.set_default_timeout(21000)
   p.on('pageerror',lambda e:errors.append(str(e)))
   p.on('dialog',lambda dialog:dialog.accept())
-  p.goto(urls[index]+'?v=42',wait_until='domcontentloaded')
+  p.goto(urls[index]+'?v=43',wait_until='domcontentloaded')
   p.wait_for_selector('#nickname')
   p.evaluate("""i=>{
    localStorage.fullCoursePoint=JSON.stringify({lesson:i?32:17,block:3})
@@ -67,7 +66,7 @@ with sync_playwright() as pw:
  for n in range(1,7):
   if n==2:c.reload(wait_until='domcontentloaded')
   for p in pages:p.wait_for_selector('.answers button',timeout=30000)
-  for p in pages:assert p.locator('.stances').count()==1
+  for p in pages:assert p.locator('.stances,#move,.fence,[data-art]').count()==0
   q=a.inner_text('#panel h2')
   assert q==c.inner_text('#panel h2')
   if n==1:first=q

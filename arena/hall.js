@@ -21,7 +21,7 @@ function modeCards(select,locked=false){
  const wrap=document.createElement('div')
  wrap.className='mode-picker'
  const modes=Object.keys(modeText).filter(k=>Array.from(select.options).some(o=>o.value===k))
- wrap.innerHTML='<small>Тип боя</small><div class="modes-grid" role="group" aria-label="Тип боя">'+modes.map(k=>'<button type="button" data-mode="'+k+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+modePaths[k]+'"/></svg><span>'+modeText[k][0]+'<small>'+modeText[k][1]+'</small></span></button>').join('')+'</div><p class="mode-note" aria-live="polite"></p>'
+ wrap.innerHTML='<small>Что тренируем</small><div class="modes-grid" role="group" aria-label="Что тренируем">'+modes.map(k=>'<button type="button" data-mode="'+k+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+modePaths[k]+'"/></svg><span>'+modeText[k][0]+'<small>'+modeText[k][1]+'</small></span></button>').join('')+'</div><p class="mode-note" aria-live="polite"></p>'
  const label=select.closest('label')
  label.classList.add('mode-source')
  select.tabIndex=-1
@@ -118,7 +118,7 @@ async function hall(){
    btn('create','Создать поединок','primary')+
    ('vibrate' in navigator?'<label><input id="buzz" type="checkbox" '+(localStorage.arenaBuzz==='on'?'checked':'')+'> Вибрация при ударе</label>':'')+
  '<div class="actions">'+btn('board','Соперники')+btn('recap','История')+btn('cup','Турнир')+btn('study','Ошибки')+'</div>'
- const describe=()=>$('#explain').textContent=({casual:'Каждому свой уровень. Побеждай за счёт точности, комбо меняет только приём.',rank:'Одинаковые вопросы из общего курса. Победа даёт 16 RP, поражение снимает 16 RP.',grammar:'Вставляй слова в предложения. У каждого свой уровень.',words:'Два направления перевода. У каждого свой уровень.',sound:'Слушай слово и выбирай перевод. Подготовь наушники. Бонуса за скорость нет.'})[$('#mode').value]
+ const describe=()=>$('#explain').textContent=({casual:'Каждому свой уровень. Выигрывает тот, кто отвечает точнее.',rank:'Одинаковые вопросы из общего курса. Победа даёт 16 RP, поражение снимает 16 RP.',grammar:'Вставляй слова в предложения. У каждого свой уровень.',words:'Два направления перевода. У каждого свой уровень.',sound:'Слушай слово и выбирай перевод. Подготовь наушники. Бонуса за скорость нет.'})[$('#mode').value]
  $('#mode').onchange=()=>{
   const m=$('#mode').value
   if(m==='phonetics')$('#explain').textContent='Различай близкие звуки по записям урока 1. В этом режиме нет бонуса за скорость.'
@@ -143,7 +143,7 @@ async function hall(){
  inviteStrip(open.filter(a=>a.b===me.id&&a.phase==='wait').map(a=>({...a,nick:h.board.find(k=>k.id===a.a)?.nick||'Соперник'})))
  under.innerHTML='<div class="scene-select">'+btn('land:-1','‹')+'<div><small id="placeNum"></small><b id="placeName"></b></div>'+btn('land:1','›')+'</div>'+
  (open.length?'<div class="tray"><small>Незаконченные бои</small>'+open.map(a=>btn('open:'+a.code,types[a.mode]+' · '+(h.board.find(p=>p.id===(a.a===me.id?a.b:a.a))?.nick||'Ожидание'))).join('')+'</div>':'')+
- '<div class="tray"><small>Как победить</small><p>У каждого 100 HP. Ошибка раскрывает защиту. Если оба правы, решают приёмы и дистанция. Оба ошиблись — урона нет. Скорость ответа не даёт бонуса. Через 10 обменов побеждает игрок с большим запасом здоровья.</p></div>'
+ '<div class="tray"><small>Как победить</small><p>У каждого 100 HP. Ошибка раскрывает защиту. Если верно ответил только один, второй теряет 20 HP. При двух верных ответах или двух ошибках здоровье не меняется. Скорость ответа не даёт бонуса. Через 10 обменов побеждает игрок с большим запасом здоровья.</p></div>'
  $('#place').onchange()
  $('#banner').textContent='Выбор арены'
 }
@@ -173,7 +173,7 @@ actions.board=()=>{
  if(code||location.hash)return
  const selectedMode=$('#mode')?.value||'casual'
  if($('#level'))selected()
- panel.innerHTML=title('Личный круг','Таблица лидеров')+'<label>Тип боя для вызова<select id="friend-mode">'+opts(types)+'</select></label>'+homeData.board.map((k,j)=>{
+ panel.innerHTML=title('Личный круг','Таблица лидеров')+'<label>Задания для дуэли<select id="friend-mode">'+opts(types)+'</select></label>'+homeData.board.map((k,j)=>{
   const stats=homeData.rivals[k.id]
   const fmt=f=>[0,1].map(f).join(' / ')
   const detail=stats?'<details><summary>Очные бои · '+stats.results.slice(0,5).join(' ')+'</summary>'+

@@ -1,4 +1,4 @@
-import {question,lexicon,basics,thresholds} from './test-worker.mjs'
+import {question,meaning,accepted,lexicon,basics,thresholds} from './test-worker.mjs'
 import assert from 'node:assert/strict'
 import {existsSync} from 'node:fs'
 const ids=new Set()
@@ -15,8 +15,15 @@ for(let n=0;n<lexicon.length;n++){
  for(const t of ['w','r','s']){
   const q=question(t,Math.floor(n/17)+1,[],n)
   verify(q)
-  if(t==='s')assert.equal(q.prompt,'Что означает слово?')
-  assert.equal(q.target,t==='r'?en:ru)
+  if(t==='s')assert(q.audio&&!q.context&&q.instruction==='На слух')
+  assert(q.choices.every(x=>x.length<=24&&!/[;«]/.test(x)),q.key)
+  if(n===16)assert.equal(q.target,t==='r'?'at':'@')
+  if(n===101)assert.equal(q.target,t==='r'?'at':'в точное время')
+  if(n===15)assert.equal(q.target,t==='r'?'dot':'.')
+  if(q.symbols)assert.deepEqual(q.choices.slice().sort(),['@','.','-','_'].sort())
+  assert(!accepted(q,''))
+  assert.deepEqual(q.choices.filter(x=>accepted(q,x)),[q.target])
+  assert.equal(q.target,t==='r'?en:meaning(n))
  }
 }
 basics.forEach((v,n)=>verify(question('g',thresholds[n],[],n)))

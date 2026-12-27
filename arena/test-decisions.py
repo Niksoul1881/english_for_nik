@@ -9,7 +9,7 @@ with sync_playwright() as pw:
  p.goto('http://127.0.0.1:8039/arena/#campaign')
  p.wait_for_selector('#trail')
  p.click('[data-mode=grammar]');p.uncheck('#flow');p.click('[data-act=march]')
- p.wait_for_selector('.stances')
+ p.wait_for_selector('.answers button')
  original=p.evaluate("""()=>{
   const key=Object.keys(localStorage).find(k=>k.startsWith('arenaQuest1.'))
   return [key,JSON.parse(localStorage[key])]
@@ -18,7 +18,7 @@ with sync_playwright() as pw:
  saved=checkpoint['suspended']
  q=saved['qs'][0]
  saved['cpu']['value']=q['target']
- def play(enemy,choice,hp=[100,100],last=False):
+ def play(enemy,hp=[100,100],last=False):
   saved['cpu']['move']=enemy
   saved['hp']=hp
   if last:
@@ -26,28 +26,22 @@ with sync_playwright() as pw:
   p.evaluate("([key,c])=>localStorage.setItem(key,JSON.stringify(c))",original)
   p.reload(wait_until='domcontentloaded')
   p.click('[data-act=march]')
-  p.wait_for_selector('.stances')
+  p.wait_for_selector('.answers')
   assert p.inner_text('#panel h2')==q['prompt']
-  for tab in range(3):
-   p.locator('[data-row]').nth(tab).click()
-   option=p.locator('[data-art="'+choice+'"]:enabled')
-   if option.count():
-    option.click()
-    break
-  assert p.input_value('#move')==choice
+  assert not p.locator('.fence,.stances,#move,[data-art],.guide').count()
   buttons=p.locator('.answers button')
   buttons.nth(buttons.all_inner_texts().index(q['target'])).click()
   p.wait_for_selector('.dispatch')
   values=[int(p.get_attribute('#'+unit+'-hp','value')) for unit in ('player','enemy')]
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
-  print(q['prompt'],q['target'],choice,enemy,values,flush=True)
+  print(q['prompt'],q['target'],enemy,values,flush=True)
   return values
- for enemy,action,hp in [('guard','thrust',[100,100]),('guard','feint',[100,79]),('riposte','thrust',[82,100]),('riposte','press',[100,78]),('step','press',[78,100]),('step','thrust',[100,86])]:
-  assert play(enemy,action)==hp
- assert play('guard','guard',[100,100],True)==[100,100]
+ for enemy in ('guard','riposte','press','thrust','step','feint'):
+  assert play(enemy)==[100,90]
+ assert play('guard',[90,100],True)==[90,90]
  assert p.inner_text('#banner')=='Ничья'
- assert play('guard','guard',[95,70],True)==[95,70]
+ assert play('guard',[95,70],True)==[95,60]
  assert p.get_attribute('.arena','data-ending')=='yield'
  assert not errors,errors
- print('PASS 3 pairs using one answer and two point endings')
+ print('PASS automatic play for the same answer and two point endings')
  b.close()

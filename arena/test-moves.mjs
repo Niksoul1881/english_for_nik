@@ -1,32 +1,24 @@
 import {settle} from './test-worker.mjs'
 import assert from 'node:assert/strict'
-const bout=(a,b,range=1,field,ok=[true,true])=>{
- const q={key:'g0',target:'am',prompt:'I ___ a parent.'}
- const s={qs:[q,q],answers:[a,b].map((move,i)=>({ok:ok[i],value:ok[i]?'am':'is',move,ms:i?800:12300})),
-  field:field||{range,breath:[6,6],shield:[2,2]},history:[],combo:[8,1],hp:[100,100],mode:'casual',saved:[false,false]}
- settle(s,1)
- const {beat,damage,win}=s.history[0]
- return {beat,damage,win,field:s.field,hp:s.hp}
+const legacy=['thrust','press','guard','feint','riposte','step','bash',undefined]
+const arts=new Set(),reasons=new Set()
+for(const solo of [false,true])for(const x of legacy)for(const y of legacy){
+ for(const [a,b] of [[true,true],[false,false],[true,false],[false,true]]){
+  const s={hp:[100,100],history:[],combo:[0,0],cpu:solo?{}:null,saved:[false,false]}
+  for(let n=0;n<10;n++){
+   s.seq=n+1;s.answers=[{ok:a,move:x,ms:16000},{ok:b,move:y,ms:300}]
+   s.hp=[100,100]
+   settle(s,1)
+   const damage=solo&&a===b?10:a===b?0:20
+   const winner=!damage?2:a?0:1
+   const h=s.history.at(-1)
+   assert.deepEqual(s.hp,[100-(winner===1?damage:0),100-(winner===0?damage:0)])
+   assert.equal(h.win,winner)
+   assert.equal(h.damage,damage)
+   if(damage)assert.equal(h.beat.actor,winner)
+   arts.add(h.beat.art);reasons.add(h.beat.reason)
+  }
+ }
 }
-for(const [a,b,win,damage,reason,r] of [
- ['thrust','guard',2,0,'block'],['feint','guard',0,21,'flank'],['press','guard',2,0,'pressure'],
- ['thrust','riposte',1,18,'parry'],['press','riposte',0,22,'crush'],['feint','riposte',0,19,'deceive'],
- ['press','step',1,22,'evade'],['thrust','step',0,14,'chase'],['bash','step',1,14,'evade',0],
- ['thrust','press',0,16,'intercept'],['thrust','press',1,21,'crowd',0]
-]){
- const hit=bout(a,b,r),flip=bout(b,a,r)
- assert.deepEqual([hit.win,hit.damage,hit.beat.reason],[win,damage,reason])
- assert.deepEqual(hit.hp,flip.hp.reverse())
- console.log('Same question, both am',a,b,hit.hp,reason)
-}
-const first=bout('press','guard')
-const second=bout('press','guard',0,first.field)
-assert.equal(second.field.shield[1],0)
-assert.equal(second.field.breath[0],0)
-assert.equal(bout('thrust','thrust',0,second.field).damage,18)
-assert.equal(bout('press','thrust',0,second.field).beat.art,'thrust')
-for(const a of ['thrust','press','guard','feint','riposte','step','bash']){
- assert.equal(bout(a,'thrust',0,null,[false,true]).win,1)
- assert.equal(bout(a,'thrust',0,null,[false,false]).damage,0)
-}
-console.log('PASS followups, distance, energy and correctness gates')
+assert(arts.size>=7&&reasons.size>=10)
+console.log('PASS automatic 3D choreography, answer-only scoring and legacy input isolation')

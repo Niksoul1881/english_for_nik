@@ -15,7 +15,21 @@ function tiles(q,submit){
  }
  redraw()
 }
-const answers=(q,action)=>q.type==='b'?'<div id="tokens"></div>':'<div class="answers">'+q.choices.map((x,j)=>btn(action+':'+j,x)).join('')+'</div>'
+const signCaption={'@':'собака','.':'точка','-':'дефис','_':'подчёркивание'}
+const symbolText=x=>Object.hasOwn(signCaption,x)?x+' ('+signCaption[x]+')':x
+function exerciseHeading(q){
+ const instruction=q.instruction||({g:'Вставь пропущенное слово',w:'Выбери перевод',r:'Выбери слово на английском',text:'Последний шанс · напиши ответ',s:'Послушай запись',b:'Собери предложение по переводу',f:'Сравни звуки на слух'})[q.type]||'Выбери ответ'
+ const label=q.audio?'На слух':({g:'Грамматика',b:'Порядок слов',f:'Произношение',text:'Повторение'})[q.type]||'Словарь'
+ return '<div class="exercise"><small>'+esc(label)+'</small>'+
+  (!q.audio?'<p class="instruction">'+esc(instruction)+'</p>':'')+
+  '<h2'+(q.prompt.length<22?' class="short"':'')+'>'+esc(q.prompt)+'</h2>'+
+  (q.context&&!q.audio?'<p class="context">'+esc(q.context)+'</p>':'')+'</div>'
+}
+function answers(q,action){
+ if(q.type==='b')return '<div id="tokens"></div>'
+ return '<div class="answers'+(q.symbols?' signs':'')+'">'+q.choices.map((x,j)=>
+  q.symbols?'<button data-act="'+action+':'+j+'" aria-label="'+esc(symbolText(x))+'" data-caption="'+esc(signCaption[x])+'">'+esc(x)+'</button>':btn(action+':'+j,x)).join('')+'</div>'
+}
 function clockLabel(s){
  const left=(s.phase==='break'?s.until:s.end)-s.now-(performance.now()-received)
  return Math.max(0,Math.ceil(left/1000))
@@ -36,22 +50,37 @@ function vitals(s){
  $('#round').textContent='Ход '+s.seq+' / 10'
  $('#combo').textContent='Серия '+s.combo[s.i]
 }
-function explanation(l){
- const q=l.question,wrong=!l.ok[last.i]
+function explanation(l,i=last.i){
+ const q=l.question,wrong=!l.ok[i]
  const fixed=q.type==='g'?q.prompt.replace('___',q.target):q.target
  const actual=q.type==='g'?q.prompt.replace('___',l.mine):l.mine
- const mark=actual?.split(' ').map((word,i)=>word===fixed.split(' ')[i]?esc(word):'<mark>'+esc(word)+'</mark>').join(' ')
- const why=wrong&&l.mine&&q.type==='g'?
-  ({'is':'Форма is подходит для одного человека или предмета, например She is Lena — «Она Лена».',
-    'are':'Форма are подходит к you, we, they — «ты или вы», «мы», «они».',
-    'am':'Форма am используется только с I — «я».',
-    'a':'Артикль a ставят перед согласным звуком, например a student — «студент».',
-    'an':'Артикль an ставят перед гласным звуком, например an engineer — «инженер».'})[l.mine]:''
- return '<div class="result"><small>'+(wrong?'Где ошибка':'Верно')+'</small>'+
- (wrong?'<p class="bad">'+(!l.mine?'Время вышло':'Твой ответ · '+mark)+'</p>':'')+
- (wrong?'<span>Как правильно · </span>':'')+'<strong>'+esc(fixed)+'</strong><p>'+esc(q.why)+'</p>'+(why?'<p>'+esc(why)+'</p>':'')+
- (wrong&&q.type==='b'&&l.mine?'<p>Проверь слово № '+(1+l.mine.split(' ').findIndex((w,j)=>w!==fixed.split(' ')[j]))+'. Сравни порядок слов с образцом.</p>':'')+
- (q.audio?'<audio controls preload="none" src="../audio/'+encodeURIComponent(q.audio)+'.mp3"></audio>':'')+'</div>'
+ const mark=actual?.split(' ').map((word,i)=>word===fixed.split(' ')[i]?esc(word):'<mark>'+esc(symbolText(word))+'</mark>').join(' ')
+ let answer=q.pair||fixed
+ let detail=q.pair?q.note:q.why
+ let example=q.example
+ if(q.type==='g'||q.type==='b'){
+  const split=q.why.match(/^(.+?[.!?])\s+(.+)$/)
+  if(split){example=split[1];detail=split[2]}
+  if(!wrong&&q.type==='b'&&l.mine)answer=l.mine
+ }
+ if(wrong&&l.mine&&q.type==='b'){
+  const parts=fixed.split(' '),j=l.mine.split(' ').findIndex((w,n)=>w!==parts[n])
+  if(j>=0)detail='На месте № '+(j+1)+' в образце стоит «'+parts[j]+'». '+detail
+ }
+ const choice=q.reasonFor?.find(([label])=>label===l.mine)?.[1]
+ const different=wrong&&l.mine&&q.type==='g'?
+  ({'is':'Is подходит к he («он»), she («она») или it («это»).',
+    'are':'Are подходит к you («ты» или «вы»), we («мы»), they («они»).',
+    'am':'Am подходит только к I («я»).',
+    'a':'A ставят перед согласным звуком, как в a student — «студент».',
+    'an':'An ставят перед гласным звуком, как в an engineer — «инженер».'})[l.mine]:''
+ return '<div class="result" aria-live="polite">'+
+  (wrong?'<p class="bad">'+(!l.mine?'Время вышло':'Твой ответ · '+mark)+'</p>':'')+
+  '<small>'+(wrong?'Как правильно':'Верно')+'</small><strong>'+esc(answer)+'</strong>'+
+  (wrong&&choice?'<p>'+esc(choice)+'</p>':'')+
+  (detail?'<p>'+esc(detail)+'</p>':'')+(different?'<p>'+esc(different)+'</p>':'')+
+  (example?'<div class="example">'+esc(example)+'</div>':'')+
+  (q.audio?'<audio controls preload="none" src="../audio/'+encodeURIComponent(q.audio)+'.mp3"></audio>':'')+'</div>'
 }
 async function fight(s,n){
  received=performance.now()
@@ -69,7 +98,6 @@ async function fight(s,n){
  $('#banner').textContent=places[s.place]
  under.innerHTML=phase==='done'?'':(s.solo?'<small>'+esc(engine.rivals[s.tier].rank)+' · '+esc(s.players[enemy].nick)+' · Урок '+s.levels[0]+'</small>':'')+btn('giveup','Сдаться')
  if(s.quest&&phase!=='done')under.innerHTML='<small>'+esc(engine.rivals[s.tier].rank)+'</small> '+btn('suspend','‹ Сохранить и выйти')+btn('giveup','Сдаться')
- if(phase==='live'&&s.q)under.insertAdjacentHTML('beforeend',fieldGuide())
  const l=s.log?.at(-1)
  const ko=phase==='done'&&s.outcome!==2&&s.hp[1-s.outcome]===0
  const key=code+':'+seq
@@ -85,7 +113,7 @@ async function fight(s,n){
  }else if(l&&animated!==key){
   animated=key
   const won=ko?s.outcome===i:l.win===i,draw=!ko&&l.damage===0
-  panel.innerHTML=title('Обмен '+seq,draw?(l.beat?.contact==='shield'?'Удар в щит':l.beat?.contact==='miss'?'Разрыв дистанции':'Клинки скрестились'):won?'Твой удар':'Удар соперника')
+  panel.innerHTML=title(l.ok[i]?'Верно':'Проверь ответ',draw?(l.beat?.contact==='shield'?'Удар в щит':l.beat?.contact==='miss'?'Разрыв дистанции':'Клинки скрестились'):won?'Твой удар':'Удар соперника')
   vitals({...s,hp:s.hp.map((x,j)=>l.win===1-j?Math.min(100,x+l.damage):x)})
   const tech=l.beat?.art||(draw?'guard':l.moves[l.win])
   const combo=draw?0:s.combo[l.win]
@@ -125,15 +153,14 @@ async function fight(s,n){
    (s.quest?rewards(s):(s.cup?btn('cupView:'+s.cup,'В турнир','primary'):btn('again','Реванш','primary'))+
    (s.solo?btn('solo','Сменить соперника'):(s.log.length?btn('ghost','Бой с призраком'):'')+btn('study','Повтор ошибок')+btn('home','В зал')))+
    loss+(mistakes.length?btn('fix','Исправить ошибки этого боя','primary'):'')+
-   accountBeat(l,i)+'<h3>Разбор по ходам</h3>'+s.log.map((x,j)=>'<details'+(s.solo&&j===s.log.length-1?' open':'')+'><summary>'+(j+1)+'　'+esc(x.question.prompt)+'　'+(x.ok[i]?'✓':'×')+'</summary>'+accountBeat(x,i)+explanation(x)+(s.solo?rivalResult(s,x):btn('flag:'+j,'Вопрос неправильный'))+'</details>').join('')
+   accountBeat(l,i)+'<h3>Разбор по ходам</h3>'+s.log.map((x,j)=>'<details'+(s.solo&&j===s.log.length-1?' open':'')+'><summary>'+(j+1)+'　'+esc(x.question.prompt)+'　'+(x.ok[i]?'✓':'×')+'</summary>'+accountBeat(x,i)+explanation(x)+(s.solo?'':btn('flag:'+j,'Вопрос неправильный'))+'</details>').join('')
   return 0
  }
  if(phase==='break'){
-  panel.innerHTML=title(!l.damage?'Без урона':l.win===i?'Соперник −'+l.damage+' HP':'Ты −'+l.damage+' HP',s.rescue!=null?'Последний шанс':l.ok[i]?'Верно':'Разбор')+
-   (s.rescue!=null?'<p>Сейчас '+(s.rescue===i?'тебе':'сопернику')+' нужно напечатать слово, чтобы остаться в бою.</p>':'')+
-   accountBeat(l,i)+
-   (s.solo?explanation(l)+rivalResult(s,l)+btn('next','Дальше','primary'):
-    (s.ready[i]?'<p>Ждём соперника…</p>':btn('next','Дальше','primary'))+explanation(l)+btn('flag:'+(seq-1),'Вопрос неправильный'))
+  panel.innerHTML=explanation(l,i)+
+   (s.rescue!=null?'<p>'+(s.rescue===i?'Последний шанс. В следующем задании напиши ответ самостоятельно.':'У соперника последняя попытка.')+'</p>':'')+
+   (s.ready[i]?'<p>Ждём соперника…</p>':btn('next','Дальше','primary'))+
+   accountBeat(l,i)+(s.solo?'':btn('flag:'+(seq-1),'Вопрос неправильный'))
   autoNext(s,n,l)
   return s.solo?0:850
  }
@@ -148,12 +175,12 @@ async function fight(s,n){
   return Math.min(1200,Math.max(120,s.start-s.now+40))
  }
  const q=s.q
- panel.innerHTML=title(({g:'Заполни пропуск',w:'Выбери перевод',r:'Выбери слово',text:'Последний шанс · введи ответ',s:'Слух',b:'Собери предложение',f:'Фонетика'})[q.type],q.prompt)+
+ panel.innerHTML=exerciseHeading(q)+
  (q.audio?btn('listen','▶ Слушать'):'')+
- (q.type==='text'?'<form id="rescue"><input id="typed" required maxlength="120" spellcheck="false" autocomplete="off" autocorrect="off" placeholder="Ответ по-английски"><button class="primary">Отбить удар</button></form>':
+ (q.type==='text'?'<form id="rescue"><input id="typed" required maxlength="120" spellcheck="false" autocomplete="off" autocorrect="off" placeholder="Ответ по-английски"><button class="primary">Проверить ответ</button></form>':
  answers(q,'pick'))
  if(q.type==='b')tiles(q,send)
- if(q.type!=='text'&&s.field){panel.insertAdjacentHTML('afterbegin',tactics(s));chooseArt(s)}
+ waitingPose(s)
  if(q.audio){sound=new Audio('../audio/'+encodeURIComponent(q.audio)+'.mp3');sound.play().catch(()=>{})}
  if(s.quest&&q.audio)panel.insertAdjacentHTML('beforeend',btn('textInstead','Без звука · показать слово'))
  if($('#rescue'))$('#rescue').onsubmit=e=>{e.preventDefault();send($('#typed').value)}
@@ -165,7 +192,7 @@ async function send(value){
  const seqAtSend=last.seq
  posting=true
  panel.querySelectorAll('button:enabled').forEach(b=>{b.dataset.pending=1;b.disabled=true})
- try{await refresh('answer',{seq:last.seq,phase:last.phase,value,move:$('#move')?.value})}
+ try{await refresh('answer',{seq:last.seq,phase:last.phase,value})}
  finally{posting=false;if(last?.q&&last.seq===seqAtSend)panel.querySelectorAll('button[data-pending]').forEach(b=>{delete b.dataset.pending;b.disabled=false})}
 }
 actions.listen=()=>sound.play()

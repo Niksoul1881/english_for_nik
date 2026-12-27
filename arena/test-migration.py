@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  p.goto('http://127.0.0.1:8039/arena/#campaign')
  p.wait_for_selector('#trail')
  p.click('[data-act=march]')
- p.wait_for_selector('.stances')
+ p.wait_for_selector('.answers button')
  original=p.evaluate("""async()=>{
   const v=await import('./v41.mjs')
   const s=v.soloGame({level:1,mode:'grammar',tier:0,place:3,untimed:true,player:{crest:0,nick:'Hero'},campaign:true},0)
@@ -30,7 +30,7 @@ with sync_playwright() as pw:
   assert 'ход 3' in p.inner_text('[data-act=march]')
   assert p.input_value('#quest-mode')=='grammar'
   p.click('[data-act=march]')
-  p.wait_for_selector('.stances')
+  p.wait_for_selector('.answers button')
   assert [int(p.get_attribute('#'+x+'-hp','value')) for x in ['player','enemy']]==original[0]
   assert p.inner_text('#panel h2')==original[1]
  resume()

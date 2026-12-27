@@ -5,8 +5,7 @@ from playwright.sync_api import sync_playwright
 import json,subprocess,sys
 root=Path('../../course')
 ui=Path('../app/duel/ui')
-words=json.loads(Path('../app/units/1.json').read_text('utf8'))['phrases']
-pairs={a:b for x in words for a,b in [(x['en'],x['ru']),(x['ru'],x['en'])]}
+from lesson_one import words,pairs,target
 with sync_playwright() as pw:
  b=pw.chromium.launch(channel='chrome',args=['--enable-unsafe-swiftshader'])
  for width in ([360] if 'phone' in sys.argv else [1440]):
@@ -26,7 +25,7 @@ with sync_playwright() as pw:
   p.uncheck('#flow');p.click('[data-act=march]')
   video=width==1440
   if video:
-   film=subprocess.Popen(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','image2pipe','-c:v','mjpeg','-framerate','24','-i','-','-c:v','libx264','-preset','veryfast','-threads','3','-crf','17','-pix_fmt','yuv420p','-movflags','+faststart',str(root/'arena42.mp4')],stdin=subprocess.PIPE)
+   film=subprocess.Popen(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','image2pipe','-c:v','mjpeg','-framerate','24','-i','-','-c:v','libx264','-preset','veryfast','-threads','3','-crf','17','-pix_fmt','yuv420p','-movflags','+faststart',str(root/'arena43.mp4')],stdin=subprocess.PIPE)
   def frame(repeat=1):
    if video:
     data=p.screenshot(type='jpeg',quality=93)
@@ -38,16 +37,8 @@ with sync_playwright() as pw:
   for turn in range(10):
    p.wait_for_selector('.answers button')
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
-   read=p.inner_text('.fence strong')
-   act=next((x for pre,x in [('Прячет','feint'),('Заводит','step'),('Опускает','riposte'),('Держит','press'),('Прижал','step')] if read.startswith(pre)),'thrust')
-   if turn<=1:act='press'
-   if turn==3:act='guard'
-   if turn==4:act='feint'
-   if turn==2:act='thrust'
-   for tab in range(3):
-    p.locator('[data-row]').nth(tab).click()
-    option=p.locator('[data-art="'+act+'"]:enabled')
-    if option.count():option.click();break
+   assert not p.locator('.stances,#move,.fence').count()
+   act='auto'
    buttons=p.locator('.answers button')
    idx=buttons.all_inner_texts().index(pairs[p.inner_text('#panel h2')])
    if turn==0:

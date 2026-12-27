@@ -1,8 +1,6 @@
 from playwright.sync_api import sync_playwright
 import sys,json
-words=json.load(open('../app/units/1.json',encoding='utf8'))['phrases']
-def target(q):
- return next(x['ru'] if x['en']==q else x['en'] for x in words if q in (x['ru'],x['en']))
+from lesson_one import words,pairs,target
 pages='https://niksoul1881.github.io/english_for_nik/arena/'
 site='https://polevoy-angliyskiy.vocalcress1.chatgpt.site/arena/'
 local='http://127.0.0.1:8039/arena/'
@@ -22,22 +20,16 @@ with sync_playwright() as w:
    p.wait_for_selector('.answers button')
    buttons=p.locator('.answers button')
    idx=buttons.all_inner_texts().index(target(p.inner_text('#panel h2')))
-   read=p.inner_text('.fence strong')
-   action=next((x for prefix,x in [('Прячет','feint'),('Заводит','step'),('Опускает','riposte'),('Держит','feint'),('Прижал','step')] if read.startswith(prefix)),'thrust')
-   for k in (0,1,2):
-    p.locator('[data-row]').nth(k).click()
-    option=p.locator('[data-art="'+action+'"]:enabled')
-    if option.count():
-     option.click()
-     break
+   assert not p.locator('.fence,#move,.stances').count()
    buttons.nth((idx+(0 if right else 1))%4).click()
-  p.goto(base+'?v=39#campaign',wait_until='domcontentloaded')
+  p.goto(base+'?v=43#campaign',wait_until='domcontentloaded')
   p.wait_for_selector('#trail')
   assert p.locator('#trail button:disabled').count()==4
   p.wait_for_timeout(900)
   p.screenshot(path='../../course/quest'+str(i)+'.png',full_page=True)
   check()
   p.uncheck('#speech')
+  p.check('#flow')
   click('march')
   reply()
   p.wait_for_selector('.read-more')
@@ -55,7 +47,7 @@ with sync_playwright() as w:
   click('suspend')
   p.uncheck('#flow')
   click('march')
-  p.wait_for_selector('.stances')
+  p.wait_for_selector('.answers')
   for j in range(8):
    reply()
    p.wait_for_selector('[data-act=next],.spoils')

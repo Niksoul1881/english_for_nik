@@ -1,4 +1,3 @@
-import {readStance} from './coach.mjs'
 import {mission,soloGame,playSolo,report,prize,itinerary} from '../app/arena/opponent.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -22,7 +21,7 @@ for(const audio of [true,false]){
    assert(!v.q.target&&!v.q.why&&q.why)
    if(!audio)assert(!q.audio)
    assert(!keys.has(q.key));keys.add(q.key)
-   const p={op:'answer',seq:s.seq,phase:'live',value:q.target,move:readStance(v)}
+   const p={op:'answer',seq:s.seq,phase:'live',value:q.target}
    const r=playSolo(s,p,s.start+1000)
    assert(r.log.at(-1).ok[0])
    if(r.phase==='done')break

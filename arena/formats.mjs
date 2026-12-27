@@ -21,9 +21,12 @@ const sounds=[
 const pairs=[[0,3,16,2],[1,15,12,0],[2,0,4,13],[3,0,16,7],[4,2,12,3],[5,6,7,9],[6,5,8,2],[7,8,5,6],[8,7,9,10],[9,10,8,7],[10,9,7,3],[11,1,13,16],[12,4,9,11],[13,2,14,4],[14,13,16,15],[15,1,16,9],[16,3,0,15]]
 function phonetics(seen,fixed){
  const n=fixed??pick(sounds.map((_,j)=>j).filter(j=>!seen.includes('w'+j)))
- const [word,ru,,audio]=lexicon[n]
+ const [word,,,audio]=lexicon[n]
+ const {pair,example,retry}=wordQuestion('r',n,pairs[n])
+ const note=sounds[n][1]+(n===15||n===16?' В адресе почты at означает знак @, а dot — точку.':'')
+ const reasonFor=pairs[n].filter(i=>i!==n).map(i=>[sounds[i][0],'Для сравнения, '+sounds[i][0]+' — «'+meaning(i)+'».'])
  return {key:'w'+n,type:'f',prompt:'Какое слово звучит?',target:word,word,audio,
-  choices:shuffled(pairs[n].map(i=>sounds[i][0])),why:word+' — '+ru+'. '+sounds[n][1],retry:'Напиши по-английски · '+ru}
+  choices:shuffled(pairs[n].map(i=>sounds[i][0])),why:[pair,note,example].join(' · '),pair,note,example,reasonFor,retry}
 }
 function assembly(n){
  const [sentence,word,why]=basics[n]
@@ -45,6 +48,7 @@ function assembly(n){
  return item
 }
 function accepted(q,answer){
+ if(q.symbols)return answer===q.target
  if(norm(q.target)===norm(answer))return true
  if(q.type!=='b')return false
  return q.variants.some(v=>norm(v)===norm(answer))

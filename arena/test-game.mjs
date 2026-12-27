@@ -2,6 +2,8 @@ import {call,advance} from './test-api.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 const words=JSON.parse(readFileSync('../app/units/1.json')).phrases
+const labels={at:'@',dot:'.',table:'стол',cake:'торт',vest:'майка'}
+for(const w of words)w.ru=labels[w.en]??w.ru
 const {code}=await call(1,'create',{mode:'rank'})
 const go=(n,op='view',p={})=>call(n,op,{code,...p})
 await go(2,'join')
@@ -12,7 +14,7 @@ for(let seq=1;seq<=6;seq++){
  advance(4100)
  s=await go(1)
  const q=s.q
- assert(!q.target&&!q.why)
+ assert(!['target','why','word','example','note','pair','reasonFor','retry','brief'].some(k=>k in q))
  assert.deepEqual(q,(await go(2)).q)
  const t=q.type==='g'?({'I ___ a parent.':'am','You ___ a teacher.':'are','My name ___ Alex.':'is','I’m ___ analyst.':'an','I’m ___ student.':'a','I ___ Lena.':'am','You ___ an engineer.':'are','I am ___ engineer.':'an','My ___ is Sam.':'name','I am ___ developer.':'a','My name ___ Rita.':'is','I’m ___ teacher.':'a'})[q.prompt]:q.type==='w'?words.find(w=>w.en===q.prompt).ru:words.find(w=>w.ru===q.prompt).en
  assert(t)

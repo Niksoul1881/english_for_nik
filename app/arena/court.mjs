@@ -98,7 +98,7 @@ function modeCards(select,locked=false){
  const wrap=document.createElement('div')
  wrap.className='mode-picker'
  const modes=Object.keys(modeText).filter(k=>Array.from(select.options).some(o=>o.value===k))
- wrap.innerHTML='<small>Тип боя</small><div class="modes-grid" role="group" aria-label="Тип боя">'+modes.map(k=>'<button type="button" data-mode="'+k+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+modePaths[k]+'"/></svg><span>'+modeText[k][0]+'<small>'+modeText[k][1]+'</small></span></button>').join('')+'</div><p class="mode-note" aria-live="polite"></p>'
+ wrap.innerHTML='<small>Что тренируем</small><div class="modes-grid" role="group" aria-label="Что тренируем">'+modes.map(k=>'<button type="button" data-mode="'+k+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+modePaths[k]+'"/></svg><span>'+modeText[k][0]+'<small>'+modeText[k][1]+'</small></span></button>').join('')+'</div><p class="mode-note" aria-live="polite"></p>'
  const label=select.closest('label')
  label.classList.add('mode-source')
  select.tabIndex=-1
@@ -195,7 +195,7 @@ async function hall(){
    btn('create','Создать поединок','primary')+
    ('vibrate' in navigator?'<label><input id="buzz" type="checkbox" '+(localStorage.arenaBuzz==='on'?'checked':'')+'> Вибрация при ударе</label>':'')+
  '<div class="actions">'+btn('board','Соперники')+btn('recap','История')+btn('cup','Турнир')+btn('study','Ошибки')+'</div>'
- const describe=()=>$('#explain').textContent=({casual:'Каждому свой уровень. Побеждай за счёт точности, комбо меняет только приём.',rank:'Одинаковые вопросы из общего курса. Победа даёт 16 RP, поражение снимает 16 RP.',grammar:'Вставляй слова в предложения. У каждого свой уровень.',words:'Два направления перевода. У каждого свой уровень.',sound:'Слушай слово и выбирай перевод. Подготовь наушники. Бонуса за скорость нет.'})[$('#mode').value]
+ const describe=()=>$('#explain').textContent=({casual:'Каждому свой уровень. Выигрывает тот, кто отвечает точнее.',rank:'Одинаковые вопросы из общего курса. Победа даёт 16 RP, поражение снимает 16 RP.',grammar:'Вставляй слова в предложения. У каждого свой уровень.',words:'Два направления перевода. У каждого свой уровень.',sound:'Слушай слово и выбирай перевод. Подготовь наушники. Бонуса за скорость нет.'})[$('#mode').value]
  $('#mode').onchange=()=>{
   const m=$('#mode').value
   if(m==='phonetics')$('#explain').textContent='Различай близкие звуки по записям урока 1. В этом режиме нет бонуса за скорость.'
@@ -220,7 +220,7 @@ async function hall(){
  inviteStrip(open.filter(a=>a.b===me.id&&a.phase==='wait').map(a=>({...a,nick:h.board.find(k=>k.id===a.a)?.nick||'Соперник'})))
  under.innerHTML='<div class="scene-select">'+btn('land:-1','‹')+'<div><small id="placeNum"></small><b id="placeName"></b></div>'+btn('land:1','›')+'</div>'+
  (open.length?'<div class="tray"><small>Незаконченные бои</small>'+open.map(a=>btn('open:'+a.code,types[a.mode]+' · '+(h.board.find(p=>p.id===(a.a===me.id?a.b:a.a))?.nick||'Ожидание'))).join('')+'</div>':'')+
- '<div class="tray"><small>Как победить</small><p>У каждого 100 HP. Ошибка раскрывает защиту. Если оба правы, решают приёмы и дистанция. Оба ошиблись — урона нет. Скорость ответа не даёт бонуса. Через 10 обменов побеждает игрок с большим запасом здоровья.</p></div>'
+ '<div class="tray"><small>Как победить</small><p>У каждого 100 HP. Ошибка раскрывает защиту. Если верно ответил только один, второй теряет 20 HP. При двух верных ответах или двух ошибках здоровье не меняется. Скорость ответа не даёт бонуса. Через 10 обменов побеждает игрок с большим запасом здоровья.</p></div>'
  $('#place').onchange()
  $('#banner').textContent='Выбор арены'
 }
@@ -250,7 +250,7 @@ actions.board=()=>{
  if(code||location.hash)return
  const selectedMode=$('#mode')?.value||'casual'
  if($('#level'))selected()
- panel.innerHTML=title('Личный круг','Таблица лидеров')+'<label>Тип боя для вызова<select id="friend-mode">'+opts(types)+'</select></label>'+homeData.board.map((k,j)=>{
+ panel.innerHTML=title('Личный круг','Таблица лидеров')+'<label>Задания для дуэли<select id="friend-mode">'+opts(types)+'</select></label>'+homeData.board.map((k,j)=>{
   const stats=homeData.rivals[k.id]
   const fmt=f=>[0,1].map(f).join(' / ')
   const detail=stats?'<details><summary>Очные бои · '+stats.results.slice(0,5).join(' ')+'</summary>'+
@@ -317,186 +317,51 @@ function waiting(s){
 actions.copy=async()=>{const el=$('#invite');el.select();try{await navigator.clipboard.writeText(el.value);say('Ссылка скопирована')}catch{say('Скопируй выделенную ссылку')}}
 for(const op of ['ready','join','leave'])actions[op]=()=>refresh(op,{level:selected()})
 
-// One deterministic combat model for the Worker and local opponents.
-// Ranges 0,1,2 = shoulder to shoulder, striking distance, out of measure.
-// Never read elapsed time, rendering state or an uncommitted opponent action.
-const arts={
- thrust:['Выпад',0,'Достаёт издали. Легко парировать.'],
- press:['Сверху',3,'Сминает щит. После промаха ты открыт.'],
- feint:['Финт',2,'Обходит щит и парирование. Уязвим для выпада.'],
- bash:['Толчок',1,'Щитом вплотную. Отход ловит тебя на шаге.'],
- guard:['Щит',0,'Блокирует выпад. Против финта бок открыт.'],
- riposte:['Отбив',1,'Отводит выпад. Тяжёлый удар перебьёт клинок.'],
- step:['Отход',0,'Уклонение и ответ. Длинный выпад догоняет.']
-}
+// Score the English answers first. Only the choreography depends on distance,
+// the previous action and the rival's style. Ignore legacy clients' move fields.
 function footing(s){
+ // Keep the old fields for clients reconnecting from version 42.
  return s.field??={range:1,breath:[6,6],shield:[2,2]}
 }
-function forbidden(f,i,m){
- if(!Object.hasOwn(arts,m))return 'Неизвестный приём'
- if(f.breath[i]<arts[m][1])return 'Нужно сил — '+arts[m][1]
- if(!f.shield[i]&&['guard','riposte','bash'].includes(m))return 'Сначала восстанови защиту'
- if(m==='bash'&&f.range!==0)return 'Только вплотную'
- if(['press','feint'].includes(m)&&f.range===2)return 'Слишком далеко'
- return ''
-}
 function exchangeResult(s){
- const f=footing(s),r=f.range,A=s.answers
- const m=A.map((a,i)=>forbidden(f,i,a.move)?'thrust':a.move)
- const ok=A.map(a=>a.ok)
- const field={range:r,breath:f.breath.map((e,i)=>Math.min(6,e-arts[m[i]][1]+({thrust:1,guard:2,step:3}[m[i]]||0))),
-  shield:f.shield.map((h,i)=>h===0?2:Math.min(2,h+Number(m[i]==='step'&&ok[i])))}
- let win=2,damage=0,actor=0,art='thrust',contact='bind',reason='bind',opening=-1
- const set=(i,amount,why,range,style=m[i],collision='plate')=>{
-  actor=i;art=style;win=amount?i:2;damage=amount;contact=collision;reason=why;field.range=range
- }
- const both=(x,y)=>m.includes(x)&&m.includes(y)
- const side=x=>m.indexOf(x)
- const clash=(x,n,why,range,style,hit)=>set(side(x),n,why,range,style,hit)
- if(ok[0]!==ok[1]){
-  const i=+ok[1],a=m[i]
-  // An English error leaves the flank unguarded. A defensive choice can still
-  // punish it, but a committed cut does more damage than waiting behind a shield.
-  set(i,({press:28,feint:23,bash:18,guard:14,step:12,riposte:18})[a]||20,'error',
-   a==='step'?2:a==='bash'?1:Math.max(0,r-1),['guard','step','riposte'].includes(a)?'riposte':a)
- }else if(!ok[0]){
-  if(s.cpu)set(1,12,'exposed',1,'thrust')
-  else set(0,0,'hesitate',1,'step','miss')
- }else if(m[0]===m[1]){
-  const a=m[0],passive=['guard','step','riposte'].includes(a)
-  set(0,0,passive?'wait':'bind',a==='step'?2:a==='thrust'?Math.max(0,r-1):r,a,passive?'miss':'bind')
- }else if(m.includes('step')){
-  const i=side('step'),other=m[1-i]
-  if(other==='thrust')set(1-i,14,'chase',1)
-  else if(['guard','riposte'].includes(other))set(i,0,'wait',2,'step','miss')
-  else set(i,other==='press'?22:14,'evade',2,'riposte')
- }else if(m.includes('bash')){
-  clash('bash',12,'bash',1)
-  field.shield[1-actor]=0
- }else if(m.includes('guard')){
-  const i=1-side('guard')
-  if(m[i]==='feint')set(i,21,'flank',0)
-  else if(m[i]==='riposte')set(i,0,'wait',r,'guard','miss')
-  else if(m[i]==='press'){
-   field.shield[1-i]--
-   set(i,field.shield[1-i]?0:9,field.shield[1-i]?'pressure':'break',0,'press','shield')
-  }else set(i,0,'block',Math.max(0,r-1),'thrust','shield')
- }else if(both('riposte','thrust'))clash('riposte',18,'parry',1)
- else if(both('riposte','press'))clash('press',22,'crush',0)
- else if(both('feint','riposte'))clash('feint',19,'deceive',0)
- else if(both('thrust','feint'))clash('thrust',16,'interrupt',0)
- else if(both('press','feint'))clash('press',20,'cleave',0)
- else if(both('thrust','press')){
-  if(r===0)clash('press',21,'crowd',1)
-  else clash('thrust',16,'intercept',0)
- }
- if(reason==='evade'&&m[1-actor]==='press')field.shield[1-actor]=0
- // Open guard lasts one decision. A clean answer and reach are still required.
- if(ok[0]&&ok[1]&&f.shield.includes(0)&&f.shield[0]!==f.shield[1]){
-  const j=f.shield.indexOf(0),i=1-j
-  if(m[i]==='thrust'||m[i]==='press'&&m[j]!=='step'){
-   set(i,m[i]==='press'?32:18,'finish',Math.max(0,r-1))
-  }else if(win===i)damage+=4
- }
- opening=field.shield.indexOf(0)
- if(win!==2)damage=Math.min(s.hp[1-win],damage)
- if(reason==='error'&&f.shield[1-win]===0)reason='gap'
- s.field=field
- const earlier=s.history.at(-1)?.beat
- const chain=earlier?.actor===actor?1:0
- const variety=reason==='chase'?3:reason==='parry'?0:reason==='evade'?1:
-  (s.history.length+2*chain+r+(earlier?.contact==='shield'?1:0))%(['bash','bind'].includes(art)||contact==='bind'?3:4)
- const beat={actor,other:m[1-actor],chain,variant:variety,art,contact,reason,from:r,to:field.range,opening}
+ const [a,b]=s.answers.map(v=>v.ok)
+ const solo=!!s.cpu
+ const win=solo?(a?0:1):a===b?2:a?0:1
+ const damage=win===2?0:Math.min(s.hp[1-win],a===b?10:20)
+ const from=footing(s).range,round=s.history.length
+ const actor=win===2?round%2:win
+ const previous=s.history.at(-1)?.beat
+ const chain=previous?.actor===actor?1:0
+ const k=(round+(s.tier||0)*2)%8
+ const [art,other,reason,to,contact='plate']=win===2
+  ?(!a?['step','step','hesitate',2,'miss']:round%2?['thrust','guard','block',1,'shield']:['bind','bind','bind',1,'bind'])
+  :[
+   ['feint','guard','flank',0],
+   from===0?['bash','guard','bash',1]:['thrust','press','intercept',0],
+   ['riposte','thrust','parry',1],
+   ['press','riposte','crush',0],
+   ['riposte','press','evade',2],
+   ['thrust','step','chase',1],
+   ['feint','riposte','deceive',0],
+   ['press','thrust','crowd',1]
+  ][k]
+ const variant=reason==='chase'?3:reason==='parry'?0:reason==='evade'?1:(round+from+chain)%4
+ const beat={actor,other,chain,variant,art,contact,reason,from,to}
+ s.field.range=to
  return {win,damage,beat}
 }
 
-const moves=Object.fromEntries(Object.entries(arts).map(([m,a])=>[m,a[0]]))
-const tells={
- guard:['Прячет корпус за щитом','Выбери «Финт», затем ответь. Удар пройдёт под щитом.'],
- press:['Заводит меч над плечом','Отступи. Когда меч уйдёт вниз, отвечай.'],
- thrust:['Опускает остриё и подаётся вперёд','Отбей клинок в сторону и сразу коли.'],
- riposte:['Держит клинок поперёк','Обмани отбив финтом или ударь сверху.'],
- feint:['Дёргает плечом перед ложным замахом','Останови финт быстрым выпадом.'],
- bash:['Прижал локоть к щиту и присел','Сделай шаг назад, чтобы он потерял опору.'],
- step:['Перенёс вес на заднюю ногу','Достань его на отходе длинным выпадом.']
-}
-const resolutions={
- bind:'Клинки встретились на равных',wait:'Оба удержали дистанцию',hesitate:'Оба ошиблись и разошлись',
- gap:'Ошибка при сбитом щите оставила бок открытым',error:'Ошибка оставила бок открытым',exposed:'Замешкался с ответом и пропустил выпад',
- chase:'Длинный выпад достал на отходе',evade:'Шаг назад, промах и ответ по открытой руке',
- bash:'Щит сбил стойку соперника и открыл защиту',flank:'Ложный замах поднял щит, клинок прошёл снизу',
- pressure:'Щит выдержал удар сверху. Ещё один такой удар откроет защиту',
- break:'Второй тяжёлый удар отбросил щит',block:'Щит остановил остриё',
- parry:'Отбив отвёл остриё в сторону и открыл путь для ответа',
- crush:'Тяжёлый удар продавил отбив',deceive:'Ложный замах выманил отбив, удар прошёл под ним',
- interrupt:'Выпад прервал финт',cleave:'Удар сверху опередил обманное движение',
- crowd:'Вплотную нет места для выпада, прошёл удар сверху',intercept:'Выпад встретил удар ещё на замахе',
- finish:'Защита была раскрыта. Клинок прошёл за щит'
-}
-function accountBeat(l,i){
- if(!l?.beat)return ''
- const b=l.beat
- return '<div class="dispatch"><small>'+esc(moves[l.moves[i]]||'Пауза')+'　×　'+esc(moves[l.moves[1-i]]||'Пауза')+'</small><div>'+resolutions[b.reason]+' · <b>'+(l.damage?(l.win===i?'врагу':'тебе')+' −'+l.damage+' HP':'без урона')+'</b></div></div>'
-}
 function stance(detail){
  arena.reading=detail
  arena.dispatchEvent(new CustomEvent('stance',{detail}))
 }
-function tactics(s){
- const {i,field:f}=s,j=1-i
- const intention=tells[s.intent],past=moves[s.previous?.[j]]
- const name=intention?.[0]||(past?'Прошлый приём соперника · '+past:'Выберите приёмы одновременно')
- const tip=!f.shield[j]&&f.range!==2?'Щит соперника сбит на ход. Выпад надёжен, удар сверху сильнее, но от него можно уйти.':
- !f.shield[i]?'Твоя защита раскрыта на ход. Отход спасёт от тяжёлого удара.':
- f.range===2?'До соперника достанет только выпад. Отбив поймает остриё.':s.intent==='guard'&&f.breath[i]<2?'Мало сил для финта. Выпад пополнит силы, а щит даст отдохнуть.':s.intent==='thrust'&&f.breath[i]===0?'Нет сил на отбив. Закройся щитом, чтобы отдохнуть.':s.intent==='riposte'&&f.breath[i]<2?'На атаку не хватает сил. Прикройся и восстанови их.':intention?.[1]||'До обмена твой выбор виден только тебе.'
- const mark=h=>h===0?'открыт':'щит '+h+'/2'
- return '<section class="fence"><div class="pace"><b>'+['Вплотную','В шаге','Далеко'][f.range]+'</b><span>Силы · '+f.breath[i]+'/6 · '+mark(f.shield[i])+'</span><span>Враг · '+f.breath[j]+'/6 · '+mark(f.shield[j])+'</span></div>'+
- '<strong>'+esc(name)+'</strong><p>'+esc(tip)+'</p><div class="techniques"></div><div class="risk" aria-live="polite"></div><input id="move" type="hidden"></section>'
+function waitingPose(s){
+ stance({range:s.field?.range??1,choices:['neutral','neutral'],tier:s.tier||0})
 }
-function chooseArt(s){
- const {field:f,i}=s,enemy=1-i,el=$('.techniques'),input=$('#move')
- const attack=['thrust','press','feint'],defence=['guard','riposte','step']
- const special=f.range===0?['bash','step','press']:f.range===2?['thrust','riposte','guard']:['thrust','riposte','step']
- const groups=[special,attack,defence],names=['Дистанция','Атака','Защита']
- if(f.range!==2&&(s.intent==='guard'||!f.shield[enemy])){
-  groups[0]=[...attack]
-  if(f.range===0)groups[1]=['thrust','bash','feint']
- }else if(f.range===0)groups[0]=['thrust','bash','step']
- if(f.range===2)groups[1]=['thrust','step','guard']
- let tab=0
- function update(m){
-  input.value=m
-  const cost=x=>({step:'+3',guard:'+2',thrust:'+1'})[x]||'−'+arts[x][1]
-  el.innerHTML='<div class="stance-tabs">'+names.map((name,k)=>'<button data-row="'+k+'" aria-pressed="'+(k===tab)+'">'+(k?name:'По ситуации')+'</button>').join('')+'</div>'+
-  '<div class="stances">'+groups[tab].map(key=>{
-   const disabled=forbidden(f,i,key)
-   return '<button data-art="'+key+'" aria-pressed="'+(m===key)+'" '+(disabled?'disabled':'')+'>'+moves[key]+'<small>'+(disabled||'силы '+cost(key))+'</small></button>'
-  }).join('')+'</div>'
-  $('.risk').innerHTML='<b>'+moves[m]+'</b> · '+arts[m][2]
-  stance({range:f.range,choices:[m,s.intent||'neutral'],tier:s.tier,weak:[!f.shield[i],!f.shield[enemy]],pulse:s.combo[i]})
- }
- el.onclick=e=>{
-  const b=e.target.closest('button')
-  if(!b||b.disabled)return
-  if(b.dataset.row!=null)tab=+b.dataset.row
-  update(b.dataset.art||input.value)
- }
- update(groups[0].includes('thrust')?'thrust':groups[0].find(m=>!forbidden(f,i,m))||'thrust')
-}
-function fieldGuide(){
- return '<details class="guide"><summary>Приёмы и урон</summary><p>Выбери приём до ответа. Если оба правы, решают дистанция и приёмы. При одной ошибке удар проходит у того, кто прав. Скорость не влияет на урон.</p>'+
- '<table><thead><tr><th>Приём</th><th>Дальность и силы</th><th>Когда работает</th></tr></thead><tbody>'+
- [
-  ['Выпад','Любая · +1','Догоняет отход (14), ловит финт (16). Отбив перехватит его.'],
-  ['Сверху','До шага · −3','Ломает щит за два удара (0, затем 9). На отходе рискуешь потерять 22.'],
-  ['Финт','До шага · −2','Обходит щит (21) и отбив (19). Уступает выпаду.'],
-  ['Толчок','Вплотную · −1','Сбивает защиту (12). Можно отойти и ответить (14).'],
-  ['Щит','Любая · +2','Останавливает выпад. Не спасёт от финта или толчка.'],
-  ['Отбив','Любая · −1','Отведи меч при выпаде и сразу ответь (18). Сверху щит не прикроет (22).'],
-  ['Отход','Любая · +3','Возвращает деление щита. Наказывает замах, но уступает выпаду.']
- ].map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+
- '</tbody></table><p>Цифры в скобках — урон в HP при целой защите. Сбитый щит оставляет тебя открытым на ход. Выпад нанесёт 18, удар сверху — 32, если от него не уйти. Остальные успешные ответы получают ещё 4 урона. Максимум сил — 6.</p>'+
- '<p>Если ошибся только соперник, наноси от 12 до 28 урона в зависимости от приёма. Две ошибки в дружеском бою дают паузу, в соло ты теряешь 12 HP. После десятого обмена побеждает боец с большим запасом здоровья.</p></details>'
+function accountBeat(l,i){
+ if(!l)return ''
+ const msg=!l.damage?(l.ok[i]?'Оба ответили верно':'Оба ошиблись'):(l.win===i?'врагу':'тебе')+' −'+l.damage+' HP'
+ return '<div class="dispatch">'+msg+'</div>'
 }
 
 let sound,animated='',received=0
@@ -516,7 +381,21 @@ function tiles(q,submit){
  }
  redraw()
 }
-const answers=(q,action)=>q.type==='b'?'<div id="tokens"></div>':'<div class="answers">'+q.choices.map((x,j)=>btn(action+':'+j,x)).join('')+'</div>'
+const signCaption={'@':'собака','.':'точка','-':'дефис','_':'подчёркивание'}
+const symbolText=x=>Object.hasOwn(signCaption,x)?x+' ('+signCaption[x]+')':x
+function exerciseHeading(q){
+ const instruction=q.instruction||({g:'Вставь пропущенное слово',w:'Выбери перевод',r:'Выбери слово на английском',text:'Последний шанс · напиши ответ',s:'Послушай запись',b:'Собери предложение по переводу',f:'Сравни звуки на слух'})[q.type]||'Выбери ответ'
+ const label=q.audio?'На слух':({g:'Грамматика',b:'Порядок слов',f:'Произношение',text:'Повторение'})[q.type]||'Словарь'
+ return '<div class="exercise"><small>'+esc(label)+'</small>'+
+  (!q.audio?'<p class="instruction">'+esc(instruction)+'</p>':'')+
+  '<h2'+(q.prompt.length<22?' class="short"':'')+'>'+esc(q.prompt)+'</h2>'+
+  (q.context&&!q.audio?'<p class="context">'+esc(q.context)+'</p>':'')+'</div>'
+}
+function answers(q,action){
+ if(q.type==='b')return '<div id="tokens"></div>'
+ return '<div class="answers'+(q.symbols?' signs':'')+'">'+q.choices.map((x,j)=>
+  q.symbols?'<button data-act="'+action+':'+j+'" aria-label="'+esc(symbolText(x))+'" data-caption="'+esc(signCaption[x])+'">'+esc(x)+'</button>':btn(action+':'+j,x)).join('')+'</div>'
+}
 function clockLabel(s){
  const left=(s.phase==='break'?s.until:s.end)-s.now-(performance.now()-received)
  return Math.max(0,Math.ceil(left/1000))
@@ -537,22 +416,37 @@ function vitals(s){
  $('#round').textContent='Ход '+s.seq+' / 10'
  $('#combo').textContent='Серия '+s.combo[s.i]
 }
-function explanation(l){
- const q=l.question,wrong=!l.ok[last.i]
+function explanation(l,i=last.i){
+ const q=l.question,wrong=!l.ok[i]
  const fixed=q.type==='g'?q.prompt.replace('___',q.target):q.target
  const actual=q.type==='g'?q.prompt.replace('___',l.mine):l.mine
- const mark=actual?.split(' ').map((word,i)=>word===fixed.split(' ')[i]?esc(word):'<mark>'+esc(word)+'</mark>').join(' ')
- const why=wrong&&l.mine&&q.type==='g'?
-  ({'is':'Форма is подходит для одного человека или предмета, например She is Lena — «Она Лена».',
-    'are':'Форма are подходит к you, we, they — «ты или вы», «мы», «они».',
-    'am':'Форма am используется только с I — «я».',
-    'a':'Артикль a ставят перед согласным звуком, например a student — «студент».',
-    'an':'Артикль an ставят перед гласным звуком, например an engineer — «инженер».'})[l.mine]:''
- return '<div class="result"><small>'+(wrong?'Где ошибка':'Верно')+'</small>'+
- (wrong?'<p class="bad">'+(!l.mine?'Время вышло':'Твой ответ · '+mark)+'</p>':'')+
- (wrong?'<span>Как правильно · </span>':'')+'<strong>'+esc(fixed)+'</strong><p>'+esc(q.why)+'</p>'+(why?'<p>'+esc(why)+'</p>':'')+
- (wrong&&q.type==='b'&&l.mine?'<p>Проверь слово № '+(1+l.mine.split(' ').findIndex((w,j)=>w!==fixed.split(' ')[j]))+'. Сравни порядок слов с образцом.</p>':'')+
- (q.audio?'<audio controls preload="none" src="../audio/'+encodeURIComponent(q.audio)+'.mp3"></audio>':'')+'</div>'
+ const mark=actual?.split(' ').map((word,i)=>word===fixed.split(' ')[i]?esc(word):'<mark>'+esc(symbolText(word))+'</mark>').join(' ')
+ let answer=q.pair||fixed
+ let detail=q.pair?q.note:q.why
+ let example=q.example
+ if(q.type==='g'||q.type==='b'){
+  const split=q.why.match(/^(.+?[.!?])\s+(.+)$/)
+  if(split){example=split[1];detail=split[2]}
+  if(!wrong&&q.type==='b'&&l.mine)answer=l.mine
+ }
+ if(wrong&&l.mine&&q.type==='b'){
+  const parts=fixed.split(' '),j=l.mine.split(' ').findIndex((w,n)=>w!==parts[n])
+  if(j>=0)detail='На месте № '+(j+1)+' в образце стоит «'+parts[j]+'». '+detail
+ }
+ const choice=q.reasonFor?.find(([label])=>label===l.mine)?.[1]
+ const different=wrong&&l.mine&&q.type==='g'?
+  ({'is':'Is подходит к he («он»), she («она») или it («это»).',
+    'are':'Are подходит к you («ты» или «вы»), we («мы»), they («они»).',
+    'am':'Am подходит только к I («я»).',
+    'a':'A ставят перед согласным звуком, как в a student — «студент».',
+    'an':'An ставят перед гласным звуком, как в an engineer — «инженер».'})[l.mine]:''
+ return '<div class="result" aria-live="polite">'+
+  (wrong?'<p class="bad">'+(!l.mine?'Время вышло':'Твой ответ · '+mark)+'</p>':'')+
+  '<small>'+(wrong?'Как правильно':'Верно')+'</small><strong>'+esc(answer)+'</strong>'+
+  (wrong&&choice?'<p>'+esc(choice)+'</p>':'')+
+  (detail?'<p>'+esc(detail)+'</p>':'')+(different?'<p>'+esc(different)+'</p>':'')+
+  (example?'<div class="example">'+esc(example)+'</div>':'')+
+  (q.audio?'<audio controls preload="none" src="../audio/'+encodeURIComponent(q.audio)+'.mp3"></audio>':'')+'</div>'
 }
 async function fight(s,n){
  received=performance.now()
@@ -570,7 +464,6 @@ async function fight(s,n){
  $('#banner').textContent=places[s.place]
  under.innerHTML=phase==='done'?'':(s.solo?'<small>'+esc(engine.rivals[s.tier].rank)+' · '+esc(s.players[enemy].nick)+' · Урок '+s.levels[0]+'</small>':'')+btn('giveup','Сдаться')
  if(s.quest&&phase!=='done')under.innerHTML='<small>'+esc(engine.rivals[s.tier].rank)+'</small> '+btn('suspend','‹ Сохранить и выйти')+btn('giveup','Сдаться')
- if(phase==='live'&&s.q)under.insertAdjacentHTML('beforeend',fieldGuide())
  const l=s.log?.at(-1)
  const ko=phase==='done'&&s.outcome!==2&&s.hp[1-s.outcome]===0
  const key=code+':'+seq
@@ -586,7 +479,7 @@ async function fight(s,n){
  }else if(l&&animated!==key){
   animated=key
   const won=ko?s.outcome===i:l.win===i,draw=!ko&&l.damage===0
-  panel.innerHTML=title('Обмен '+seq,draw?(l.beat?.contact==='shield'?'Удар в щит':l.beat?.contact==='miss'?'Разрыв дистанции':'Клинки скрестились'):won?'Твой удар':'Удар соперника')
+  panel.innerHTML=title(l.ok[i]?'Верно':'Проверь ответ',draw?(l.beat?.contact==='shield'?'Удар в щит':l.beat?.contact==='miss'?'Разрыв дистанции':'Клинки скрестились'):won?'Твой удар':'Удар соперника')
   vitals({...s,hp:s.hp.map((x,j)=>l.win===1-j?Math.min(100,x+l.damage):x)})
   const tech=l.beat?.art||(draw?'guard':l.moves[l.win])
   const combo=draw?0:s.combo[l.win]
@@ -626,15 +519,14 @@ async function fight(s,n){
    (s.quest?rewards(s):(s.cup?btn('cupView:'+s.cup,'В турнир','primary'):btn('again','Реванш','primary'))+
    (s.solo?btn('solo','Сменить соперника'):(s.log.length?btn('ghost','Бой с призраком'):'')+btn('study','Повтор ошибок')+btn('home','В зал')))+
    loss+(mistakes.length?btn('fix','Исправить ошибки этого боя','primary'):'')+
-   accountBeat(l,i)+'<h3>Разбор по ходам</h3>'+s.log.map((x,j)=>'<details'+(s.solo&&j===s.log.length-1?' open':'')+'><summary>'+(j+1)+'　'+esc(x.question.prompt)+'　'+(x.ok[i]?'✓':'×')+'</summary>'+accountBeat(x,i)+explanation(x)+(s.solo?rivalResult(s,x):btn('flag:'+j,'Вопрос неправильный'))+'</details>').join('')
+   accountBeat(l,i)+'<h3>Разбор по ходам</h3>'+s.log.map((x,j)=>'<details'+(s.solo&&j===s.log.length-1?' open':'')+'><summary>'+(j+1)+'　'+esc(x.question.prompt)+'　'+(x.ok[i]?'✓':'×')+'</summary>'+accountBeat(x,i)+explanation(x)+(s.solo?'':btn('flag:'+j,'Вопрос неправильный'))+'</details>').join('')
   return 0
  }
  if(phase==='break'){
-  panel.innerHTML=title(!l.damage?'Без урона':l.win===i?'Соперник −'+l.damage+' HP':'Ты −'+l.damage+' HP',s.rescue!=null?'Последний шанс':l.ok[i]?'Верно':'Разбор')+
-   (s.rescue!=null?'<p>Сейчас '+(s.rescue===i?'тебе':'сопернику')+' нужно напечатать слово, чтобы остаться в бою.</p>':'')+
-   accountBeat(l,i)+
-   (s.solo?explanation(l)+rivalResult(s,l)+btn('next','Дальше','primary'):
-    (s.ready[i]?'<p>Ждём соперника…</p>':btn('next','Дальше','primary'))+explanation(l)+btn('flag:'+(seq-1),'Вопрос неправильный'))
+  panel.innerHTML=explanation(l,i)+
+   (s.rescue!=null?'<p>'+(s.rescue===i?'Последний шанс. В следующем задании напиши ответ самостоятельно.':'У соперника последняя попытка.')+'</p>':'')+
+   (s.ready[i]?'<p>Ждём соперника…</p>':btn('next','Дальше','primary'))+
+   accountBeat(l,i)+(s.solo?'':btn('flag:'+(seq-1),'Вопрос неправильный'))
   autoNext(s,n,l)
   return s.solo?0:850
  }
@@ -649,12 +541,12 @@ async function fight(s,n){
   return Math.min(1200,Math.max(120,s.start-s.now+40))
  }
  const q=s.q
- panel.innerHTML=title(({g:'Заполни пропуск',w:'Выбери перевод',r:'Выбери слово',text:'Последний шанс · введи ответ',s:'Слух',b:'Собери предложение',f:'Фонетика'})[q.type],q.prompt)+
+ panel.innerHTML=exerciseHeading(q)+
  (q.audio?btn('listen','▶ Слушать'):'')+
- (q.type==='text'?'<form id="rescue"><input id="typed" required maxlength="120" spellcheck="false" autocomplete="off" autocorrect="off" placeholder="Ответ по-английски"><button class="primary">Отбить удар</button></form>':
+ (q.type==='text'?'<form id="rescue"><input id="typed" required maxlength="120" spellcheck="false" autocomplete="off" autocorrect="off" placeholder="Ответ по-английски"><button class="primary">Проверить ответ</button></form>':
  answers(q,'pick'))
  if(q.type==='b')tiles(q,send)
- if(q.type!=='text'&&s.field){panel.insertAdjacentHTML('afterbegin',tactics(s));chooseArt(s)}
+ waitingPose(s)
  if(q.audio){sound=new Audio('../audio/'+encodeURIComponent(q.audio)+'.mp3');sound.play().catch(()=>{})}
  if(s.quest&&q.audio)panel.insertAdjacentHTML('beforeend',btn('textInstead','Без звука · показать слово'))
  if($('#rescue'))$('#rescue').onsubmit=e=>{e.preventDefault();send($('#typed').value)}
@@ -666,7 +558,7 @@ async function send(value){
  const seqAtSend=last.seq
  posting=true
  panel.querySelectorAll('button:enabled').forEach(b=>{b.dataset.pending=1;b.disabled=true})
- try{await refresh('answer',{seq:last.seq,phase:last.phase,value,move:$('#move')?.value})}
+ try{await refresh('answer',{seq:last.seq,phase:last.phase,value})}
  finally{posting=false;if(last?.q&&last.seq===seqAtSend)panel.querySelectorAll('button[data-pending]').forEach(b=>{delete b.dataset.pending;b.disabled=false})}
 }
 actions.listen=()=>sound.play()
@@ -699,7 +591,7 @@ actions.revise=()=>{
   return
  }
  const q=redo[0].question
- panel.innerHTML=title('Осталось · '+redo.length,q.prompt)+(q.audio?'<audio controls src="../audio/'+encodeURIComponent(q.audio)+'.mp3"></audio>':'')+
+ panel.innerHTML='<small>Осталось · '+redo.length+'</small>'+exerciseHeading(q)+(q.audio?'<audio controls src="../audio/'+encodeURIComponent(q.audio)+'.mp3"></audio>':'')+
  answers(q,'redo')+btn('home','В зал')
  if(q.type==='b')tiles(q,v=>actions.redo(-1,v))
 }
@@ -715,7 +607,7 @@ actions.study=async(after='')=>{
  if(n!==serial)return
  card=data
  panel.innerHTML=title('Отметки на щите · '+card.stars,card.count?'Возврат ошибок':'Нет ошибок на повтор')+
- (card.count?'<p>Осталось тем — '+card.count+'. '+(card.due?'Повтор '+(card.stage+1)+' из 3':'Ближайший повтор '+new Date(card.date).toLocaleString('ru-RU')+'. Сейчас можно поупражняться без изменения расписания.')+'</p><strong>'+esc(card.prompt)+'</strong><div class="answers">'+card.choices.map((x,j)=>btn('learn:'+j,x)).join('')+'</div>':'')+'<p>Вернись к ошибке через день, на третий и седьмой день. Три успешных повтора дают отметку на щите.</p>'+btn('home','В зал')
+ (card.count?'<p>Осталось тем — '+card.count+'. '+(card.due?'Повтор '+(card.stage+1)+' из 3':'Ближайший повтор '+new Date(card.date).toLocaleString('ru-RU')+'. Сейчас можно поупражняться без изменения расписания.')+'</p>'+exerciseHeading(card)+answers(card,'learn'):'')+'<p>Вернись к ошибке через день, на третий и седьмой день. Три успешных повтора дают отметку на щите.</p>'+btn('home','В зал')
 }
 actions.learn=async j=>{
  if(posting)return
@@ -724,7 +616,7 @@ actions.learn=async j=>{
   const n=serial,a=await api('learn',{problem:card.problem,stage:card.stage,revision:card.revision,value:card.choices[j]})
   if(n!==serial)return
   const label=!a.due?'Разминка · расписание сохранено':!a.ok?'Повтор завтра':card.stage===2?'Новая отметка на щите':'Повтор '+(card.stage+1)+' из 3 засчитан'
-  panel.innerHTML=title(a.ok?'Верно':'Правильный ответ',a.target)+'<p>'+esc(a.why)+'</p><p>'+label+'</p>'+btn('study:'+card.problem,'Следующая карточка')+btn('home','В зал')
+  panel.innerHTML=explanation({question:a.question||{...card,target:a.target,why:a.why},mine:card.choices[j],ok:[a.ok]},0)+'<p>'+label+'</p>'+btn('study:'+card.problem,'Следующая карточка')+btn('home','В зал')
  }finally{posting=false}
 }
 let ghost
@@ -750,10 +642,10 @@ function ghostTurn(){
  vitals({...g,seq:g.index+1})
  $('#round').textContent=(g.index+1)+' / '+g.log.length
  $('#banner').textContent='Запись соперника'
- panel.innerHTML=title('Без рейтинга · ход '+(g.index+1),q.prompt)+
+ panel.innerHTML=exerciseHeading(q)+
  (q.audio?'<audio controls autoplay src="../audio/'+encodeURIComponent(q.audio)+'.mp3"></audio>':'')+
  answers(q,'echo')+'<p>У тебя исходное задание. У записи сохранены точность и время соперника.</p>'+btn('home','Закончить')
- panel.insertAdjacentHTML('afterbegin',tactics(g));chooseArt(g)
+ waitingPose(g)
  if(q.type==='b')tiles(q,v=>actions.echo(-2,v))
  g.at=performance.now()
  timer=setTimeout(()=>actions.echo(-1),['s','b','f'].includes(q.type)?32000:26000)
@@ -764,21 +656,19 @@ actions.echo=async(j,v)=>{
  if(g.sealed)return
  g.sealed=true;clearTimeout(timer)
  const mine=j===-2?v:q.choices[j],ok=replayOK(q,mine),other=h.ok[b]
- const recorded=h.moves[b]||'thrust'
- const rip=forbidden(g.field,b,recorded)?'thrust':recorded
  g.answers=[]
- g.answers[i]={ok,move:$('#move').value}
- g.answers[b]={ok:other,move:rip}
+ g.answers[i]={ok}
+ g.answers[b]={ok:other}
  const {win,damage,beat}=exchangeResult(g)
  g.history.push({beat})
- g.previous=g.answers.map(v=>v.move)
  if(damage)g.hp[1-win]=Math.max(0,g.hp[1-win]-damage)
  g.index++;g.combo[i]=ok?g.combo[i]+1:0
  const n=serial
  panel.innerHTML=title('Запись · '+(h.ms[b]/1000).toFixed(1)+' с',other?'Соперник ответил верно':'Соперник ошибся')
  await exchange(arena,{round:g.index,beat:{...beat,blue:beat.actor===i},lethal:g.hp.includes(0),tech:beat.art,kind:win===2?'block':win===i?'attack':'counter',damage},()=>vitals({...g,seq:g.index}))
  if(n!==serial)return
- panel.innerHTML+=accountBeat({beat,moves:g.previous,win,damage},i)+'<p>'+esc(mine||'Время вышло')+' · '+(ok?'верно':'нужно '+esc(q.target))+'</p><p>'+esc(q.why)+'</p>'+btn('ghostNext','Дальше','primary')
+ const result={beat,win,damage,ok:g.answers.map(x=>x.ok),mine,question:q}
+ panel.innerHTML=explanation(result,i)+btn('ghostNext','Дальше','primary')+accountBeat(result,i)
 }
 actions.ghostNext=ghostTurn
 actions.returnFight=async()=>openRoom((await api('again',{code:ghost.source})).goto)
@@ -929,9 +819,9 @@ async function campaign(j){
  '<label>Формат<select id="quest-mode">'+opts({casual:'Смешанный',words:'Слова',grammar:'Грамматика',build:'Предложения',sound:'На слух'})+'</select></label>'+
  btn('march',heading,'primary')+
  (pending?btn('giveUpJourney','Сдаться и вернуться на карту'):'')+
- '<div class="path-options"><label><input id="flow" type="checkbox" '+(pathOptions.auto===false?'':'checked')+'> Автоход после верного ответа</label>'+
+ '<div class="path-options"><label><input id="flow" type="checkbox" '+(pathOptions.auto===true?'checked':'')+'> Автоход после верного ответа</label>'+
  (!pending?'<label id="audio-option"><input id="speech" type="checkbox" '+(pathOptions.audio===false?'':'checked')+'> Задания на слух</label>':'')+'</div>'+
- '<p class="tip">Верно — бьёшь ты, ошибка — удар по тебе. Если ответы разные, базовый урон 20, при одинаковом результате — 10. У соперника при нуле HP бой окончен. Ошибки можно разбирать без таймера.</p>'+
+ '<p class="tip">Отвечай на вопросы по английскому. За верный ответ атакует твой герой, за ошибку — соперник. Разобрать ответ можно без таймера.</p>'+
  (prev||next?'<div class="chapter">'+(prev?btn('stage:'+(start-5),'‹ Глава '+q.chapter):'')+(next?btn('stage:'+(start+5),'Глава '+(q.chapter+2)+' ›'):'')+btn('campaign','К текущему')+'</div>':'')
  under.innerHTML=ladder(r)+
  '<details class="tray"><summary>Опыт и награды</summary><p>За верный ответ — 5 XP, за прохождение боя — ещё 100. Вторая звезда даётся за точность от 80%, третья — за бой без ошибок. Каждая дополнительная звезда даёт 25 XP.</p><p>Засчитывается лучший результат боя. Повтори его, чтобы получить недостающий опыт. Снаряжение надевается само и меняет внешний вид. Каждая глава добавляет знак на щит, до восьми знаков.</p><p>Бои сохраняются на этом устройстве отдельно от оценок курса и рейтинга друзей.</p></details>'+
@@ -963,7 +853,7 @@ async function march(level=current){
  let audio=mode==='sound'||mode==='casual'&&pathOptions.audio!==false
  if(!navigator.onLine&&audio){
   try{audio=canSave()&&!(await missing(await caches.open(cacheKey),engine.clips(level))).length}catch{audio=false}
-  if(!audio&&mode==='sound'&&!suspended){say('Для этого боя нужна озвучка. Сохрани её с интернетом или выбери другой тип боя.');return}
+  if(!audio&&mode==='sound'&&!suspended){say('Для этого боя нужна озвучка. Сохрани её с интернетом или выбери задания без звука.');return}
   if(!audio)say('Озвучка не сохранена. Этот бой пройдёт с текстом.')
  }
  if(n!==serial)return
@@ -972,6 +862,7 @@ async function march(level=current){
  code='npc-'+serial
  if(suspended){
   solo=suspended;solo.code=code
+  if(solo.phase==='live')engine.refreshWord(solo)
   solo.start=performance.now()+500;solo.end=Infinity;solo.until=Infinity
   if(!audio&&solo.deck)solo.deck=engine.itinerary(level,false,mode)
   if(solo.phase==='live'&&solo.qs[0].audio&&!audio)engine.silentQuestion(solo)
@@ -1003,7 +894,7 @@ function rewards(s){
  btn('again',clear?'Повторить бой':'Реванш',clear?'':'primary')+btn('campaign','Карта похода')
 }
 function autoNext(s,n,l){
- if(!s.quest||pathOptions.auto===false||s.rescue!=null||!l.ok[0]||document.hidden)return
+ if(!s.quest||pathOptions.auto!==true||s.rescue!=null||!l.ok[0]||document.hidden)return
  panel.insertAdjacentHTML('beforeend',btn('read','Остановить автоход','read-more'))
  autoTimer=setTimeout(()=>{if(n===serial&&!document.hidden)actions.next()},2600)
 }
@@ -1052,7 +943,7 @@ function soloSettings(){
   sound:'Слушай слово и выбирай перевод. Запись можно повторить.',
   phonetics:'Различай близкие звуки на слух. Здесь используются записи первого урока.'
  })[mode]
- $('#rule').textContent=timed?'На ответ 26 секунд, на слух и сборку фразы 32. Скорость не увеличивает урон.':'Без таймера. До ответа выбери приём. Соперник уже выбрал свой.'
+ $('#rule').textContent=timed?'На ответ 26 секунд, на слух и сборку фразы 32. Скорость не увеличивает урон.':'Без таймера. Отвечай в своём темпе. За верный ответ твой герой атакует сам.'
 }
 async function loadSolo(route){
  stop();const n=serial;code='';hash(route);resetBoard();under.innerHTML=''
@@ -1063,7 +954,7 @@ async function loadSolo(route){
  $('#brand').innerHTML='<b>Без рейтинга</b>'
  panel.innerHTML='<p>Готовим тренировку…</p>'
  try{
-  engine=await import('./opponent.mjs?v=42')
+  engine=await import('./opponent.mjs?v=43')
   recordKey='arenaSolo1.'+(await credential).slice(0,20)
  }catch{
   if(n===serial)panel.innerHTML=title('Тренировка','Не удалось загрузить задания')+btn('reload','Повторить','primary')
@@ -1087,7 +978,7 @@ async function soloSetup(){
  '<div class="settings pair"><label>Темп<select id="pace"><option value="calm">Без таймера</option><option value="timed">На время</option></select></label><label>Арена<select id="place">'+opts(places)+'</select></label></div>'+
  btn('beginSolo','Начать бой','primary')+'<p id="tip"></p><p id="rule"></p>'
  under.innerHTML='<div class="solo-score"><b id="score"></b><span>На этом устройстве</span></div>'+
- '<details class="tray"><summary>Как победить</summary><p>У тебя и соперника по 100 HP. Верный ответ открывает выбранный приём. Если оба правы, решают дистанция и тактика. Если оба ошиблись, в соло теряешь 12 HP. Силы возвращаются за выпад, щит и отход.</p><p>Если ты уже ошибался, при нуле HP есть один шанс вернуть 5 HP. Напечатай ответ на одно из заданий, в которых ошибся. После десятого хода побеждает тот, у кого больше здоровья.</p><p>Разбор ждёт тебя после каждого хода. Результат сохраняется в этом браузере и не меняет рейтинг боёв с друзьями.</p></details>'+
+ '<details class="tray"><summary>Как победить</summary><p>У тебя и соперника по 100 HP. Ответь верно, и твой герой ударит соперника. Ошибёшься — удар получишь ты. Если оба ответили верно или оба ошиблись, удар снимет 10 HP. В остальных случаях — 20 HP.</p><p>Если ты уже ошибался, при нуле HP есть один шанс вернуть 5 HP. Напечатай ответ на одно из заданий, в которых ошибся. После десятого хода побеждает тот, у кого больше здоровья.</p><p>Разбор ждёт тебя после каждого хода. Результат сохраняется в этом браузере и не меняет рейтинг боёв с друзьями.</p></details>'+
   (canSave()?'<div class="tray">'+btn('download','Сохранить для игры без сети')+'<p id="offlineInfo" role="status">Все текстовые задания, выбранная арена и звук для текущего урока. Открывай эту страницу в том же браузере.</p></div>':'')+
   '<a href="../duel/">Классическая тренировка · уроки 1–2</a>'
  $('#mode').value=Object.hasOwn(soloModes,prefs.mode)?prefs.mode:'casual'
@@ -1107,7 +998,7 @@ function remember(){
  saveSolo()
 }
 const canSave=()=>window.isSecureContext&&'serviceWorker' in navigator&&'caches' in window
-const cacheKey='solo-v42-'+new URL('./',location.href).pathname
+const cacheKey='solo-v43-'+new URL('./',location.href).pathname
 async function missing(cache,files){
  const result=[]
  for(const path of files)if(!await cache.match(path))result.push(path)
@@ -1122,7 +1013,7 @@ actions.download=async()=>{
   await navigator.serviceWorker.register('./offline.js',{scope:'./'})
   await navigator.serviceWorker.ready
   const cache=await caches.open(cacheKey)
-  const core=['./','court.css?v=42','court.mjs?v=42','opponent.mjs?v=42',
+  const core=['./','court.css?v=43','court.mjs?v=43','opponent.mjs?v=43',
    ...['arena.css','citadel.css?v=42','combat.mjs?v=42','keep.mjs?v=42','steel.mjs?v=42','hill.png','armour.png','stone.png','merge.mjs','three.mjs','yard.png'].map(x=>'../duel/ui/'+x)]
   if($('.film'))core.push('../duel/ui/film.mjs?v=42','../duel/ui/motions/timing.mjs?v=42',...['rest','defend','win','loss','bow0','bow1',...['blue','red'].flatMap(side=>Array.from({length:14},(_,j)=>side+j))].map(x=>'../duel/ui/motions/'+x+'.webp?v=42'))
   if(place)core.push('place-'+place+'.png')
@@ -1147,12 +1038,6 @@ function rematch(){
  solo=engine.soloGame({...prefs,level:prefs.mode==='phonetics'?1:prefs.level,player,code},performance.now())
  window.scrollTo(0,0)
  return refresh()
-}
-function rivalResult(s,l){
- const [you,them]=l.ms.map(ms=>' · '+(ms/1000).toFixed(1).replace('.',',')+' с')
- const timing=!s.untimed&&!l.question.audio
- const block=l.win===2?'Оба ответили '+(l.ok[0]?'верно':'с ошибкой')+'.':l.damage===0?'Щит поглотил урон.':''
- return '<div class="versus">'+esc(s.players[1].nick)+(l.ok[1]?' ответил верно':' ошибся')+(timing?them+'<br>Ты'+you:'')+(block?'<br>'+block:'')+'</div>'
 }
 if(location.hash==='#campaign'||(!navigator.onLine&&!location.hash))campaign()
 else if(location.hash==='#solo')soloSetup()

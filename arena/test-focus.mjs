@@ -14,11 +14,11 @@ for(let level=1;level<=70;level++)for(const [mode,types] of Object.entries(modes
   s.cpu.value=q.target;s.cpu.move='thrust'
   const v=playSolo(s,{op:'answer',seq:s.seq,phase:'live',value:q.target},s.start+50)
   turns++
-  assert.deepEqual(v.hp,[100,100]);assert.equal(v.log.at(-1).beat.reason,'bind')
+  assert.deepEqual(v.hp,[100,100-10*s.seq]);assert.equal(v.log.at(-1).beat.contact,'plate')
   if(s.phase==='break')playSolo(s,{op:'next',seq:s.seq},s.start+1000)
  }
- assert.equal(s.outcome,2)
+ assert.equal(s.outcome,0)
  assert.equal(s.seq,10)
  assert.equal(s.rescue,undefined)
 }
-console.log('PASS 70 lessons x 4 dedicated formats,',turns,'exchanges and mirrored draw finishes')
+console.log('PASS 70 lessons x 4 dedicated formats,',turns,'exchanges and automatic finishes')

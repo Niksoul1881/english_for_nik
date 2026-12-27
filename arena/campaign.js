@@ -63,9 +63,9 @@ async function campaign(j){
  '<label>Формат<select id="quest-mode">'+opts({casual:'Смешанный',words:'Слова',grammar:'Грамматика',build:'Предложения',sound:'На слух'})+'</select></label>'+
  btn('march',heading,'primary')+
  (pending?btn('giveUpJourney','Сдаться и вернуться на карту'):'')+
- '<div class="path-options"><label><input id="flow" type="checkbox" '+(pathOptions.auto===false?'':'checked')+'> Автоход после верного ответа</label>'+
+ '<div class="path-options"><label><input id="flow" type="checkbox" '+(pathOptions.auto===true?'checked':'')+'> Автоход после верного ответа</label>'+
  (!pending?'<label id="audio-option"><input id="speech" type="checkbox" '+(pathOptions.audio===false?'':'checked')+'> Задания на слух</label>':'')+'</div>'+
- '<p class="tip">Верно — бьёшь ты, ошибка — удар по тебе. Если ответы разные, базовый урон 20, при одинаковом результате — 10. У соперника при нуле HP бой окончен. Ошибки можно разбирать без таймера.</p>'+
+ '<p class="tip">Отвечай на вопросы по английскому. За верный ответ атакует твой герой, за ошибку — соперник. Разобрать ответ можно без таймера.</p>'+
  (prev||next?'<div class="chapter">'+(prev?btn('stage:'+(start-5),'‹ Глава '+q.chapter):'')+(next?btn('stage:'+(start+5),'Глава '+(q.chapter+2)+' ›'):'')+btn('campaign','К текущему')+'</div>':'')
  under.innerHTML=ladder(r)+
  '<details class="tray"><summary>Опыт и награды</summary><p>За верный ответ — 5 XP, за прохождение боя — ещё 100. Вторая звезда даётся за точность от 80%, третья — за бой без ошибок. Каждая дополнительная звезда даёт 25 XP.</p><p>Засчитывается лучший результат боя. Повтори его, чтобы получить недостающий опыт. Снаряжение надевается само и меняет внешний вид. Каждая глава добавляет знак на щит, до восьми знаков.</p><p>Бои сохраняются на этом устройстве отдельно от оценок курса и рейтинга друзей.</p></details>'+
@@ -97,7 +97,7 @@ async function march(level=current){
  let audio=mode==='sound'||mode==='casual'&&pathOptions.audio!==false
  if(!navigator.onLine&&audio){
   try{audio=canSave()&&!(await missing(await caches.open(cacheKey),engine.clips(level))).length}catch{audio=false}
-  if(!audio&&mode==='sound'&&!suspended){say('Для этого боя нужна озвучка. Сохрани её с интернетом или выбери другой тип боя.');return}
+  if(!audio&&mode==='sound'&&!suspended){say('Для этого боя нужна озвучка. Сохрани её с интернетом или выбери задания без звука.');return}
   if(!audio)say('Озвучка не сохранена. Этот бой пройдёт с текстом.')
  }
  if(n!==serial)return
@@ -106,6 +106,7 @@ async function march(level=current){
  code='npc-'+serial
  if(suspended){
   solo=suspended;solo.code=code
+  if(solo.phase==='live')engine.refreshWord(solo)
   solo.start=performance.now()+500;solo.end=Infinity;solo.until=Infinity
   if(!audio&&solo.deck)solo.deck=engine.itinerary(level,false,mode)
   if(solo.phase==='live'&&solo.qs[0].audio&&!audio)engine.silentQuestion(solo)
@@ -137,7 +138,7 @@ function rewards(s){
  btn('again',clear?'Повторить бой':'Реванш',clear?'':'primary')+btn('campaign','Карта похода')
 }
 function autoNext(s,n,l){
- if(!s.quest||pathOptions.auto===false||s.rescue!=null||!l.ok[0]||document.hidden)return
+ if(!s.quest||pathOptions.auto!==true||s.rescue!=null||!l.ok[0]||document.hidden)return
  panel.insertAdjacentHTML('beforeend',btn('read','Остановить автоход','read-more'))
  autoTimer=setTimeout(()=>{if(n===serial&&!document.hidden)actions.next()},2600)
 }

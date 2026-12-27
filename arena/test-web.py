@@ -34,7 +34,7 @@ with sync_playwright() as w:
  print('PASS two profiles and room',flush=True)
  if 'play' not in sys.argv:sys.exit(0)
  import json
- words=json.load(open('../app/units/1.json',encoding='utf8'))['phrases']
+ from lesson_one import words,pairs,target
  c.click('[data-act=ready]')
  for j in range(1,7):
   if j==2:c.reload(wait_until='domcontentloaded')

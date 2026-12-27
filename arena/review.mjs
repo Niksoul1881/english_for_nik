@@ -27,12 +27,12 @@ async function reviewArena(db,me,p,now){
  const due=now>=card.due
  if(p.op==='learn'){
   check(p.problem===card.problem&&p.stage===card.stage&&typeof p.value==='string'&&p.value.length<=240)
-  const ok=norm(p.value)===norm(q.target)
+  const ok=accepted(q,p.value)
   if(due){
    const stage=ok?card.stage+1:0
    await run(db,`INSERT INTO practice VALUES (?,?,?,?,?) ON CONFLICT(knight,problem) DO UPDATE SET stage=excluded.stage,due=excluded.due,last=excluded.last WHERE last<excluded.last`,me.id,p.problem,stage,now+[1,2,4,0][stage]*dayMs,now)
   }
-  return {ok,due,why:q.why,target:q.target}
+  return {ok,due,why:q.why,target:q.target,question:q}
  }
- return {stars,count,stage:card.stage,problem:card.problem,revision:card.last,due,date:card.due,prompt:q.prompt,choices:q.choices}
+ return {stars,count,stage:card.stage,problem:card.problem,revision:card.last,due,date:card.due,type:q.type,prompt:q.prompt,choices:q.choices,instruction:q.instruction,context:q.context,symbols:q.symbols}
 }

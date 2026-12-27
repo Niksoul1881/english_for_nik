@@ -210,34 +210,29 @@ audio{max-width:100%}
 @media(max-width:1270px){#panel .modes-grid button{padding:9px 7px;gap:6px;font-size:13px}#panel .modes-grid svg{width:17px}}
 @media(max-width:385px){#panel .modes-grid button{font-size:12px}#panel .modes-grid svg{display:none}#panel .modes-grid small{font-size:11px}}
 
-.fence{margin:0 0 15px;border-bottom:1px solid #bbab8450;padding-bottom:12px}
-.fence .pace{display:flex;align-items:center;justify-content:space-between;gap:4px;color:#c4cbd0;font-size:12px;line-height:1.3;margin-bottom:10px;font-variant-numeric:tabular-nums}
-.pace b{color:#ffdc95}.fence strong{font:600 clamp(18px,1.4vw,23px)/1.13 Georgia,serif;color:#fff4d9}
-#panel .fence p,.risk{font:14px/1.35 system-ui;color:#b5c6ce;margin:5px 0}
-.risk b,.dispatch b{color:#ffd994}.dispatch {padding:10px 0 14px;line-height:1.4}
-.dispatch small{display:block;color:#a6ddd2;margin-bottom:6px}
-.stances,.stance-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-#panel .techniques button{margin:0;padding:5px 1px;line-height:1.2;font-size:15px;min-height:48px;color:#faeacf;border-radius:10px}
-#panel .techniques button small{display:block;letter-spacing:0;font:11px/1.1 system-ui;margin-top:3px;color:inherit;text-transform:none}
-#panel .stance-tabs button{min-height:40px;font-size:13px;border:0;background:transparent;color:#9eb0b6}
-#panel .stance-tabs button[aria-pressed=true]{color:#ffcc7b}
-#panel .stances button[aria-pressed=true]{background:linear-gradient(#ffdc99,#deac61);color:#281c13;border-color:#ffc885;font-weight:700}
-#panel .fence+small+h2{font-size:clamp(23px,2.1vw,34px);line-height:1.12;margin:3px 0 12px}
-.result mark{color:#ffccbe;background:#722b24;padding:1px 3px;border-radius:4px}
-@media(min-width:941px){body.live .ring{grid-template-columns:minmax(0,1.75fr) minmax(380px,1fr)}.live #panel{padding:20px}.live #titles h1{font-size:36px}}
-@media(max-width:940px){.live .fence{padding-bottom:6px;margin-bottom:8px}.live .fence strong{font-size:17px}.live #panel .fence p,.risk{font-size:13px}.fence .pace{font-size:11px}.live .answers button{min-height:46px}.live .ring{gap:6px}.live #titles{margin:5px 0}.live .keep{height:clamp(165px,24vh,330px)}}
-#under .guide{flex:1 0 100%;width:100%;padding:0 12px;border:1px solid #ffffff20;background:#111e23;border-radius:12px}
-#under .guide summary{color:#ffdc95;border:0}
-#under .guide table{font:14px/1.35 system-ui;text-align:left;border-collapse:collapse}
-#under .guide th,#under .guide td{padding:9px 5px;border-top:1px solid #ffffff1a;vertical-align:top}
-.guide td:first-child{color:#ffdc95}
-#under .guide p{font-size:15px;line-height:1.45}
-.live #under{flex-wrap:wrap}
-@media(min-width:941px){.live #under:has(.guide[open]){padding-bottom:32px}.live .view:has(.guide[open]){position:static}}
-@media(max-width:550px){#under .guide table{font-size:12px}#under .guide th{font-weight:550}.live #under{display:flex}}
+/* The question is the only decision during a turn. */
+.result mark{color:#ffdcbe;background:#722b24;padding:1px 3px;border-radius:4px}
+#panel .exercise small{display:block;color:#ffca76;letter-spacing:.13em}
+#panel .exercise .instruction{font:500 clamp(17px,1.3vw,20px)/1.4 system-ui,sans-serif;color:#f7eee0;margin:14px 0 8px;text-wrap:pretty}
+#panel .exercise h2{margin:12px 0;font:500 clamp(25px,2.1vw,36px)/1.19 Georgia,serif;text-wrap:balance;overflow-wrap:anywhere}
+#panel .exercise h2.short{font-size:clamp(34px,3.8vw,56px)}
+#panel .exercise .context{color:#b6dfd8;margin:0 0 12px;font-size:16px}
+#panel .answers{gap:10px;margin:20px 0 0}
+#panel .answers button{font:500 clamp(16px,1.24vw,19px)/1.26 system-ui,sans-serif;padding:12px 9px;min-height:64px;border-radius:12px;hyphens:auto}
+#panel .answers button:focus-visible{outline:2px solid #ffcb74;outline-offset:3px}
+#panel .signs button{font:600 32px/1.1 Georgia,serif;min-height:86px}
+#panel .signs button::after{content:attr(data-caption);display:block;font:400 15px/1.4 system-ui,sans-serif;margin-top:4px}
+#panel .result{border-left:3px solid #69c8bc;margin:0 0 14px;overflow-wrap:anywhere}
+#panel .result:has(.bad){border-color:#f5bc65}
+#panel .result strong{display:block;font-size:clamp(21px,1.7vw,27px);line-height:1.28;margin-top:5px}
+#panel .result p{margin:10px 0 0;line-height:1.45}
+#panel .result .bad{margin:0 0 14px}
+#panel .example{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff24;font-size:17px;line-height:1.44;color:#fff4d9}
+#panel .dispatch{font-size:14px;color:#b1c4cb;margin:12px 0 8px}
+@media(min-width:941px){body.live .ring{grid-template-columns:minmax(0,1.75fr) minmax(390px,1fr)}.live #panel{padding:26px}.live #titles h1{font-size:36px}.live .arena canvas.keep{height:clamp(370px,53vh,45vw)}}
+@media(max-width:940px){.live .ring{gap:8px}.live #titles{margin:5px 0}.live .keep{height:clamp(165px,24vh,330px)}#panel .exercise .instruction{margin-top:8px}#panel .exercise h2{margin:6px 0}#panel .answers{gap:8px;margin-top:14px}#panel .answers button{min-height:56px;padding:10px 6px}#panel .signs button{min-height:74px}#panel .signs button::after{font-size:14px}}
 .live .hit-number{top:22%;font-size:clamp(16px,1.52vw,28px)}
 .live .hit-number.player,.live .hit-number.parry{left:6%}
 .live .hit-number.enemy{right:6%}
-@media(min-width:941px){.live .arena canvas.keep{height:clamp(370px,53vh,45vw)}}
 @media(max-width:550px){.live .hit-number{top:19%;font-size:14px}}
 

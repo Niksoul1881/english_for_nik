@@ -2,9 +2,7 @@ from playwright.sync_api import sync_playwright
 import sys,json,time
 remote=['https://niksoul1881.github.io/english_for_nik/arena/','https://polevoy-angliyskiy.vocalcress1.chatgpt.site/arena/']
 local='http://127.0.0.1:8039/arena/'
-words=json.load(open('../app/units/1.json',encoding='utf8'))['phrases']
-def target(q):
- return next(x['ru'] if x['en']==q else x['en'] for x in words if q in (x['ru'],x['en']))
+from lesson_one import words,pairs,target
 with sync_playwright() as w:
  b=w.chromium.launch(executable_path='C:/Program Files/Google/Chrome/Application/chrome.exe',args=['--enable-unsafe-swiftshader'])
  for i,url in enumerate(remote if 'live' in sys.argv else [local,local]):
@@ -13,7 +11,7 @@ with sync_playwright() as w:
   errors=[];calls=[]
   p.on('pageerror',lambda e:errors.append(str(e)))
   p.route('**/api/arena',lambda r:(calls.append(r.request.url),r.abort()))
-  p.goto(url+'?v=38#solo',wait_until='domcontentloaded')
+  p.goto(url+'?v=43#solo',wait_until='domcontentloaded')
   p.wait_for_selector('#rivals button')
   assert p.locator('#rivals button').count()==4
   assert p.locator('#mode option').count()==6 and p.locator('#place option').count()==8
@@ -77,7 +75,7 @@ with sync_playwright() as w:
   assert not calls and not errors,(calls,errors)
   print('PASS CPU only, full battle, corrections, replay, local record, lesson 70 audio, no API',url,i,flush=True)
   if i:
-   p.goto(url+'?v=38',wait_until='domcontentloaded')
+   p.goto(url+'?v=43',wait_until='domcontentloaded')
    p.click('[data-act=solo]')
    p.wait_for_selector('#rivals')
    print('PASS API down -> CPU',flush=True)

@@ -31,16 +31,7 @@ function question(type,lvl,seen=[],fixed=null){
  }
  const pool=shuffled(Array.from({length:17},(_,j)=>(lvl-1)*17+j))
  const n=fixed??pool.find(j=>!seen.includes('w'+j))??pool[0]
- const [word,ru,eg,audio]=lexicon[n],reverse=type==='r'
- const target=reverse?word:ru
- const choices=[target],avoid=[norm(word),norm(ru)]
- for(const j of pool){
-  const [x,y]=lexicon[j]
-  if(avoid.includes(norm(x))||avoid.includes(norm(y)))continue
-  avoid.push(norm(x),norm(y));choices.push(reverse?x:y)
-  if(choices.length===4)break
- }
- return {key:'w'+n,type,prompt:type==='s'?'Что означает слово?':reverse?ru:word,target,choices:shuffled(choices),audio:type==='s'?audio:null,why:word+' — '+ru+'. '+eg,word,retry:'Напиши по-английски · '+ru}
+ return wordQuestion(type,n,pool)
 }
 function startGame(s,now){
  footing(s)
@@ -59,6 +50,8 @@ function endGame(s,winner){
 function settle(s,now){
  const {win,damage,beat}=exchangeResult(s),lost=1-win
  s.combo=s.combo.map((c,i)=>s.answers[i].ok?c+1:0)
+ s.answers[beat.actor].move=beat.art
+ s.answers[1-beat.actor].move=beat.other
  if(damage)s.hp[1-win]-=damage
  s.history.push({beat,qs:s.qs,answers:s.answers,win,damage,hp:[...s.hp],combo:[...s.combo]})
  s.phase='break';s.until=now+15500;s.ready=[false,false]
@@ -73,8 +66,8 @@ function viewGame(s,i,now){
  if(s.phase==='live'||s.phase==='save'){
   v.sent=!!s.answers[i]
   if(now>=s.start&&!v.sent&&(s.phase==='live'||s.rescue===i)){
-   const {type,prompt,choices,audio}=s.qs[i]
-   v.q=s.phase==='save'?{prompt:s.qs[i].retry,type:'text'}:{type,prompt,choices,audio}
+   const {type,prompt,choices,audio,instruction,context,symbols}=s.qs[i]
+   v.q=s.phase==='save'?{prompt:s.qs[i].retry,type:'text'}:{type,prompt,choices,audio,instruction,context,symbols}
   }
  }
  if(['break','done'].includes(s.phase)){
@@ -106,8 +99,7 @@ function turn(s,i,p,now,write=false){
    const valid=q.type==='b'?JSON.stringify(p.value.split(' ').sort())===JSON.stringify(q.choices.slice().sort()):q.choices.includes(p.value)
    check(save||valid,'Вариант недоступен')
    const ok=save?norm(p.value)===norm(q.word):accepted(q,p.value)
-   const move=save?'':typeof p.move==='string'&&!forbidden(footing(s),i,p.move)?p.move:'thrust'
-   s.answers[i]={ok,value:save?'':p.value,ms:now-s.start,move}
+   s.answers[i]={ok,value:save?'':p.value,ms:now-s.start}
    write=true
   }
   if(now>=s.end||(save?s.answers[s.rescue]:s.answers.every(Boolean))){
