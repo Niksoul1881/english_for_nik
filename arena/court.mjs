@@ -1,5 +1,5 @@
-import {exchange} from '../duel/ui/combat.mjs?v=34'
-import('../duel/ui/keep.mjs?v=37').catch(()=>{})
+import {exchange} from '../duel/ui/combat.mjs?v=41'
+import('../duel/ui/keep.mjs?v=41').catch(()=>import('../duel/ui/film.mjs?v=41')).catch(()=>{})
 const $=s=>document.querySelector(s), panel=$('#panel'),under=$('#under'),arena=$('.arena')
 const esc=x=>String(x??'').replace(/[<>&"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const btn=(action,text,style='')=>'<button class="'+style+'" data-act="'+action+'">'+esc(text)+'</button>'
@@ -76,6 +76,51 @@ async function boot(op='me',params={}){
 actions.reload=()=>location.reload()
 
 const types={casual:'Дружеский',rank:'Рейтинговый',grammar:'Грамматика',words:'Словарь',sound:'На слух',build:'Собрать фразу',phonetics:'Фонетика'}
+const modeText={
+ casual:['Смешанный','Разные задания','Переводи слова, вставляй пропуски и собирай фразы.'],
+ words:['Слова','EN ↔ RU','Выбирай перевод с английского на русский и обратно.'],
+ grammar:['Грамматика','I ___ Alex','Заполни пропуск. После каждого ответа увидишь разбор правила.'],
+ build:['Предложения','Собрать фразу','Прочитай перевод и поставь английские слова в нужном порядке.'],
+ sound:['На слух','Слово → перевод','Прослушай запись и выбери перевод. Можно включить её повторно.'],
+ phonetics:['Фонетика','Различить звуки','Сравни похожие по звучанию слова из первого урока.'],
+ rank:['Рейтинг','±16 RP','Одинаковые вопросы на общем уровне. Рейтинг меняется после трёх и более ходов.']
+}
+const modePaths={
+ casual:'M4 5h4c4 0 4 14 8 14h4m-3-3 3 3-3 3M4 19h4c2 0 3-3 4-6m1-5q1-3 3-3h4m-3-3 3 3-3 3',
+ words:'M3 5h18M8 3v2m6 0C13 12 9 16 3 18M6 9q2 5 6 6m1 6 4-10 4 10m-6-4h5',
+ grammar:'M2 5q6-2 10 1 4-3 10-1v15q-6-2-10 1-4-3-10-1zM12 6v15M5 9h4m6 0h4m-14 4h3m7 0h3',
+ build:'M2 4h7v6H2zm11 0h9v6h-9zM2 14h12v6H2zm16 0h4v6h-4z',
+ sound:'M3 14v-3a9 9 0 0 1 18 0v3M3 13h4v7H5a2 2 0 0 1-2-2zM21 13h-4v7h2a2 2 0 0 0 2-2z',
+ phonetics:'M3 10v4m4-8v12m5-16v20m5-15v10m4-7v4',
+ rank:'M6 3h12v5q0 7-6 7T6 8zM6 5H2q0 6 5 6m11-6h4q0 6-5 6m-5 4v5m-5 1h10'
+}
+function modeCards(select,locked=false){
+ const wrap=document.createElement('div')
+ wrap.className='mode-picker'
+ const modes=Object.keys(modeText).filter(k=>Array.from(select.options).some(o=>o.value===k))
+ wrap.innerHTML='<small>Тип боя</small><div class="modes-grid" role="group" aria-label="Тип боя">'+modes.map(k=>'<button type="button" data-mode="'+k+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+modePaths[k]+'"/></svg><span>'+modeText[k][0]+'<small>'+modeText[k][1]+'</small></span></button>').join('')+'</div><p class="mode-note" aria-live="polite"></p>'
+ const label=select.closest('label')
+ label.classList.add('mode-source')
+ select.tabIndex=-1
+ select.setAttribute('aria-hidden','true')
+ label.after(wrap)
+ const paint=()=>{
+  const mode=select.value
+  for(const b of wrap.querySelectorAll('button')){
+   b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
+   b.disabled=locked
+  }
+  wrap.querySelector('.mode-note').textContent=locked?'Уже идёт бой. Новый формат можно выбрать после него.':modeText[mode][2]
+ }
+ wrap.onclick=e=>{
+  const b=e.target.closest('button[data-mode]')
+  if(!b||locked)return
+  select.value=b.dataset.mode
+  select.dispatchEvent(new Event('change'))
+ }
+ select.addEventListener('change',paint)
+ paint()
+}
 const places=['Двор стражи','Королевский турнир','Мост крепости','Деревня','Лесная дорога','Ночная стража','После битвы','Тронный зал']
 let code='',timer,serial=0,scene='',homeData=null,level=1,last=null,posting=false
 try{level=Number(JSON.parse(localStorage.fullCoursePoint).lesson)||1}catch{}
@@ -94,6 +139,8 @@ function stop(){
  clearTimeout(timer);sound?.pause();serial++;scene='';last=null
 }
 function resetBoard(){
+ delete arena.dataset.fallen;delete arena.dataset.ending;arena.dataset.pose='idle'
+ arena.querySelectorAll('.hit-number').forEach(x=>x.remove())
  document.body.classList.remove('live')
  $('#brand').textContent=''
  $('#round').textContent='Англия'
@@ -156,6 +203,7 @@ async function hall(){
   else describe()
  }
  describe()
+ modeCards($('#mode'))
  panel.insertAdjacentHTML('beforeend',btn('armour','Оружейная · '+solved.size*10+' XP')+
  '<details><summary>Есть приглашение?</summary><label>Ссылка или код комнаты<input id="joinCode" autocomplete="off"></label>'+btn('fromCode','Открыть приглашение')+'</details>')
  arena.dispatchEvent(new CustomEvent('livery',{detail:[me.crest,me.crest===1?0:1]}));suit()
@@ -200,7 +248,9 @@ actions.dress=j=>{if(+j<=unlocked){equipped=+j;localStorage.arenaKit=j;suit();ac
 const rank=rp=>['Оруженосец','Стражник','Воин','Рыцарь','Барон','Граф','Герцог','Король'][Math.max(0,Math.min(7,Math.floor(rp/200)-3))]
 actions.board=()=>{
  if(code||location.hash)return
- panel.innerHTML=title('Личный круг','Таблица лидеров')+homeData.board.map((k,j)=>{
+ const selectedMode=$('#mode')?.value||'casual'
+ if($('#level'))selected()
+ panel.innerHTML=title('Личный круг','Таблица лидеров')+'<label>Тип боя для вызова<select id="friend-mode">'+opts(types)+'</select></label>'+homeData.board.map((k,j)=>{
   const stats=homeData.rivals[k.id]
   const fmt=f=>[0,1].map(f).join(' / ')
   const detail=stats?'<details><summary>Очные бои · '+stats.results.slice(0,5).join(' ')+'</summary>'+
@@ -210,8 +260,9 @@ actions.board=()=>{
    '<br>Лучшая серия　'+stats.best.join(' / ')+'</p></details>':''
   return '<div class="line">'+(j+1)+'. '+person(k)+'<b>'+k.rp+' RP</b></div><small>'+rank(k.rp)+'</small><p>Победы '+k.wins+' · ничьи '+k.draws+' · поражения '+(k.games-k.wins-k.draws)+'</p>'+detail+(k.id===me.id?'':btn('challenge:'+k.id,homeData.now-k.seen<60000?'Вызвать · в сети':'Вызвать'))
  }).join('')+'<p>После боя друг остаётся здесь. Вызов появится у него при открытии зала. RP начисляются за рейтинговые бои от трёх ходов.</p>'+btn('home','В зал')
+ $('#friend-mode').value=selectedMode
 }
-actions.challenge=async id=>openRoom((await api('create',{mode:'casual',invite:id,level})).code)
+actions.challenge=async id=>openRoom((await api('create',{mode:$('#friend-mode').value,invite:id,level,place:+localStorage.arenaPlace||0})).code)
 actions.create=async()=>openRoom((await api('create',{level:selected(),mode:$('#mode').value,place:+$('#place').value})).code)
 actions.open=id=>openRoom(id)
 async function openRoom(id){
@@ -335,18 +386,26 @@ async function fight(s,n){
  suit(s.players[i].kit,s.players[enemy].kit,s.players[i].marks,s.players[enemy].marks)
  arena.dispatchEvent(new CustomEvent('livery',{detail:[s.players[i].crest,s.players[enemy].crest]}))
  $('#brand').innerHTML=phase==='done'?'': '<b id="clock"></b>'
- $('h1').textContent=s.quest?'Бой '+pad(s.quest.level)+' · '+s.quest.topic:s.solo?soloModes[s.mode]:types[s.mode]
+ $('h1').textContent=s.quest?'Бой '+pad(s.quest.level)+' · '+modeText[s.mode][0]:s.solo?soloModes[s.mode]:types[s.mode]
  $('#banner').textContent=places[s.place]
  under.innerHTML=phase==='done'?'':(s.solo?'<small>Компьютер · '+esc(s.players[enemy].nick)+' · Урок '+s.levels[0]+'</small>':'')+btn('giveup','Сдаться')
  if(s.quest&&phase!=='done')under.innerHTML=btn('suspend','‹ Сохранить и выйти')+btn('giveup','Сдаться')
  const l=s.log?.at(-1)
- if(l&&animated!==code+seq){
-  animated=code+seq
-  const won=l.win===i,draw=l.damage===0
+ const ko=phase==='done'&&s.outcome!==2&&s.hp[1-s.outcome]===0
+ const key=code+':'+seq
+ const decider=ko&&animated===key
+ if(l&&(animated!==key||decider)){
+  animated=decider?key+':end':key
+  const won=ko?s.outcome===i:l.win===i,draw=!ko&&l.damage===0
   panel.innerHTML=title('Обмен '+seq,draw?'Клинки скрестились':won?'Твой удар':'Удар соперника')
-  if(seq===1)vitals({...s,hp:[100,100]})
+  if(!decider)vitals({...s,hp:s.hp.map((x,j)=>l.win===1-j?Math.min(100,x+l.damage):x)})
+  else vitals(s)
   const tech=draw?'guard':l.moves[l.win]||(['','','feint','riposte','press'][s.combo[l.win]%5])
-  await exchange(arena,{round:seq,tech,kind:draw?'block':won?'attack':l.ok[i]?'hit':'counter',damage:l.damage,heavy:won&&s.combo[i]>=3,lethal:s.phase==='done'&&s.hp.includes(0)},()=>{
+  const combo=draw?0:s.combo[l.win]
+  const heavy=ko||!draw&&(tech==='press'||combo>=3&&combo%3===0)
+  const kind=draw?'block':won?'attack':l.ok[i]||ko?'hit':'counter'
+  if(ko)panel.innerHTML=title(decider?'Последний шанс исчерпан':'Решающий удар',won?'Пробиваешь защиту':'Удар соперника')
+  await exchange(arena,{round:seq,tech,kind,damage:decider?0:l.damage,heavy,lethal:ko,decider},()=>{
    if(n!==serial)return
    vitals(s)
    if(localStorage.arenaBuzz==='on'&&!draw)try{navigator.vibrate?.(won?18:[28,28,45])}catch{}
@@ -356,7 +415,13 @@ async function fight(s,n){
  vitals(s)
  if(phase==='done'){
   const draw=s.outcome===2,won=s.outcome===i
-  if(!draw)arena.dispatchEvent(new CustomEvent('victor',{detail:won}))
+  if(!draw){
+   arena.dataset.fallen=won?'enemy':'player'
+   arena.dataset.ending=ko?'knockout':'yield'
+   arena.dispatchEvent(new CustomEvent('victor',{detail:won}))
+  }
+  $('#banner').textContent=draw?'Ничья':ko?(won?'Соперник повержен':'Ты повержен'):(won?'Соперник сложил оружие':'Ты уступил бой')
+  $('#round').textContent='Итог · '+s.seq+' из 10'
   const mistakes=s.log.filter(x=>!x.ok[i])
   const topics={g:'Грамматика',r:'Русский → английский',s:'Слух',w:'Английский → русский',b:'Порядок слов',f:'Фонетика'}
   const loss=Object.entries(topics).map(([k,t])=>{
@@ -365,6 +430,7 @@ async function fight(s,n){
   }).join('')
   if(s.solo&&!s.quest)recordSolo(s)
   panel.innerHTML=title(s.quest?'Поход · Бой '+pad(current):s.solo?'Тренировка · '+soloScore(s.tier):'Итог · '+(s.delta>0?'+':'')+s.delta+' RP',draw?'Ничья':won?'Победа':'Поражение')+
+   '<p class="verdict">'+(draw?'Силы равны':ko?'Нокаут · 0 HP':seq===10?'Бой решён по здоровью':'Бой завершён сдачей')+'</p>'+
    '<p>'+esc(s.players[i].nick)+' · '+s.hp[i]+' HP　/　'+esc(s.players[enemy].nick)+' · '+s.hp[enemy]+' HP</p>'+
    '<p>Верных ответов '+s.log.filter(x=>x.ok[i]).length+' из '+s.log.length+'</p>'+
    (s.rescueNote?'<p>Последний шанс · '+(s.rescueNote.correct?'верно, +5 HP':'твой ответ «'+esc(s.rescueNote.attempt)+'». Правильно — '+esc(s.rescueNote.answer))+'</p>':'')+
@@ -664,17 +730,30 @@ async function campaign(j){
  '<div id="trail">'+nodes+'</div>'+
  '<small>'+(q.boss?'Бой с командиром':'Поединок')+' · Урок '+pad(current)+'</small><h2>'+esc(q.topic)+'</h2>'+
  '<div class="challenger">'+shield(bot.crest===me?.crest?4:bot.crest)+'<div><b>'+bot.rank+' '+bot.nick+'</b><span>'+places[q.place]+' · '+(q.boss?'командир':'до 10 ходов')+'</span></div></div>'+
- '<p class="plot">'+esc(q.story)+'</p>'+btn('march',heading,'primary')+
+ '<p class="plot">'+esc(q.story)+'</p>'+
+ '<label>Формат<select id="quest-mode">'+opts({casual:'Смешанный',words:'Слова',grammar:'Грамматика',build:'Предложения',sound:'На слух'})+'</select></label>'+
+ btn('march',heading,'primary')+
  (pending?btn('giveUpJourney','Сдаться и вернуться на карту'):'')+
  '<div class="path-options"><label><input id="flow" type="checkbox" '+(pathOptions.auto===false?'':'checked')+'> Автоход после верного ответа</label>'+
- (!pending?'<label><input id="speech" type="checkbox" '+(pathOptions.audio===false?'':'checked')+'> Задания на слух</label>':'')+'</div>'+
- '<p class="tip">Победи по здоровью или ответь верно 8 раз при ничьей. Ошибки можно разбирать без таймера.</p>'+
+ (!pending?'<label id="audio-option"><input id="speech" type="checkbox" '+(pathOptions.audio===false?'':'checked')+'> Задания на слух</label>':'')+'</div>'+
+ '<p class="tip">Верно — бьёшь ты, ошибка — удар по тебе. Если ответы разные, базовый урон 20, при одинаковом результате — 10. У соперника при нуле HP бой окончен. Ошибки можно разбирать без таймера.</p>'+
  (prev||next?'<div class="chapter">'+(prev?btn('stage:'+(start-5),'‹ Глава '+q.chapter):'')+(next?btn('stage:'+(start+5),'Глава '+(q.chapter+2)+' ›'):'')+btn('campaign','К текущему')+'</div>':'')
  under.innerHTML=ladder(r)+
  '<details class="tray"><summary>Опыт и награды</summary><p>За верный ответ — 5 XP, за прохождение боя — ещё 100. Вторая звезда даётся за точность от 80%, третья — за бой без ошибок. Каждая дополнительная звезда даёт 25 XP.</p><p>Засчитывается лучший результат боя. Повтори его, чтобы получить недостающий опыт. Снаряжение надевается само и меняет внешний вид. Каждая глава добавляет знак на щит, до восьми знаков.</p><p>Бои сохраняются на этом устройстве отдельно от оценок курса и рейтинга друзей.</p></details>'+
  (canSave()?'<div class="tray">'+btn('download','Сохранить бой без сети')+'<p id="offlineInfo" role="status">Карта, задания и озвучка этого урока.</p></div>':'')+btn('solo','Быстрый бой · выбрать условия')
  $('#flow').onchange=e=>{pathOptions.auto=e.target.checked;writeJourney()}
  if($('#speech'))$('#speech').onchange=e=>{pathOptions.audio=e.target.checked;writeJourney()}
+ const selector=$('#quest-mode')
+ selector.value=suspended?.mode||pathOptions.mode||'casual'
+ selector.disabled=!!pending
+ selector.onchange=()=>{
+  if(pending)return
+  pathOptions.mode=selector.value
+  $('#audio-option').hidden=selector.value!=='casual'
+  writeJourney()
+ }
+ modeCards(selector,!!pending)
+ if(!pending)$('#audio-option').hidden=selector.value!=='casual'
  paintQuest()
  window.scrollTo(0,0)
 }
@@ -685,9 +764,11 @@ async function march(level=current){
  const r=engine.report(book)
  if(level<1||level>r.front||suspended&&suspended.quest.level!==level)return
  const q=engine.mission(level),n=serial
- let audio=pathOptions.audio!==false
+ const mode=suspended?.mode||pathOptions.mode||'casual'
+ let audio=mode==='sound'||mode==='casual'&&pathOptions.audio!==false
  if(!navigator.onLine&&audio){
   try{audio=canSave()&&!(await missing(await caches.open(cacheKey),engine.clips(level))).length}catch{audio=false}
+  if(!audio&&mode==='sound'&&!suspended){say('Для этого боя нужна озвучка. Сохрани её с интернетом или выбери другой тип боя.');return}
   if(!audio)say('Озвучка не сохранена. Этот бой пройдёт с текстом.')
  }
  if(n!==serial)return
@@ -697,11 +778,11 @@ async function march(level=current){
  if(suspended){
   solo=suspended;solo.code=code
   solo.start=performance.now()+500;solo.end=Infinity;solo.until=Infinity
-  if(!audio&&solo.deck)solo.deck=engine.itinerary(level,false)
+  if(!audio&&solo.deck)solo.deck=engine.itinerary(level,false,mode)
   if(solo.phase==='live'&&solo.qs[0].audio&&!audio)engine.silentQuestion(solo)
  }else{
   const player={nick:me?.nick||'Ты',crest:me?.crest||0,kit:Math.max(equipped,r.kit),marks:Math.floor(r.wins/5)}
-  solo=engine.soloGame({code,level,player,tier:q.tier,place:q.place,mode:'casual',campaign:true,audio},performance.now())
+  solo=engine.soloGame({code,level,player,tier:q.tier,place:q.place,mode,campaign:true,audio},performance.now())
  }
  window.scrollTo(0,0)
  return refresh()
@@ -777,7 +858,7 @@ function soloSettings(){
   phonetics:'Различай близкие звуки на слух. Здесь используются записи первого урока.'
  })[mode]
  const speed=timed&&!['sound','phonetics'].includes(mode)
- $('#rule').textContent=timed?'На ответ '+({words:'13,5',grammar:'16',casual:'13,5–20'}[mode]||'20')+' секунд. '+(speed?'Если оба правы, отрыв в секунду даёт 5 урона. Время соперника смоделировано.':'Скорость не даёт бонуса.'):'Думай сколько нужно. Если оба правы, удар блокируется.'
+ $('#rule').textContent=timed?'На ответ '+({words:'13,5',grammar:'16',casual:'13,5–20'}[mode]||'20')+' секунд. '+(speed?'Если оба правы, отрыв в секунду даёт 5 урона. Время соперника смоделировано.':'Скорость не даёт бонуса.'):'Без таймера. Если оба правы, ты наносишь 10 урона. Если оба ошиблись, теряешь 10.'
 }
 async function loadSolo(route){
  stop();const n=serial;code='';hash(route);resetBoard();under.innerHTML=''
@@ -788,7 +869,7 @@ async function loadSolo(route){
  $('#brand').innerHTML='<b>Без рейтинга</b>'
  panel.innerHTML='<p>Готовим тренировку…</p>'
  try{
-  engine=await import('./opponent.mjs?v=39')
+  engine=await import('./opponent.mjs?v=41')
   recordKey='arenaSolo1.'+(await credential).slice(0,20)
  }catch{
   if(n===serial)panel.innerHTML=title('Тренировка','Не удалось загрузить задания')+btn('reload','Повторить','primary')
@@ -812,7 +893,7 @@ async function soloSetup(){
  '<div class="settings pair"><label>Темп<select id="pace"><option value="calm">Без таймера</option><option value="timed">На время</option></select></label><label>Арена<select id="place">'+opts(places)+'</select></label></div>'+
  btn('beginSolo','Начать бой','primary')+'<p id="tip"></p><p id="rule"></p>'
  under.innerHTML='<div class="solo-score"><b id="score"></b><span>На этом устройстве</span></div>'+
- '<details class="tray"><summary>Как победить</summary><p>У тебя и соперника по 100 HP. Когда один отвечает верно, а второй ошибается, верный ответ наносит 20 урона. Два верных ответа заряжают приём. Выбери его перед следующим ответом.</p><p>При нуле HP есть один шанс вернуть 5 HP. Напечатай ответ на одно из заданий, в которых ошибся. После десятого хода побеждает тот, у кого больше здоровья.</p><p>Разбор ждёт тебя после каждого хода. Результат сохраняется в этом браузере и не меняет рейтинг боёв с друзьями.</p></details>'+
+ '<details class="tray"><summary>Как победить</summary><p>У тебя и соперника по 100 HP. Если один прав, а второй ошибся, базовый урон равен 20. Без таймера при двух верных ответах ты наносишь 10 урона, при двух ошибках получаешь 10. У соперника нет второго шанса при нуле HP. Два верных ответа заряжают приём. Выбери его перед следующим ответом.</p><p>При нуле HP есть один шанс вернуть 5 HP. Напечатай ответ на одно из заданий, в которых ошибся. После десятого хода побеждает тот, у кого больше здоровья.</p><p>Разбор ждёт тебя после каждого хода. Результат сохраняется в этом браузере и не меняет рейтинг боёв с друзьями.</p></details>'+
   (canSave()?'<div class="tray">'+btn('download','Сохранить для игры без сети')+'<p id="offlineInfo" role="status">Все текстовые задания, выбранная арена и звук для текущего урока. Открывай эту страницу в том же браузере.</p></div>':'')+
   '<a href="../duel/">Классическая тренировка · уроки 1–2</a>'
  $('#mode').value=Object.hasOwn(soloModes,prefs.mode)?prefs.mode:'casual'
@@ -821,6 +902,7 @@ async function soloSetup(){
  $('#place').onchange=()=>backdrop(+$('#place').value)
  $('#level').onchange=()=>{$('#level').value=selected()}
  $('#mode').onchange=$('#pace').onchange=soloSettings
+ modeCards($('#mode'))
  $('#place').onchange();soloSettings();paintRival()
  window.scrollTo(0,0)
 }
@@ -831,7 +913,7 @@ function remember(){
  saveSolo()
 }
 const canSave=()=>window.isSecureContext&&'serviceWorker' in navigator&&'caches' in window
-const cacheKey='solo-v38-'+new URL('./',location.href).pathname
+const cacheKey='solo-v41-'+new URL('./',location.href).pathname
 async function missing(cache,files){
  const result=[]
  for(const path of files)if(!await cache.match(path))result.push(path)
@@ -846,8 +928,9 @@ actions.download=async()=>{
   await navigator.serviceWorker.register('./offline.js',{scope:'./'})
   await navigator.serviceWorker.ready
   const cache=await caches.open(cacheKey)
-  const core=['./','court.css?v=39','court.mjs?v=39','opponent.mjs?v=39',
-   ...['arena.css','citadel.css?v=34','combat.mjs?v=34','keep.mjs?v=37','merge.mjs','three.mjs','yard.png'].map(x=>'../duel/ui/'+x)]
+  const core=['./','court.css?v=41','court.mjs?v=41','opponent.mjs?v=41',
+   ...['arena.css','citadel.css?v=41','combat.mjs?v=41','keep.mjs?v=41','merge.mjs','three.mjs','yard.png'].map(x=>'../duel/ui/'+x)]
+  if($('.film'))core.push('../duel/ui/film.mjs?v=41',...['rest','defend','win','loss','bow0','bow1','blue0','blue1','blue2','blue3','red0','red1','red2','red3'].map(x=>'../duel/ui/motions/'+x+'.webp'))
   if(place)core.push('place-'+place+'.png')
   const files=await missing(cache,core.slice(1).concat(engine.clips(chosen)))
   await cache.addAll([new Request(new URL('./',location.href),{cache:'reload'}),...files])
