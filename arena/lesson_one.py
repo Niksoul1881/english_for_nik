@@ -8,3 +8,9 @@ for word in words:
 pairs={a:b for x in words for a,b in [(x['en'],x['ru']),(x['ru'],x['en'])]}
 def target(prompt):
  return pairs[prompt]
+def letter(prompt,context):
+ glossary={**pairs,'о чём-то':'about','точка в адресе':'dot','знак @ в адресе':'at','чай':'tea','думать':'think','бумага':'paper'}
+ word=glossary[context]
+ answer=word[prompt.index('___')]
+ assert word==prompt.replace('___',answer)
+ return answer

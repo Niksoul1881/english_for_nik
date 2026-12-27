@@ -57,9 +57,8 @@ async function campaign(j){
  const prev=start>1&&!pending,next=start+5<=r.front&&!pending
  panel.innerHTML='<div class="chapter"><small>Глава '+pad(q.chapter+1)+' из 14</small><span>★ '+r.stars+' / 210</span></div>'+
  '<div id="trail">'+nodes+'</div>'+
- '<small>'+(q.boss?'Бой с командиром':'Поединок')+' · Урок '+pad(current)+'</small><h2>'+esc(q.topic)+'</h2>'+
+ '<small>Урок '+pad(current)+' из 70 · '+q.band+'</small><h2>'+esc(q.topic)+'</h2><p class="plot">'+esc(q.goal)+'.</p>'+
  '<div class="challenger">'+shield(bot.crest===me?.crest?4:bot.crest)+'<div><b>'+bot.rank+' '+bot.nick+'</b><span>'+places[q.place]+' · '+(q.boss?'командир':'до 10 ходов')+'</span></div></div>'+
- '<p class="plot">'+esc(q.story)+'</p>'+
  '<label>Формат<select id="quest-mode">'+opts({casual:'Смешанный',words:'Слова',grammar:'Грамматика',build:'Предложения',sound:'На слух'})+'</select></label>'+
  btn('march',heading,'primary')+
  (pending?btn('giveUpJourney','Сдаться и вернуться на карту'):'')+
@@ -106,13 +105,16 @@ async function march(level=current){
  code='npc-'+serial
  if(suspended){
   solo=suspended;solo.code=code
-  if(solo.phase==='live')engine.refreshWord(solo)
+  if(solo.phase==='live'){
+   solo.recent=[recentlyShown(level)]
+   engine.refreshWord(solo)
+  }
   solo.start=performance.now()+500;solo.end=Infinity;solo.until=Infinity
   if(!audio&&solo.deck)solo.deck=engine.itinerary(level,false,mode)
   if(solo.phase==='live'&&solo.qs[0].audio&&!audio)engine.silentQuestion(solo)
  }else{
   const player={nick:me?.nick||'Ты',crest:me?.crest||0,kit:Math.max(equipped,r.kit),marks:Math.floor(r.wins/5)}
-  solo=engine.soloGame({code,level,player,tier:q.tier,place:q.place,mode,campaign:true,audio},performance.now())
+  solo=engine.soloGame({code,level,recent:recentlyShown(level),player,tier:q.tier,place:q.place,mode,campaign:true,audio},performance.now())
  }
  window.scrollTo(0,0)
  return refresh()

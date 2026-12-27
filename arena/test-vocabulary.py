@@ -11,14 +11,14 @@ with sync_playwright() as pw:
   p.set_default_timeout(14500)
   errors=[]
   p.on('pageerror',lambda e: errors.append(str(e)))
-  p.goto(base+'arena/?v=43#campaign',wait_until='domcontentloaded')
+  p.goto(base+'arena/?v=44#campaign',wait_until='domcontentloaded')
   p.click('[data-mode=words]');p.uncheck('#flow');p.click('[data-act=march]')
   p.wait_for_selector('.answers button')
   key=p.evaluate("Object.keys(localStorage).find(k=>k.startsWith('arenaQuest1.'))")
   assert key
   def pose(n,kind):
    p.evaluate("""async ([key,n,type])=>{
-    const engine=await import('./opponent.mjs?v=43')
+    const engine=await import('./opponent.mjs?v=44')
     const level=Math.floor(n/17)+1
     const s=engine.soloGame({level,mode:type==='s'?'sound':'words',tier:0,place:3,untimed:true,player:{crest:0,nick:'Ты'},campaign:true},0)
     s.qs=[{key:'w'+n,type,word:'old',target:'old',choices:['old']}];s.cpu.value='old'
@@ -43,11 +43,11 @@ with sync_playwright() as pw:
   assert title=='at' and set(labels)=={'@','.','-','_'},(title,labels)
   assert 'адресе почты' in p.inner_text('.instruction')
   assert 'собака' in p.get_attribute('[data-caption="собака"]','aria-label')
-  if Path('../../course').is_dir(): p.screenshot(path=f'../../course/at43-{width}.png')
+  if Path('../../course').is_dir(): p.screenshot(path=f'../../course/at44-{width}.png')
   result=answer('.')
   assert 'точка' in result and 'at — @' in result and 'dot' in result and 'cat@example.com' in result,result
   assert p.locator('.result .bad').count() and int(p.get_attribute('#player-hp','value'))<100
-  if Path('../../course').is_dir(): p.screenshot(path=f'../../course/why43-{width}.png')
+  if Path('../../course').is_dir(): p.screenshot(path=f'../../course/why44-{width}.png')
   title,labels=pose(16,'r')
   assert title=='@' and {'at','dot'}<=set(labels)
   assert 'верно' in answer('at').lower() and int(p.get_attribute('#enemy-hp','value'))<100

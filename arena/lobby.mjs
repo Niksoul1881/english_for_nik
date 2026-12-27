@@ -75,6 +75,7 @@ async function matchAction(db,me,p,now,s,i,write){
   await run(db,"UPDATE bouts SET replay=NULL WHERE replay=? AND (phase IN ('closed','done') OR (phase='wait' AND updated<=?))",s.code,now-1800000)
   const r=room(s.players[0],{level:s.levels[0],mode:s.mode,place:s.place},now)
   r.players=s.players;r.ids=s.ids;r.levels=s.levels
+  r.recent=[0,1].map(i=>[...(s.recent?.[i]||[]),...s.history.map(h=>h.qs[i].key)].slice(-50))
   return {value:{goto:await insert(db,r,now,s.code)}}
  }
  return {value:viewGame(s,i,now),write,at:now}

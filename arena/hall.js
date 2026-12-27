@@ -2,8 +2,8 @@ const types={casual:'Дружеский',rank:'Рейтинговый',grammar:'
 const modeText={
  casual:['Смешанный','Разные задания','Переводи слова, вставляй пропуски и собирай фразы.'],
  words:['Слова','EN ↔ RU','Выбирай перевод с английского на русский и обратно.'],
- grammar:['Грамматика','I ___ Alex','Заполни пропуск. После каждого ответа увидишь разбор правила.'],
- build:['Собери предложение','Порядок слов','Прочитай перевод и поставь английские слова в нужном порядке.'],
+ grammar:['Грамматика','По теме урока','В первом уроке вставляй буквы, со второго — слова. После ответа увидишь разбор.'],
+ build:['Собери предложение','Порядок слов','В первом уроке собирай слова из букв, со второго — фразы по переводу.'],
  sound:['На слух','Слово → перевод','Прослушай запись и выбери перевод. Можно включить её повторно.'],
  phonetics:['Фонетика','Различить звуки','Сравни похожие по звучанию слова из первого урока.'],
  rank:['Рейтинг','±16 RP','Одинаковые вопросы на общем уровне. Рейтинг меняется после трёх и более ходов.']
@@ -33,7 +33,13 @@ function modeCards(select,locked=false){
    b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
    b.disabled=locked
   }
-  wrap.querySelector('.mode-note').textContent=locked?'Уже идёт бой. Новый формат можно выбрать после него.':modeText[mode][2]
+  const quest=select.id==='quest-mode'
+  const reading=quest&&current===1
+  if(reading){
+   wrap.querySelector('[data-mode=grammar] span').innerHTML='Вставь букву<small>Чтение</small>'
+   wrap.querySelector('[data-mode=build] span').innerHTML='Собери слово<small>Из букв</small>'
+  }
+  wrap.querySelector('.mode-note').textContent=quest?engine.topicPractice(current,mode,recentlyShown(current)):modeText[mode][2]
  }
  wrap.onclick=e=>{
   const b=e.target.closest('button[data-mode]')
@@ -205,6 +211,7 @@ async function refresh(op='view',args={}){
   if(n!==serial)return
   if(s.goto)return openRoom(s.goto)
   last=s
+  if(s.solo)rememberExercise(s)
   if(s.quest)checkpoint(s)
   if(s.phase==='wait'||s.phase==='closed')wait=waiting(s)
   else wait=await fight(s,n)

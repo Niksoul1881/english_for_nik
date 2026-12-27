@@ -16,7 +16,8 @@ for(let seq=1;seq<=6;seq++){
  const q=s.q
  assert(!['target','why','word','example','note','pair','reasonFor','retry','brief'].some(k=>k in q))
  assert.deepEqual(q,(await go(2)).q)
- const t=q.type==='g'?({'I ___ a parent.':'am','You ___ a teacher.':'are','My name ___ Alex.':'is','I’m ___ analyst.':'an','I’m ___ student.':'a','I ___ Lena.':'am','You ___ an engineer.':'are','I am ___ engineer.':'an','My ___ is Sam.':'name','I am ___ developer.':'a','My name ___ Rita.':'is','I’m ___ teacher.':'a'})[q.prompt]:q.type==='w'?words.find(w=>w.en===q.prompt).ru:words.find(w=>w.ru===q.prompt).en
+ const dict={...Object.fromEntries(words.map(w=>[w.ru,w.en])),'о чём-то':'about','точка в адресе':'dot','знак @ в адресе':'at','чай':'tea','думать':'think','бумага':'paper'}
+ const t=q.type==='g'?dict[q.context][q.prompt.indexOf('___')]:q.type==='w'?words.find(w=>w.en===q.prompt).ru:dict[q.prompt]
  assert(t)
  const answer=(i,value)=>go(i,'answer',{seq,phase:'live',value})
  const bad=q.choices.find(x=>x!==t)

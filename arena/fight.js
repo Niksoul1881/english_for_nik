@@ -3,7 +3,7 @@ function tiles(q,submit){
  const pool=$('#tokens'),order=[]
  const redraw=()=>{
   const word=(idx,selected)=>'<button data-idx="'+idx+'" type="button" class="'+(selected?'chosen':'')+'">'+esc(q.choices[idx])+'</button>'
-  pool.innerHTML='<div class="arrange">'+(order.map(n=>word(n,true)).join('')||'Нажимай слова по порядку')+'</div><div class="loose">'+q.choices.map((_,n)=>order.includes(n)?'':word(n,false)).join('')+'</div><button class="primary" '+(order.length===q.choices.length?'':'disabled')+'>Ответить</button>'
+  pool.innerHTML='<div class="arrange">'+(order.map(n=>word(n,true)).join('')||(q.letters?'Нажимай буквы по порядку':'Нажимай слова по порядку'))+'</div><div class="loose">'+q.choices.map((_,n)=>order.includes(n)?'':word(n,false)).join('')+'</div><button class="primary" '+(order.length===q.choices.length?'':'disabled')+'>Ответить</button>'
  }
  pool.onclick=e=>{
   const b=e.target.closest('button')
@@ -19,7 +19,7 @@ const signCaption={'@':'собака','.':'точка','-':'дефис','_':'п�
 const symbolText=x=>Object.hasOwn(signCaption,x)?x+' ('+signCaption[x]+')':x
 function exerciseHeading(q){
  const instruction=q.instruction||({g:'Вставь пропущенное слово',w:'Выбери перевод',r:'Выбери слово на английском',text:'Последний шанс · напиши ответ',s:'Послушай запись',b:'Собери предложение по переводу',f:'Сравни звуки на слух'})[q.type]||'Выбери ответ'
- const label=q.audio?'На слух':({g:'Грамматика',b:'Порядок слов',f:'Произношение',text:'Повторение'})[q.type]||'Словарь'
+ const label=q.letters?'Звуки и чтение':q.audio?'На слух':({g:'Грамматика',b:'Порядок слов',f:'Произношение',text:'Повторение'})[q.type]||'Словарь'
  return '<div class="exercise"><small>'+esc(label)+'</small>'+
   (!q.audio?'<p class="instruction">'+esc(instruction)+'</p>':'')+
   '<h2'+(q.prompt.length<22?' class="short"':'')+'>'+esc(q.prompt)+'</h2>'+
@@ -58,12 +58,15 @@ function explanation(l,i=last.i){
  let answer=q.pair||fixed
  let detail=q.pair?q.note:q.why
  let example=q.example
- if(q.type==='g'||q.type==='b'){
-  const split=q.why.match(/^(.+?[.!?])\s+(.+)$/)
+ if(q.letters){
+  answer=q.pair;detail=q.note
+ }else if(q.type==='g'||q.type==='b'){
+  const split=q.note?null:q.why.match(/^(.+?[.!?])\s+(.+)$/)
+  if(q.note){detail=q.note;example=q.type==='b'?q.prompt:q.example}
   if(split){example=split[1];detail=split[2]}
   if(!wrong&&q.type==='b'&&l.mine)answer=l.mine
  }
- if(wrong&&l.mine&&q.type==='b'){
+ if(wrong&&l.mine&&q.type==='b'&&!q.letters){
   const parts=fixed.split(' '),j=l.mine.split(' ').findIndex((w,n)=>w!==parts[n])
   if(j>=0)detail='На месте № '+(j+1)+' в образце стоит «'+parts[j]+'». '+detail
  }
@@ -94,7 +97,7 @@ async function fight(s,n){
  suit(s.players[i].kit,s.players[enemy].kit,s.players[i].marks,s.players[enemy].marks)
  arena.dispatchEvent(new CustomEvent('livery',{detail:[s.players[i].crest,s.players[enemy].crest]}))
  $('#brand').innerHTML=phase==='done'?'': '<b id="clock"></b>'
- $('h1').textContent=s.quest?'Бой '+pad(s.quest.level)+' · '+modeText[s.mode][0]:s.solo?soloModes[s.mode]:types[s.mode]
+ $('h1').textContent=s.quest?'Бой '+pad(s.quest.level)+' · '+s.quest.topic:s.solo?soloModes[s.mode]:types[s.mode]
  $('#banner').textContent=places[s.place]
  under.innerHTML=phase==='done'?'':(s.solo?'<small>'+esc(engine.rivals[s.tier].rank)+' · '+esc(s.players[enemy].nick)+' · Урок '+s.levels[0]+'</small>':'')+btn('giveup','Сдаться')
  if(s.quest&&phase!=='done')under.innerHTML='<small>'+esc(engine.rivals[s.tier].rank)+'</small> '+btn('suspend','‹ Сохранить и выйти')+btn('giveup','Сдаться')

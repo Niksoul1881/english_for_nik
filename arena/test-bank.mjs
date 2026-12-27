@@ -1,4 +1,4 @@
-import {question,meaning,accepted,lexicon,basics,thresholds} from './test-worker.mjs'
+import {question,meaning,accepted,lexicon,basics,thresholds,courseCards} from './test-worker.mjs'
 import assert from 'node:assert/strict'
 import {existsSync} from 'node:fs'
 const ids=new Set()
@@ -35,4 +35,10 @@ basics.forEach((v,n)=>{
  ids.add('b'+n)
 })
 for(let n=0;n<17;n++)verify(question('f',1,[],n))
-console.log(ids.size,basics.length,'PASS unique keys, choices, answers, prompts, audio')
+for(const [n,{level}] of courseCards){
+ verify(question('g',level,[],n))
+ const b=question('b',level,[],n)
+ assert(!ids.has('b'+b.key))
+ ids.add('b'+b.key)
+}
+console.log(ids.size-2*basics.length,'current,',2*basics.length,'legacy PASS unique keys, choices, answers, prompts, audio')

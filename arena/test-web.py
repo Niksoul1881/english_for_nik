@@ -34,7 +34,7 @@ with sync_playwright() as w:
  print('PASS two profiles and room',flush=True)
  if 'play' not in sys.argv:sys.exit(0)
  import json
- from lesson_one import words,pairs,target
+ from lesson_one import words,pairs,target,letter
  c.click('[data-act=ready]')
  for j in range(1,7):
   if j==2:c.reload(wait_until='domcontentloaded')
@@ -43,8 +43,7 @@ with sync_playwright() as w:
   assert prompt==c.inner_text('#panel h2')
   target=next((x['ru'] if x['en']==prompt else x['en'] for x in words if prompt in (x['ru'],x['en'])),None)
   if not target:
-   options={'I ___':'am','You ___':'are','My name':'is','My ___':'name'}
-   target=next((v for k,v in options.items() if prompt.startswith(k)), 'an' if 'analyst' in prompt or 'engineer' in prompt else 'a')
+   target=letter(prompt,a.inner_text('.exercise .context'))
   if j==1:
    first=next(x['en'] for x in words if x['en']==prompt)
    c.screenshot(path='../../course/arena-phone.png')

@@ -9,7 +9,7 @@ with sync_playwright() as w:
   errors=[]
   p.on('pageerror',lambda e:errors.append(str(e)))
   p.on('response',lambda r:print('http',r.status,r.url,flush=True) if r.status>=400 else None)
-  p.goto(url+'?v=43#solo',wait_until='domcontentloaded')
+  p.goto(url+'?v=44#solo',wait_until='domcontentloaded')
   p.select_option('#mode','sound')
   p.fill('#level','10')
   p.select_option('#place','4')

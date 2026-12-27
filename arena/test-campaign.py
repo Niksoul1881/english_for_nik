@@ -22,7 +22,7 @@ with sync_playwright() as w:
    idx=buttons.all_inner_texts().index(target(p.inner_text('#panel h2')))
    assert not p.locator('.fence,#move,.stances').count()
    buttons.nth((idx+(0 if right else 1))%4).click()
-  p.goto(base+'?v=43#campaign',wait_until='domcontentloaded')
+  p.goto(base+'?v=44#campaign',wait_until='domcontentloaded')
   p.wait_for_selector('#trail')
   assert p.locator('#trail button:disabled').count()==4
   p.wait_for_timeout(900)

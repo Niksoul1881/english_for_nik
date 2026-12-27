@@ -35,7 +35,7 @@ function soloSettings(){
  $('#tip').textContent=({
   casual:'Переводи слова, заполняй пропуски и собирай предложения.',
   words:'Переводи слова урока с английского на русский и обратно.',
-  grammar:'Вставляй пропущенные слова. Правила из пройденных тем до выбранного урока.',
+  grammar:'Вставляй пропущенные слова. Слова и конструкции выбранного урока. В уроке 01 вставляй буквы.',
   build:'По переводу собери английскую фразу из слов.',
   sound:'Слушай слово и выбирай перевод. Запись можно повторить.',
   phonetics:'Различай близкие звуки на слух. Здесь используются записи первого урока.'
@@ -51,7 +51,7 @@ async function loadSolo(route){
  $('#brand').innerHTML='<b>Без рейтинга</b>'
  panel.innerHTML='<p>Готовим тренировку…</p>'
  try{
-  engine=await import('./opponent.mjs?v=43')
+  engine=await import('./opponent.mjs?v=44')
   recordKey='arenaSolo1.'+(await credential).slice(0,20)
  }catch{
   if(n===serial)panel.innerHTML=title('Тренировка','Не удалось загрузить задания')+btn('reload','Повторить','primary')
@@ -95,7 +95,7 @@ function remember(){
  saveSolo()
 }
 const canSave=()=>window.isSecureContext&&'serviceWorker' in navigator&&'caches' in window
-const cacheKey='solo-v43-'+new URL('./',location.href).pathname
+const cacheKey='solo-v44-'+new URL('./',location.href).pathname
 async function missing(cache,files){
  const result=[]
  for(const path of files)if(!await cache.match(path))result.push(path)
@@ -110,7 +110,7 @@ actions.download=async()=>{
   await navigator.serviceWorker.register('./offline.js',{scope:'./'})
   await navigator.serviceWorker.ready
   const cache=await caches.open(cacheKey)
-  const core=['./','court.css?v=43','court.mjs?v=43','opponent.mjs?v=43',
+  const core=['./','court.css?v=44','court.mjs?v=44','opponent.mjs?v=44',
    ...['arena.css','citadel.css?v=42','combat.mjs?v=42','keep.mjs?v=42','steel.mjs?v=42','hill.png','armour.png','stone.png','merge.mjs','three.mjs','yard.png'].map(x=>'../duel/ui/'+x)]
   if($('.film'))core.push('../duel/ui/film.mjs?v=42','../duel/ui/motions/timing.mjs?v=42',...['rest','defend','win','loss','bow0','bow1',...['blue','red'].flatMap(side=>Array.from({length:14},(_,j)=>side+j))].map(x=>'../duel/ui/motions/'+x+'.webp?v=42'))
   if(place)core.push('place-'+place+'.png')
@@ -128,11 +128,25 @@ actions.beginSolo=async()=>{
  }
  return rematch()
 }
+// A small per-profile list of surfaced IDs; no answers or account data.
+function recentlyShown(level){
+ try{
+  const ids=JSON.parse(localStorage.getItem('lessonDraw.'+recordKey+'.'+level))
+  if(Array.isArray(ids))return ids.filter(k=>typeof k==='string').slice(-60)
+ }catch{}
+ return []
+}
+function rememberExercise(s){
+ if(s.phase!=='live'||!s.q)return
+ const level=s.levels[0],key=solo.qs[0].key
+ const list=recentlyShown(level).filter(k=>k!==key)
+ try{localStorage.setItem('lessonDraw.'+recordKey+'.'+level,JSON.stringify([...list,key].slice(-60)))}catch{}
+}
 function rematch(){
  stop();resetBoard()
  code='npc-'+serial
  const player={nick:me?.nick||'Ты',crest:me?.crest||0,kit:equipped,marks:homeData?.marks||0}
- solo=engine.soloGame({...prefs,level:prefs.mode==='phonetics'?1:prefs.level,player,code},performance.now())
+ solo=engine.soloGame({...prefs,recent:recentlyShown(prefs.mode==='phonetics'?1:prefs.level),level:prefs.mode==='phonetics'?1:prefs.level,player,code},performance.now())
  window.scrollTo(0,0)
  return refresh()
 }

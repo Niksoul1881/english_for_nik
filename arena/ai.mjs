@@ -22,12 +22,12 @@ function prepare(s,now){
  const value=save?(correct?q.word:''):correct?q.target:wrong
  s.cpu={op:'answer',seq:s.seq,phase:s.phase,value,ms}
 }
-export function soloGame({code,player,tier,level,mode,place,untimed,campaign=false,audio=true},now){
+export function soloGame({code,player,tier,level,mode,place,untimed,campaign=false,audio=true,recent=[]},now){
  const bot=rivals[tier]
  check(bot&&Number.isInteger(level)&&level>=1&&level<=70,'Выбери урок от 1 до 70')
  check(['words','grammar','casual','build','sound','phonetics'].includes(mode),'Выбери формат тренировки')
  const cpu={nick:bot.nick,crest:bot.crest===player.crest?4:bot.crest,kit:bot.kit}
- const s={code,tier,mode,place,untimed,players:[player,cpu],levels:[level,level],hp:[100,100],
+ const s={code,recent:[recent],tier,mode,place,untimed,players:[player,cpu],levels:[level,level],hp:[100,100],
   seq:0,history:[],combo:[0,0],ready:[false,false],saved:[false,false]}
  if(campaign){
   check(mode!=='phonetics','Для фонетики выбери быстрый бой')
@@ -44,6 +44,16 @@ export function soloGame({code,player,tier,level,mode,place,untimed,campaign=fal
 // suspended v42 lesson, without changing its score, sequence or the CPU result.
 export function refreshWord(s,silent=false){
  const old=s.qs[0]
+ if(old.key.startsWith('g')&&!courseCards.has(+old.key.slice(1))){
+  // Replace obsolete off-topic questions on resume. Never replay a scored turn.
+  if(s.seq>1&&s.levels[0]<=2)return
+  const q=question(old.type,s.levels[0],s.history.map(h=>h.qs[0].key),null,s.recent?.[0]||[])
+  const right=accepted(old,s.cpu.value)
+  s.cpu.value=right?q.target:q.type==='b'?q.choices.join(' '):q.choices.find(x=>!accepted(q,x))
+  s.qs=[q,q]
+  s.stamp=''
+  return
+ }
  if(!old.key.startsWith('w')||(!silent&&(old.instruction||old.type==='f')))return
  const type=silent?(old.type==='f'?'r':'w'):old.type
  const n=Number(old.key.slice(1)),q=question(type,Math.floor(n/17)+1,[],n)

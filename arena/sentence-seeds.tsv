@@ -1,0 +1,305 @@
+# Numbered additions and overrides. One tab between the prompt and the translation.
+[2]
+I am a student.	Я студент.
+I’m an analyst.	Я аналитик.
+I am an engineer.	Я инженер.
+I’m a teacher.	Я преподаватель.
+I am a parent.	Я родитель.
+I’m a developer.	Я разработчик.
+You are a colleague.	Вы коллега.
+You’re an engineer.	Вы инженер.
+You are a student.	Ты студент.
+You’re a teacher.	Ты преподаватель.
+You are an analyst.	Вы аналитик.
+You’re a developer.	Ты разработчик.
+You are a parent.	Ты родитель.
+I am Max.	Я Макс.
+My name is Sam.	Меня зовут Сэм.
+You are Ben.	Ты Бен.
+My name is Anna.	Меня зовут Анна.
+Hi, I’m Lena.	Привет, я Лена.
+Hello, my name is Alex.	Здравствуйте, меня зовут Алекс.
+Hello, I am Eva.	Здравствуйте, я Ева.
+Hi, my name is Tom.	Привет, меня зовут Том.
+[3]
+I work with data.	Я работаю с данными.
+I study English.	Я учу английский.
+I use Excel.	Я пользуюсь Excel.
+I don’t write code.	Я не пишу код.
+I work with orders.	Я работаю с заказами.
+I study Python.	Я изучаю Python.
+I use a spreadsheet.	Я пользуюсь электронной таблицей.
+I do not work with reports.	Я не работаю с отчётами.
+I work with a colleague.	Я работаю с коллегой.
+I use Python.	Я пользуюсь Python.
+I write code.	Я пишу код.
+I don’t use Excel.	Я не пользуюсь Excel.
+I work with sales data.	Я работаю с данными о продажах.
+I study English with a colleague.	Я учу английский с коллегой.
+I use spreadsheets.	Я пользуюсь электронными таблицами.
+I do not study Python.	Я не изучаю Python.
+I work with reports.	Я работаю с отчётами.
+I use a tool.	Я пользуюсь инструментом.
+I write reports.	Я пишу отчёты.
+I don’t work with orders.	Я не работаю с заказами.
+I work with spreadsheets.	Я работаю с электронными таблицами.
+I do not use Python.	Я не пользуюсь Python.
+I study sales data.	Я изучаю данные о продажах.
+I write a report.	Я пишу отчёт.
+I use my phone.	Я пользуюсь телефоном.
+I work with a file.	Я работаю с файлом.
+I don’t use spreadsheets.	Я не пользуюсь электронными таблицами.
+I work with code.	Я работаю с кодом.
+I write code with a colleague.	Я пишу код вместе с коллегой.
+I study English and Python.	Я учу английский и Python.
+[4]
+Do you use Python?	Вы пользуетесь Python?
+Where do you work?	Где вы работаете?
+What do you study?	Что вы изучаете?
+Could you repeat that?	Не могли бы вы повторить это?
+How do you open this file?	Как вы открываете этот файл?
+Which report do you mean?	Какой отчёт вы имеете в виду?
+Do you write code?	Вы пишете код?
+Where do you find the data?	Где вы находите данные?
+Do you use Excel?	Вы пользуетесь Excel?
+Could you open the report?	Не могли бы вы открыть отчёт?
+What do you mean?	Что вы имеете в виду?
+Do you work with data?	Вы работаете с данными?
+Which file do you use?	Каким файлом вы пользуетесь?
+Where do you study English?	Где вы учите английский?
+Could you repeat the name?	Не могли бы вы повторить имя?
+Do you study Python?	Вы изучаете Python?
+How do you use this tool?	Как вы пользуетесь этим инструментом?
+What do you write?	Что вы пишете?
+Do you work with a colleague?	Вы работаете с коллегой?
+Which spreadsheet do you mean?	Какую электронную таблицу вы имеете в виду?
+[5]
+It’s one o’clock.	Сейчас ровно час.
+It’s five o’clock.	Сейчас ровно пять.
+It’s three ten.	Сейчас три десять.
+It’s two fifteen.	Сейчас два пятнадцать.
+It’s four thirty.	Сейчас четыре тридцать.
+It’s ten fifty.	Сейчас десять пятьдесят.
+What time is it?	Который час?
+One hour and ten minutes.	Один час и десять минут.
+Two hours and fifteen minutes.	Два часа и пятнадцать минут.
+Three hours and twenty minutes.	Три часа и двадцать минут.
+Four hours and thirty minutes.	Четыре часа и тридцать минут.
+I use three files.	Я использую три файла.
+I work with twenty orders.	Я работаю с двадцатью заказами.
+Fifteen pounds, please.	Пятнадцать фунтов, пожалуйста.
+It’s thirty pounds.	Это стоит тридцать фунтов.
+I work with thirteen reports.	Я работаю с тринадцатью отчётами.
+One minute, please.	Одну минуту, пожалуйста.
+It’s fifty pounds.	Это стоит пятьдесят фунтов.
+I use four files.	Я использую четыре файла.
+Fifteen minutes, please.	Пятнадцать минут, пожалуйста.
+It’s ten twenty.	Сейчас десять двадцать.
+I write two reports.	Я пишу два отчёта.
+It’s one fifty.	Сейчас час пятьдесят.
+[6]
+I work on Monday.	Я работаю в понедельник.
+I study on Tuesday.	Я учусь во вторник.
+I work on Friday.	Я работаю в пятницу.
+I study English on Wednesday.	Я учу английский в среду.
+I work on Thursday morning.	Я работаю в четверг утром.
+I study Python on Saturday.	Я изучаю Python в субботу.
+I don’t work on Sunday.	Я не работаю в воскресенье.
+I work tomorrow.	Я работаю завтра.
+I study English today.	Я учу английский сегодня.
+I need the file by five.	Мне нужен файл к пяти.
+I need the report by Friday.	Мне нужен отчёт к пятнице.
+I need the data by Monday.	Мне нужны данные к понедельнику.
+I need the spreadsheet by ten.	Мне нужна таблица к десяти.
+I work at ten.	Я работаю в десять.
+I study at five.	Я учусь в пять.
+I study English in the morning.	Я учу английский по утрам.
+I work in the afternoon.	Я работаю после полудня.
+I study Python in the evening.	Я изучаю Python по вечерам.
+Do you work today?	Вы работаете сегодня?
+Do you work on Saturday?	Вы работаете в субботу?
+Do you study on Monday?	Вы учитесь в понедельник?
+Do you work tomorrow?	Вы работаете завтра?
+[7]
+What’s your first name?	Как вас зовут?
+What’s your last name?	Какая у вас фамилия?
+What’s your email address?	Какой у вас адрес электронной почты?
+What’s your phone number?	Какой у вас номер телефона?
+What’s the postcode?	Какой почтовый индекс?
+What’s the street name?	Как называется улица?
+Could you spell that?	Не могли бы вы произнести это по буквам?
+Could you repeat the number?	Не могли бы вы повторить номер?
+Could you repeat the address?	Не могли бы вы повторить адрес?
+Could you spell your last name?	Не могли бы вы назвать свою фамилию по буквам?
+Could you write your first name?	Не могли бы вы написать своё имя?
+Could you repeat the postcode?	Не могли бы вы повторить индекс?
+My first name is Sam.	Меня зовут Сэм.
+My last name is Park.	Моя фамилия Парк.
+This is my email address.	Это мой адрес электронной почты.
+This is my phone number.	Это мой номер телефона.
+I need your postcode.	Мне нужен ваш почтовый индекс.
+I need your last name.	Мне нужна ваша фамилия.
+I need the flat number.	Мне нужен номер квартиры.
+The first letter is A.	Первая буква — A.
+It’s flat seven.	Это квартира номер семь.
+It’s number eight.	Это номер восемь.
+[8]
+I’d like a sandwich.	Мне бы хотелось сэндвич.
+I’d like some soup.	Мне бы хотелось супа.
+I like hot tea.	Мне нравится горячий чай.
+I’d like cold water.	Мне бы хотелось холодной воды.
+I’d like a large coffee.	Мне бы хотелось большой кофе.
+I’d like a small tea.	Мне бы хотелось маленький чай.
+I’d like tea with milk.	Мне бы хотелось чай с молоком.
+I’d like a coffee to take away.	Мне бы хотелось кофе с собой.
+I like cold milk.	Мне нравится холодное молоко.
+I’d like some bread.	Мне бы хотелось хлеба.
+I like this sandwich.	Мне нравится этот сэндвич.
+I don’t like coffee.	Я не люблю кофе.
+Do you like tea?	Вы любите чай?
+Do you like soup?	Вам нравится суп?
+Could I have the menu?	Можно мне меню?
+Could I have some water?	Можно мне воды?
+The soup is hot.	Суп горячий.
+The milk is cold.	Молоко холодное.
+The sandwich is small.	Сэндвич маленький.
+I’d like a medium coffee.	Мне бы хотелось средний кофе.
+[9]
+How much is the coffee?	Сколько стоит кофе?
+How much is the soup?	Сколько стоит суп?
+Can I pay in cash?	Можно заплатить наличными?
+Can I have a receipt?	Можно мне чек?
+Can I return this item?	Можно вернуть этот товар?
+I need a refund.	Мне нужен возврат денег.
+I’d like to pay by card.	Я хотел бы заплатить картой.
+I have the receipt.	У меня есть чек.
+I need my change.	Мне нужна моя сдача.
+Can I have a refund?	Можно мне вернуть деньги?
+The size is wrong.	Размер не тот.
+It’s too large.	Это слишком большое.
+I need a large size.	Мне нужен большой размер.
+What’s the price?	Какая цена?
+Is this the right size?	Это подходящий размер?
+[10]
+Where is the bank?	Где банк?
+Where is the shop?	Где магазин?
+How do I get to the station?	Как мне добраться до станции?
+Go past the bank.	Пройди мимо банка.
+Turn left at the corner.	Поверни налево на углу.
+Turn right here.	Поверни здесь направо.
+Go straight to the station.	Иди прямо до станции.
+The shop is near the station.	Магазин рядом со станцией.
+The bank is next to the shop.	Банк по соседству с магазином.
+The station is on the left.	Станция слева.
+The bank is on the right.	Банк справа.
+Is the station near here?	Станция здесь рядом?
+Stop at the traffic lights.	Остановись у светофора.
+Go past the station.	Пройди мимо станции.
+The shop is opposite the bank.	Магазин напротив банка.
+[20]
+Do you live near the shop?	Вы живёте рядом с магазином?
+It’s nice to see you again.	Приятно снова вас видеть.
+I’m busy this morning.	Я занят сегодня утром.
+Are you free on Friday?	Вы свободны в пятницу?
+Is it cold outside?	На улице холодно?
+I’m your new neighbour.	Я ваш новый сосед.
+[27]
+I’m calling to change my appointment.	Я звоню, чтобы перенести запись.
+Can you send me the address?	Можете прислать мне адрес?
+Could you confirm the time by email?	Не могли бы вы подтвердить время по электронной почте?
+[53]
+This function returns the number of paid orders.	Эта функция возвращает количество оплаченных заказов.
+The code checks each item in the list.	Код проверяет каждый элемент списка.
+The function returns zero if the list is empty.	Функция возвращает ноль, если список пуст.
+The output depends on the order of the arguments.	Результат зависит от порядка аргументов.
+The script prints the result of the comparison.	Скрипт выводит результат сравнения.
+[54]
+This query counts orders for each customer.	Этот запрос считает заказы каждого клиента.
+The result includes customers with no orders.	В результат входят клиенты без заказов.
+We filter the rows before we count the orders.	Мы отбираем строки, прежде чем считаем заказы.
+Each row represents a single payment.	Каждая строка представляет один платёж.
+The two tables share the same customer ID.	В обеих таблицах используется один и тот же идентификатор клиента.
+[55]
+The app crashes when I open the report.	Приложение аварийно завершается, когда я открываю отчёт.
+The date changes after I save the file.	Дата меняется после того, как я сохраняю файл.
+I can reproduce the error in another browser.	Я могу воспроизвести ошибку в другом браузере.
+The report still shows the old price.	В отчёте по-прежнему отображается старая цена.
+The button disappears when I change the date.	Кнопка исчезает, когда я меняю дату.
+[56]
+The function accepts a list of product names.	Функция принимает список названий товаров.
+The second argument sets the maximum number of results.	Второй аргумент задаёт максимальное число результатов.
+The example shows how to change the default value.	В примере показано, как изменить значение по умолчанию.
+The documentation explains what the function returns.	В документации объясняется, что возвращает функция.
+[57]
+The model predicts whether an order will arrive late.	Модель предсказывает, опоздает ли заказ.
+We compared the model with a simple baseline.	Мы сравнили модель с простым базовым вариантом.
+The model missed several orders that arrived late.	Модель пропустила несколько заказов, которые пришли с опозданием.
+We measured how often the predictions were correct.	Мы измерили, как часто прогнозы оказывались верными.
+[58]
+The pipeline checks the data before it updates the report.	Перед обновлением отчёта процесс обработки проверяет данные.
+The last step failed because the file was missing.	Последний шаг завершился с ошибкой, потому что файла не было.
+We need to remove duplicate rows before the next step.	Перед следующим шагом нам нужно удалить дублирующиеся строки.
+The report uses data from two different sources.	В отчёте используются данные из двух разных источников.
+[59]
+This chart compares the number of orders across two weeks.	На этом графике сравнивается количество заказов за две недели.
+The number of questions fell while the number of orders grew.	Число вопросов снизилось, а число заказов выросло.
+We need more data to explain the change.	Чтобы объяснить изменение, нам нужно больше данных.
+The result suggests that the new email may help.	Результат позволяет предположить, что новое письмо может помочь.
+[60]
+Could you clarify which period you mean?	Не могли бы вы уточнить, какой период вы имеете в виду?
+I need to check the figures before I answer.	Прежде чем ответить, мне нужно проверить цифры.
+We don’t know what caused the increase.	Мы не знаем, что вызвало рост.
+I’ll ask the team how much it costs.	Я спрошу команду, сколько это стоит.
+[61]
+My main responsibility was to check sales reports.	Моя главная обязанность заключалась в проверке отчётов о продажах.
+I used Python to compare two sets of figures.	Я использовал Python, чтобы сравнить два набора показателей.
+I worked with a team of three analysts.	Я работал в команде из трёх аналитиков.
+I’d like to explain how I solved the problem.	Я хотел бы объяснить, как решил эту проблему.
+[62]
+I would check whether the two reports cover the same period.	Я бы проверил, охватывают ли оба отчёта один и тот же период.
+The difference might come from the way we count orders.	Разница может быть связана с тем, как мы считаем заказы.
+I would compare the totals for each day.	Я бы сравнил итоговые показатели за каждый день.
+We should agree on what counts as a sale.	Нам стоит договориться о том, что считается продажей.
+[63]
+I noticed the mistake after I sent the report.	Я заметил ошибку после того, как отправил отчёт.
+I explained why the original figure was wrong.	Я объяснил, почему исходное число было неверным.
+We added a check to prevent the same mistake.	Мы добавили проверку, чтобы предотвратить такую же ошибку.
+I should have checked the dates more carefully.	Мне следовало внимательнее проверить даты.
+[64]
+Could you tell me how the team works?	Не могли бы вы рассказать, как работает команда?
+What would you expect from me in the first month?	Чего вы ожидали бы от меня в первый месяц?
+How does the team decide which tasks to prioritise?	Как команда решает, каким задачам отдать приоритет?
+Who would I work with on this project?	С кем я бы работал над этим проектом?
+[65]
+Could you share your screen for a moment?	Не могли бы вы ненадолго показать свой экран?
+Let’s agree on the next step before we finish.	Давайте согласуем следующий шаг, прежде чем закончим.
+I missed the last part of your question.	Я пропустил последнюю часть вашего вопроса.
+I’ll send a short summary after the call.	Я отправлю краткий итог после созвона.
+[66]
+We can finish the report by Friday if the data arrives today.	Мы можем закончить отчёт к пятнице, если данные поступят сегодня.
+Which task should we finish before the meeting?	Какую задачу нам следует завершить до встречи?
+I need another day to check the numbers.	Мне нужен ещё один день на проверку цифр.
+The deadline depends on when we receive the file.	Срок зависит от того, когда мы получим файл.
+[67]
+I see your point, but the sample is small.	Я понимаю вашу точку зрения, но выборка мала.
+I’m not sure the data supports that conclusion.	Я не уверен, что данные подтверждают этот вывод.
+Could we check the numbers before we decide?	Не могли бы мы проверить цифры, прежде чем принять решение?
+I agree that we need a better comparison.	Я согласен, что нам нужно более корректное сравнение.
+[68]
+I’m writing to apply for the analyst role.	Я пишу, чтобы подать заявку на должность аналитика.
+The role requires experience with sales data.	Для этой должности нужен опыт работы с данными о продажах.
+My previous role involved preparing weekly reports.	На прошлой работе в мои обязанности входила подготовка еженедельных отчётов.
+I’ve attached my CV for your review.	Я приложил резюме для вашего ознакомления.
+[69]
+The authors tested the model on a separate dataset.	Авторы проверили модель на отдельном наборе данных.
+The study compared two methods for predicting delays.	В исследовании сравнивались два способа прогнозирования задержек.
+The results may not apply to other shops.	Результаты могут быть неприменимы к другим магазинам.
+A larger sample would help us evaluate the method.	Бо́льшая выборка помогла бы нам оценить метод.
+The new model missed fewer delays than the baseline.	Новая модель пропустила меньше задержек, чем базовая.
+[70]
+I would check how the team defines a paid order.	Я бы проверил, как команда определяет оплаченный заказ.
+Could you explain why you chose this metric?	Не могли бы вы объяснить, почему выбрали эту метрику?
+My first step would be to compare the reports.	Моим первым шагом было бы сравнение отчётов.
+The result might change if we include returned orders.	Результат может измениться, если мы учтём возвращённые заказы.
+We need to test the model on more recent data.	Нам нужно проверить модель на более свежих данных.
+I would explain the limitation before making a recommendation.	Я бы объяснил ограничение, прежде чем давать рекомендацию.

@@ -7,15 +7,10 @@ live='live' in sys.argv
 motion='motion' in sys.argv
 urls=['https://niksoul1881.github.io/english_for_nik/arena/','https://polevoy-angliyskiy.vocalcress1.chatgpt.site/arena/'] if live else [local,local]
 slug=str(time.time_ns())[-9:]
-from lesson_one import words,pairs,target
+from lesson_one import words,pairs,target,letter
 def correct(prompt):
  if prompt in pairs:return pairs[prompt]
- if prompt.startswith('I ___'):return 'am'
- if prompt.startswith('You ___'):return 'are'
- if prompt.startswith('My name'):return 'is'
- if prompt.startswith('My ___'):return 'name'
- if '___' in prompt:return 'an' if 'analyst' in prompt or 'engineer' in prompt else 'a'
- raise AssertionError('Unknown question')
+ return letter(prompt,a.inner_text('.exercise .context'))
 def press(page,action):
  page.click('[data-act="'+action+'"]')
 def study_keys(page):
@@ -35,7 +30,7 @@ with sync_playwright() as pw:
   p.set_default_timeout(21000)
   p.on('pageerror',lambda e:errors.append(str(e)))
   p.on('dialog',lambda dialog:dialog.accept())
-  p.goto(urls[index]+'?v=43',wait_until='domcontentloaded')
+  p.goto(urls[index]+'?v=44',wait_until='domcontentloaded')
   p.wait_for_selector('#nickname')
   p.evaluate("""i=>{
    localStorage.fullCoursePoint=JSON.stringify({lesson:i?32:17,block:3})

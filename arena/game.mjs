@@ -20,17 +20,18 @@ function shuffled(list){
  return a
 }
 const norm=v=>String(v??'').normalize('NFKC').toLowerCase().trim().replace(/[’‘]/g,"'").replace(/[.!?]+$/,'').replace(/\s+/g,' ')
-function question(type,lvl,seen=[],fixed=null){
- if(type==='f')return phonetics(seen,fixed)
+function question(type,lvl,seen=[],fixed=null,recent=[]){
+ if(type==='f')return phonetics(seen,fixed??freshOrder(pairs.map((_,i)=>i),recent,'w').find(j=>!seen.includes('w'+j)))
  if(type==='g'||type==='b'){
-  const pool=basics.map((_,n)=>n).filter(n=>thresholds[n]<=lvl&&!seen.includes('g'+n)).reverse().slice(0,14)
-  const n=fixed??pick(pool.length?pool:[0])
+  const n=fixed??chooseDrill(lvl,seen,recent)
+  if(courseCards.has(n))return courseDrill(type,n)
+  // Previous IDs survive only as explicit review and rescue references.
   if(type==='b')return assembly(n)
   const [prompt,target,why,...rest]=basics[n]
   return {key:'g'+n,type,prompt,target,why,choices:shuffled([target,...rest]),retry:prompt,word:target}
  }
  const pool=shuffled(Array.from({length:17},(_,j)=>(lvl-1)*17+j))
- const n=fixed??pool.find(j=>!seen.includes('w'+j))??pool[0]
+ const n=fixed??freshOrder(pool,recent,'w').find(j=>!seen.includes('w'+j))??pool[0]
  return wordQuestion(type,n,pool)
 }
 function startGame(s,now){
@@ -38,7 +39,7 @@ function startGame(s,now){
  s.seq++;s.phase='live';s.answers=[null,null];s.start=now+(s.seq===1?3500:2200)
  const type=s.deck?.[s.seq-1]||({grammar:'g',sound:'s',words:s.seq%2?'w':'r',phonetics:'f',build:'b'})[s.mode]||(['w','r','w','g','r','w','g','b','r','b'][s.seq-1])
  const ranked=s.mode==='rank',low=Math.min(...s.levels)
- const next=(l,i)=>question(type,l,s.history.map(h=>h.qs[i].key))
+ const next=(l,i)=>question(type,l,s.history.map(h=>h.qs[i].key),null,s.recent?.[i]||[])
  const a=next(ranked?low:s.levels[0],0)
  s.qs=[a,ranked||s.levels[0]===s.levels[1]?a:next(s.levels[1],1)]
  s.end=s.start+(['s','f','b'].includes(type)?32000:26000)
@@ -66,8 +67,8 @@ function viewGame(s,i,now){
  if(s.phase==='live'||s.phase==='save'){
   v.sent=!!s.answers[i]
   if(now>=s.start&&!v.sent&&(s.phase==='live'||s.rescue===i)){
-   const {type,prompt,choices,audio,instruction,context,symbols}=s.qs[i]
-   v.q=s.phase==='save'?{prompt:s.qs[i].retry,type:'text'}:{type,prompt,choices,audio,instruction,context,symbols}
+   const {type,prompt,choices,audio,instruction,context,symbols,letters}=s.qs[i]
+   v.q=s.phase==='save'?{prompt:s.qs[i].retry,type:'text'}:{type,prompt,choices,audio,instruction,context,symbols,letters}
   }
  }
  if(['break','done'].includes(s.phase)){

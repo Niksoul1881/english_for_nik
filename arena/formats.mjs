@@ -28,6 +28,7 @@ function phonetics(seen,fixed){
  return {key:'w'+n,type:'f',prompt:'Какое слово звучит?',target:word,word,audio,
   choices:shuffled(pairs[n].map(i=>sounds[i][0])),why:[pair,note,example].join(' · '),pair,note,example,reasonFor,retry}
 }
+// Compatibility for a previously saved question only. Live draws use courseDrill.
 function assembly(n){
  const [sentence,word,why]=basics[n]
  const target=sentence.replace('___',word).replace(/[.?!]$/,'')

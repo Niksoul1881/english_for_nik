@@ -21,8 +21,8 @@ async function reviewArena(db,me,p,now){
    queue[0].due<=now?queue[0]:queue[(pos+1)%count]
  check(card&&(!p.revision||p.revision===card.last),'Карточка изменилась. Открой повторы заново.',409)
  const n=Number(card.problem.slice(1)),grammar=card.problem.startsWith('g')
- const similar=grammar?basics.map((b,j)=>b[1]===basics[n][1]&&thresholds[j]<=thresholds[n]?j:-1).filter(j=>j>=0):[]
- const index=grammar?similar[(similar.indexOf(n)+1+card.stage)%similar.length]:n
+ const similar=grammar&&!courseCards.has(n)?basics.map((b,j)=>b[1]===basics[n][1]&&thresholds[j]<=thresholds[n]?j:-1).filter(j=>j>=0):[]
+ const index=grammar&&similar.length?similar[(similar.indexOf(n)+1+card.stage)%similar.length]:n
  const q=question(grammar?'g':card.stage===1?'w':'r',Math.floor(n/17)+1,[],index)
  const due=now>=card.due
  if(p.op==='learn'){
@@ -34,5 +34,5 @@ async function reviewArena(db,me,p,now){
   }
   return {ok,due,why:q.why,target:q.target,question:q}
  }
- return {stars,count,stage:card.stage,problem:card.problem,revision:card.last,due,date:card.due,type:q.type,prompt:q.prompt,choices:q.choices,instruction:q.instruction,context:q.context,symbols:q.symbols}
+ return {stars,count,stage:card.stage,problem:card.problem,revision:card.last,due,date:card.due,type:q.type,prompt:q.prompt,choices:q.choices,instruction:q.instruction,context:q.context,symbols:q.symbols,letters:q.letters}
 }
