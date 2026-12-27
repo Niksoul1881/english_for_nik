@@ -20,14 +20,15 @@ const symbolText=x=>Object.hasOwn(signCaption,x)?x+' ('+signCaption[x]+')':x
 function exerciseHeading(q){
  const instruction=q.instruction||({g:'Вставь пропущенное слово',w:'Выбери перевод',r:'Выбери слово на английском',text:'Последний шанс · напиши ответ',s:'Послушай запись',b:'Собери предложение по переводу',f:'Сравни звуки на слух'})[q.type]||'Выбери ответ'
  const label=q.letters?'Звуки и чтение':q.audio?'На слух':({g:'Грамматика',b:'Порядок слов',f:'Произношение',text:'Повторение'})[q.type]||'Словарь'
- return '<div class="exercise"><small>'+esc(label)+'</small>'+
-  (!q.audio?'<p class="instruction">'+esc(instruction)+'</p>':'')+
+ return '<div class="exercise"><small>'+esc(q.skill?[q.reason,q.reason?'Урок '+pad(q.source):'',q.skill].filter(Boolean).join(' · '):label)+'</small>'+
+  (!q.audio||q.skill&&q.instruction&&q.instruction!==q.skill?'<p class="instruction">'+esc(instruction)+'</p>':'')+
   '<h2'+(q.prompt.length<22?' class="short"':'')+'>'+esc(q.prompt)+'</h2>'+
-  (q.context&&!q.audio?'<p class="context">'+esc(q.context)+'</p>':'')+'</div>'
+  (q.context&&(!q.audio||q.type==='input')?'<p class="context">'+esc(q.context)+'</p>':'')+'</div>'
 }
 function answers(q,action){
+ if(q.type==='input')return '<form id="path-entry" data-mode="'+action+'"><label>Твой ответ<input name="answer" required maxlength="240" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="done" placeholder="Напиши ответ"></label><button class="primary">Проверить</button><button type="button" data-act="showKey">Не знаю · разобрать</button></form>'
  if(q.type==='b')return '<div id="tokens"></div>'
- return '<div class="answers'+(q.symbols?' signs':'')+'">'+q.choices.map((x,j)=>
+ return '<div class="answers'+(q.wide?' long-options':'')+(q.symbols?' signs':'')+'">'+q.choices.map((x,j)=>
   q.symbols?'<button data-act="'+action+':'+j+'" aria-label="'+esc(symbolText(x))+'" data-caption="'+esc(signCaption[x])+'">'+esc(x)+'</button>':btn(action+':'+j,x)).join('')+'</div>'
 }
 function clockLabel(s){
@@ -58,7 +59,9 @@ function explanation(l,i=last.i){
  let answer=q.pair||fixed
  let detail=q.pair?q.note:q.why
  let example=q.example
- if(q.letters){
+ if(q.type==='input'){
+  answer=fixed;detail=q.why;example=q.pair===fixed?'':q.pair
+ }else if(q.letters){
   answer=q.pair;detail=q.note
  }else if(q.type==='g'||q.type==='b'){
   const split=q.note?null:q.why.match(/^(.+?[.!?])\s+(.+)$/)
@@ -78,7 +81,7 @@ function explanation(l,i=last.i){
     'a':'A ставят перед согласным звуком, как в a student — «студент».',
     'an':'An ставят перед гласным звуком, как в an engineer — «инженер».'})[l.mine]:''
  return '<div class="result" aria-live="polite">'+
-  (wrong?'<p class="bad">'+(!l.mine?'Время вышло':'Твой ответ · '+mark)+'</p>':'')+
+  (wrong?'<p class="bad">'+(!l.mine?(q.type==='input'?'Разберём вместе':'Время вышло'):'Твой ответ · '+mark)+'</p>':'')+
   '<small>'+(wrong?'Как правильно':'Верно')+'</small><strong>'+esc(answer)+'</strong>'+
   (wrong&&choice?'<p>'+esc(choice)+'</p>':'')+
   (detail?'<p>'+esc(detail)+'</p>':'')+(different?'<p>'+esc(different)+'</p>':'')+
@@ -97,10 +100,14 @@ async function fight(s,n){
  suit(s.players[i].kit,s.players[enemy].kit,s.players[i].marks,s.players[enemy].marks)
  arena.dispatchEvent(new CustomEvent('livery',{detail:[s.players[i].crest,s.players[enemy].crest]}))
  $('#brand').innerHTML=phase==='done'?'': '<b id="clock"></b>'
- $('h1').textContent=s.quest?'Бой '+pad(s.quest.level)+' · '+s.quest.topic:s.solo?soloModes[s.mode]:types[s.mode]
+ $('h1').textContent=s.quest?.path?'Урок '+pad(s.quest.level)+' · '+(s.quest.review?'Повторение':engine.routeInfo(s.quest.step).title):s.quest?'Бой '+pad(s.quest.level)+' · '+s.quest.topic:s.solo?soloModes[s.mode]:types[s.mode]
  $('#banner').textContent=places[s.place]
  under.innerHTML=phase==='done'?'':(s.solo?'<small>'+esc(engine.rivals[s.tier].rank)+' · '+esc(s.players[enemy].nick)+' · Урок '+s.levels[0]+'</small>':'')+btn('giveup','Сдаться')
  if(s.quest&&phase!=='done')under.innerHTML='<small>'+esc(engine.rivals[s.tier].rank)+'</small> '+btn('suspend','‹ Сохранить и выйти')+btn('giveup','Сдаться')
+ if(s.quest?.path&&phase!=='done'){
+  const pos=engine.routeInfo(s.quest.step)
+  under.innerHTML='<small>'+esc(pos.topic)+' · '+(s.quest.review?'Повторение':'Занятие '+(pos.session+1)+' · Бой '+(pos.round+1)+' из 6')+'</small>'+btn('route','‹ Сохранить и выйти')
+ }
  const l=s.log?.at(-1)
  const ko=phase==='done'&&s.outcome!==2&&s.hp[1-s.outcome]===0
  const key=code+':'+seq
@@ -141,6 +148,7 @@ async function fight(s,n){
   }
   $('#banner').textContent=draw?'Ничья':ko?(won?'Соперник повержен':'Ты повержен'):(won?'Соперник сложил оружие':'Ты уступил бой')
   $('#round').textContent='Итог · '+s.seq+' из 10'
+  if(s.quest?.path){pathResult(s);return 0}
   const mistakes=s.log.filter(x=>!x.ok[i])
   const topics={g:'Грамматика',r:'Русский → английский',s:'Слух',w:'Английский → русский',b:'Порядок слов',f:'Фонетика'}
   const loss=Object.entries(topics).map(([k,t])=>{
@@ -164,7 +172,7 @@ async function fight(s,n){
    (s.rescue!=null?'<p>'+(s.rescue===i?'Последний шанс. В следующем задании напиши ответ самостоятельно.':'У соперника последняя попытка.')+'</p>':'')+
    (s.ready[i]?'<p>Ждём соперника…</p>':btn('next','Дальше','primary'))+
    accountBeat(l,i)+(s.solo?'':btn('flag:'+(seq-1),'Вопрос неправильный'))
-  autoNext(s,n,l)
+  if(!s.quest?.path)autoNext(s,n,l)
   return s.solo?0:850
  }
  if(s.sent||phase==='save'&&s.rescue!==i){
@@ -185,7 +193,7 @@ async function fight(s,n){
  if(q.type==='b')tiles(q,send)
  waitingPose(s)
  if(q.audio){sound=new Audio('../audio/'+encodeURIComponent(q.audio)+'.mp3');sound.play().catch(()=>{})}
- if(s.quest&&q.audio)panel.insertAdjacentHTML('beforeend',btn('textInstead','Без звука · показать слово'))
+ if(s.quest&&q.audio)panel.insertAdjacentHTML('beforeend',btn('textInstead',s.quest.path?'Без звука · заменить задание':'Без звука · показать слово'))
  if($('#rescue'))$('#rescue').onsubmit=e=>{e.preventDefault();send($('#typed').value)}
  if(s.untimed)return 0
  return Math.min(1600,Math.max(250,s.end-s.now+60))
@@ -202,4 +210,4 @@ actions.listen=()=>sound.play()
 actions.pick=j=>send(last.q.choices[j])
 actions.next=()=>{clearTimeout(autoTimer);return refresh('next',{seq:last.seq})}
 actions.giveup=()=>{if(confirm('Засчитать поражение и завершить бой?'))return refresh('giveup')}
-actions.again=()=>last?.quest?march():solo?rematch():refresh('again')
+actions.again=()=>last?.quest?.path?startPath(last.quest.step,last.quest.review):last?.quest?march():solo?rematch():refresh('again')

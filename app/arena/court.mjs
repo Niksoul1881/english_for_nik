@@ -27,6 +27,7 @@ arena.addEventListener('ready3d',()=>{
  suit()
  if(!last&&$('#rivals'))paintRival()
  if(!last&&$('#trail'))paintQuest()
+ if(!last&&$('#route-board'))dressPath()
  if(last?.players){
   const i=last.i||0
   suit(last.players[i]?.kit,last.players[1-i]?.kit,last.players[i]?.marks,last.players[1-i]?.marks)
@@ -68,7 +69,7 @@ function login(){
 }
 async function boot(op='me',params={}){
  me=(await api(op,params)).me
- if(['#solo','#campaign'].includes(location.hash))return
+ if(['#solo','#campaign','#classic'].includes(location.hash))return
  if(!me)return login()
  $('#user').innerHTML=shield(me.crest)+esc(me.nick)
  await enter()
@@ -158,14 +159,15 @@ function resetBoard(){
 function enter(){
  const h=location.hash.slice(1)
  if(h==='solo')return soloSetup()
- if(h==='campaign')return campaign()
+ if(h==='campaign')return routeHome()
+ if(h==='classic')return campaign()
  if(document.body.classList.contains('solo'))return location.reload()
  if(/^[a-f0-9]{20}$/.test(h))return openRoom(h)
  if(h.startsWith('cup-'))return openCup(h.slice(4))
  return hall()
 }
 function hash(v){history.replaceState(null,'',location.pathname+(v?'#'+v:''))}
-addEventListener('hashchange',()=>{if(me||['#solo','#campaign'].includes(location.hash)||document.body.classList.contains('solo'))Promise.resolve(enter()).catch(err=>say(err.message))})
+addEventListener('hashchange',()=>{if(me||['#solo','#campaign','#classic'].includes(location.hash)||document.body.classList.contains('solo'))Promise.resolve(enter()).catch(err=>say(err.message))})
 function inviteStrip(items){
  const strip=$('#inbox')
  strip.hidden=!items.length
@@ -239,7 +241,7 @@ actions.land=d=>{
  }
  $('#banner').textContent='Выбор арены'
 }
-actions.home=()=>last?.quest?campaign():last?.solo?soloSetup():hall()
+actions.home=()=>last?.quest?.path?routeHome():last?.quest?campaign():last?.solo?soloSetup():hall()
 actions.fromCode=()=>{
  const ref=$('#joinCode').value.trim().split('#').pop()
  if(!/^(cup-)?[a-f0-9]{20}$/.test(ref))return say('Вставь ссылку от друга целиком.')
@@ -288,8 +290,9 @@ async function refresh(op='view',args={}){
   if(n!==serial)return
   if(s.goto)return openRoom(s.goto)
   last=s
-  if(s.solo)rememberExercise(s)
-  if(s.quest)checkpoint(s)
+  if(s.solo&&!s.quest?.path)rememberExercise(s)
+  if(s.quest?.path)recordPath(s)
+  else if(s.quest)checkpoint(s)
   if(s.phase==='wait'||s.phase==='closed')wait=waiting(s)
   else wait=await fight(s,n)
  }catch(err){
@@ -334,7 +337,10 @@ function exchangeResult(s){
  const [a,b]=s.answers.map(v=>v.ok)
  const solo=!!s.cpu
  const win=solo?(a?0:1):a===b?2:a?0:1
- const damage=win===2?0:Math.min(s.hp[1-win],a===b?10:20)
+ // In a ten-question course fight everyone plays through the final turn.
+ const courseCost=s.training?(a?10:(s.quest.step%6===5?24:16)):0
+ const payable=s.training&&s.seq<10?Math.max(0,s.hp[1-win]-1):s.hp[1-win]
+ const damage=win===2?0:Math.min(payable,courseCost||(a===b?10:20))
  const from=footing(s).range,round=s.history.length
  const actor=win===2?round%2:win
  const previous=s.history.at(-1)?.beat
@@ -393,14 +399,15 @@ const symbolText=x=>Object.hasOwn(signCaption,x)?x+' ('+signCaption[x]+')':x
 function exerciseHeading(q){
  const instruction=q.instruction||({g:'Вставь пропущенное слово',w:'Выбери перевод',r:'Выбери слово на английском',text:'Последний шанс · напиши ответ',s:'Послушай запись',b:'Собери предложение по переводу',f:'Сравни звуки на слух'})[q.type]||'Выбери ответ'
  const label=q.letters?'Звуки и чтение':q.audio?'На слух':({g:'Грамматика',b:'Порядок слов',f:'Произношение',text:'Повторение'})[q.type]||'Словарь'
- return '<div class="exercise"><small>'+esc(label)+'</small>'+
-  (!q.audio?'<p class="instruction">'+esc(instruction)+'</p>':'')+
+ return '<div class="exercise"><small>'+esc(q.skill?[q.reason,q.reason?'Урок '+pad(q.source):'',q.skill].filter(Boolean).join(' · '):label)+'</small>'+
+  (!q.audio||q.skill&&q.instruction&&q.instruction!==q.skill?'<p class="instruction">'+esc(instruction)+'</p>':'')+
   '<h2'+(q.prompt.length<22?' class="short"':'')+'>'+esc(q.prompt)+'</h2>'+
-  (q.context&&!q.audio?'<p class="context">'+esc(q.context)+'</p>':'')+'</div>'
+  (q.context&&(!q.audio||q.type==='input')?'<p class="context">'+esc(q.context)+'</p>':'')+'</div>'
 }
 function answers(q,action){
+ if(q.type==='input')return '<form id="path-entry" data-mode="'+action+'"><label>Твой ответ<input name="answer" required maxlength="240" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="done" placeholder="Напиши ответ"></label><button class="primary">Проверить</button><button type="button" data-act="showKey">Не знаю · разобрать</button></form>'
  if(q.type==='b')return '<div id="tokens"></div>'
- return '<div class="answers'+(q.symbols?' signs':'')+'">'+q.choices.map((x,j)=>
+ return '<div class="answers'+(q.wide?' long-options':'')+(q.symbols?' signs':'')+'">'+q.choices.map((x,j)=>
   q.symbols?'<button data-act="'+action+':'+j+'" aria-label="'+esc(symbolText(x))+'" data-caption="'+esc(signCaption[x])+'">'+esc(x)+'</button>':btn(action+':'+j,x)).join('')+'</div>'
 }
 function clockLabel(s){
@@ -431,7 +438,9 @@ function explanation(l,i=last.i){
  let answer=q.pair||fixed
  let detail=q.pair?q.note:q.why
  let example=q.example
- if(q.letters){
+ if(q.type==='input'){
+  answer=fixed;detail=q.why;example=q.pair===fixed?'':q.pair
+ }else if(q.letters){
   answer=q.pair;detail=q.note
  }else if(q.type==='g'||q.type==='b'){
   const split=q.note?null:q.why.match(/^(.+?[.!?])\s+(.+)$/)
@@ -451,7 +460,7 @@ function explanation(l,i=last.i){
     'a':'A ставят перед согласным звуком, как в a student — «студент».',
     'an':'An ставят перед гласным звуком, как в an engineer — «инженер».'})[l.mine]:''
  return '<div class="result" aria-live="polite">'+
-  (wrong?'<p class="bad">'+(!l.mine?'Время вышло':'Твой ответ · '+mark)+'</p>':'')+
+  (wrong?'<p class="bad">'+(!l.mine?(q.type==='input'?'Разберём вместе':'Время вышло'):'Твой ответ · '+mark)+'</p>':'')+
   '<small>'+(wrong?'Как правильно':'Верно')+'</small><strong>'+esc(answer)+'</strong>'+
   (wrong&&choice?'<p>'+esc(choice)+'</p>':'')+
   (detail?'<p>'+esc(detail)+'</p>':'')+(different?'<p>'+esc(different)+'</p>':'')+
@@ -470,10 +479,14 @@ async function fight(s,n){
  suit(s.players[i].kit,s.players[enemy].kit,s.players[i].marks,s.players[enemy].marks)
  arena.dispatchEvent(new CustomEvent('livery',{detail:[s.players[i].crest,s.players[enemy].crest]}))
  $('#brand').innerHTML=phase==='done'?'': '<b id="clock"></b>'
- $('h1').textContent=s.quest?'Бой '+pad(s.quest.level)+' · '+s.quest.topic:s.solo?soloModes[s.mode]:types[s.mode]
+ $('h1').textContent=s.quest?.path?'Урок '+pad(s.quest.level)+' · '+(s.quest.review?'Повторение':engine.routeInfo(s.quest.step).title):s.quest?'Бой '+pad(s.quest.level)+' · '+s.quest.topic:s.solo?soloModes[s.mode]:types[s.mode]
  $('#banner').textContent=places[s.place]
  under.innerHTML=phase==='done'?'':(s.solo?'<small>'+esc(engine.rivals[s.tier].rank)+' · '+esc(s.players[enemy].nick)+' · Урок '+s.levels[0]+'</small>':'')+btn('giveup','Сдаться')
  if(s.quest&&phase!=='done')under.innerHTML='<small>'+esc(engine.rivals[s.tier].rank)+'</small> '+btn('suspend','‹ Сохранить и выйти')+btn('giveup','Сдаться')
+ if(s.quest?.path&&phase!=='done'){
+  const pos=engine.routeInfo(s.quest.step)
+  under.innerHTML='<small>'+esc(pos.topic)+' · '+(s.quest.review?'Повторение':'Занятие '+(pos.session+1)+' · Бой '+(pos.round+1)+' из 6')+'</small>'+btn('route','‹ Сохранить и выйти')
+ }
  const l=s.log?.at(-1)
  const ko=phase==='done'&&s.outcome!==2&&s.hp[1-s.outcome]===0
  const key=code+':'+seq
@@ -514,6 +527,7 @@ async function fight(s,n){
   }
   $('#banner').textContent=draw?'Ничья':ko?(won?'Соперник повержен':'Ты повержен'):(won?'Соперник сложил оружие':'Ты уступил бой')
   $('#round').textContent='Итог · '+s.seq+' из 10'
+  if(s.quest?.path){pathResult(s);return 0}
   const mistakes=s.log.filter(x=>!x.ok[i])
   const topics={g:'Грамматика',r:'Русский → английский',s:'Слух',w:'Английский → русский',b:'Порядок слов',f:'Фонетика'}
   const loss=Object.entries(topics).map(([k,t])=>{
@@ -537,7 +551,7 @@ async function fight(s,n){
    (s.rescue!=null?'<p>'+(s.rescue===i?'Последний шанс. В следующем задании напиши ответ самостоятельно.':'У соперника последняя попытка.')+'</p>':'')+
    (s.ready[i]?'<p>Ждём соперника…</p>':btn('next','Дальше','primary'))+
    accountBeat(l,i)+(s.solo?'':btn('flag:'+(seq-1),'Вопрос неправильный'))
-  autoNext(s,n,l)
+  if(!s.quest?.path)autoNext(s,n,l)
   return s.solo?0:850
  }
  if(s.sent||phase==='save'&&s.rescue!==i){
@@ -558,7 +572,7 @@ async function fight(s,n){
  if(q.type==='b')tiles(q,send)
  waitingPose(s)
  if(q.audio){sound=new Audio('../audio/'+encodeURIComponent(q.audio)+'.mp3');sound.play().catch(()=>{})}
- if(s.quest&&q.audio)panel.insertAdjacentHTML('beforeend',btn('textInstead','Без звука · показать слово'))
+ if(s.quest&&q.audio)panel.insertAdjacentHTML('beforeend',btn('textInstead',s.quest.path?'Без звука · заменить задание':'Без звука · показать слово'))
  if($('#rescue'))$('#rescue').onsubmit=e=>{e.preventDefault();send($('#typed').value)}
  if(s.untimed)return 0
  return Math.min(1600,Math.max(250,s.end-s.now+60))
@@ -575,7 +589,7 @@ actions.listen=()=>sound.play()
 actions.pick=j=>send(last.q.choices[j])
 actions.next=()=>{clearTimeout(autoTimer);return refresh('next',{seq:last.seq})}
 actions.giveup=()=>{if(confirm('Засчитать поражение и завершить бой?'))return refresh('giveup')}
-actions.again=()=>last?.quest?march():solo?rematch():refresh('again')
+actions.again=()=>last?.quest?.path?startPath(last.quest.step,last.quest.review):last?.quest?march():solo?rematch():refresh('again')
 
 actions.flag=async j=>{
  await api('flag',{code,seq:+j})
@@ -590,26 +604,27 @@ actions.recap=()=>{
 }
 let card
 let redo=[]
-const replayOK=(q,v)=>[q.target,...(q.variants||[])].some(a=>a.toLowerCase()===v?.toLowerCase())
+const replayOK=(q,v)=>q.skill?engine.routeCorrect(q,v):[q.target,...(q.variants||[])].some(a=>a.toLowerCase()===v?.toLowerCase())
 actions.fix=()=>{
  redo=last.log.filter(l=>!l.ok[last.i])
  actions.revise()
 }
 actions.revise=()=>{
  if(!redo.length){
+  if(last.quest?.path){pathResult(last,true);return}
   panel.innerHTML=title('Повтор закончен','Все ошибки исправлены')+(last.solo?btn('again','Реванш','primary'):'<p>Следующее повторение появится завтра в разделе «Ошибки».</p>')+btn('home','В зал')
   return
  }
  const q=redo[0].question
  panel.innerHTML='<small>Осталось · '+redo.length+'</small>'+exerciseHeading(q)+(q.audio?'<audio controls src="../audio/'+encodeURIComponent(q.audio)+'.mp3"></audio>':'')+
- answers(q,'redo')+btn('home','В зал')
+ answers(q,'redo')+btn('home',last.quest?.path?'К занятиям':'В зал')
  if(q.type==='b')tiles(q,v=>actions.redo(-1,v))
 }
 actions.redo=(j,input)=>{
  const item=redo.shift(),value=j===-1?input:item.question.choices[j],ok=replayOK(item.question,value)
  if(!ok)redo.push(item)
  const flags=item.ok.slice();flags[last.i]=ok
- panel.innerHTML=explanation({...item,mine:value,ok:flags})+btn('revise','Дальше','primary')+btn('home','В зал')
+ panel.innerHTML=explanation({...item,mine:value,ok:flags})+btn('revise','Дальше','primary')+btn('home',last.quest?.path?'К занятиям':'В зал')
 }
 actions.study=async(after='')=>{
  stop();code='';hash('');resetBoard();under.innerHTML=''
@@ -766,7 +781,7 @@ actions.watch=async roomCode=>{
 
 let book={},current=1,journeyKey='',autoTimer,pathOptions={},suspended=null
 const pad=v=>String(v).padStart(2,'0')
-const campaignEntry=()=>'<button class="ai-entry journey" data-act="campaign">'+shield(1)+'<span><b>Соло · Прохождение</b><span>70 боёв · опыт и доспехи</span></span><i>›</i></button>'
+const campaignEntry=()=>'<button class="ai-entry journey" data-act="route">'+shield(1)+'<span><b>Английский · Прохождение</b><span>70 уроков · 350 занятий · 2 100 боёв</span></span><i>›</i></button>'
 function writeJourney(){
  try{localStorage.setItem(journeyKey,JSON.stringify({book,options:pathOptions,suspended}))}
  catch{say('Браузер не сохранил поход. Проверь доступ к хранилищу.')}
@@ -802,7 +817,7 @@ function ladder(r){
  '<progress max="'+(r.next||r.xp)+'" value="'+r.xp+'"></progress><p>'+esc(name)+(r.next?' · ещё '+(r.next-r.xp)+' XP':'')+'</p></div>'
 }
 async function campaign(j){
- if(!await loadSolo('campaign'))return
+ if(!await loadSolo('classic'))return
  journeyKey='arenaQuest1.'+recordKey.split('.').at(-1)
  let saved={}
  try{saved=JSON.parse(localStorage.getItem(journeyKey))||{}}catch{}
@@ -890,7 +905,8 @@ actions.advance=()=>march(current+1)
 actions.suspend=()=>campaign()
 actions.textInstead=()=>{
  if(!solo?.quest||!last.q?.audio)return
- engine.silentQuestion(solo)
+ if(solo.quest.path)engine.replaceSound(solo)
+ else engine.silentQuestion(solo)
  scene='';solo.stamp=''
  return refresh()
 }
@@ -912,6 +928,245 @@ function autoNext(s,n,l){
 }
 actions.read=()=>{clearTimeout(autoTimer);$('.read-more')?.remove()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)actions.read()})
+
+// The course campaign and the original single-bout itinerary have separate saves.
+const pathLayout=matchMedia('(max-width: 940px)')
+let routeKey='',routeState,legacyProgress,pathSyncing=false,syncNote=''
+const readSave=key=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}}
+function savePath(){
+ try{
+  const saved=readSave(routeKey)
+  for(const [j,h] of Object.entries(saved.scores||{}))routeState.scores[j]=Math.max(routeState.scores[j]??0,h)
+  localStorage.setItem(routeKey,JSON.stringify(routeState))
+ }catch{say('Не удалось сохранить бой. Проверь свободное место в браузере.')}
+}
+function syncText(t){
+ syncNote=t
+ for(const el of document.querySelectorAll('.path-sync'))el.textContent=t
+}
+async function syncPath(){
+ if(!linked||pathSyncing||!routeState)return
+ if(!navigator.onLine)return syncText('Без сети · результаты сохранены здесь')
+ pathSyncing=true
+ try{
+  syncText('Сверяю результаты…')
+  do{
+   const changes=Object.entries(routeState.pending).slice(0,50).map(([k,v])=>[+k,v])
+   const {scores}=await api('courseProgress',{changes})
+   let refreshMap=false
+   const local=routeState.scores,empty=!Object.keys(local).length
+   for(const [j,h] of Object.entries(scores)){
+    if(h>(local[j]??-1)){local[j]=h;refreshMap=true}
+    if(h>=routeState.pending[j])delete routeState.pending[j]
+   }
+   if(empty&&refreshMap&&!routeState.selected&&!routeState.paused&&!code){
+    const high=Math.max(...Object.keys(local).map(Number))
+    routeState.level=engine.routeInfo(Math.min(2099,high+(high%30===29&&local[high]>=8?1:0))).level
+   }
+   savePath()
+   syncText('Лучшие баллы синхронизированы')
+   if(refreshMap&&$('#route-board')&&!code)paintPath()
+  }while(Object.keys(routeState.pending).length)
+ }catch{syncText('Сохранено здесь · повторим синхронизацию при входе')}
+ finally{pathSyncing=false}
+}
+addEventListener('online',syncPath)
+const wonStep=step=>routeState.scores[step]>=engine.routeInfo(step).limit
+const pathKit=()=>Math.max(equipped,legacyProgress.kit,Math.min(8,Math.floor(engine.routeStats(routeState.scores).sessions/40)))
+function dressPath(){
+ const q=engine.mission(current),r=engine.rivals[q.tier],p=engine.routeStats(routeState.scores)
+ backdrop(q.place)
+ suit(pathKit(),r.kit,Math.floor(p.lessons/5))
+ arena.dispatchEvent(new CustomEvent('livery',{detail:[me?.crest||0,r.crest===me?.crest?4:r.crest]}))
+ $('#round').textContent='Урок '+pad(current)
+ $('#combo').textContent=q.band
+}
+async function routeHome(){
+ if(!await loadSolo('campaign'))return
+ const id=recordKey.split('.').at(-1)
+ if(routeKey!=='arenaPath1.'+id){
+  routeKey='arenaPath1.'+id
+  const old=readSave('arenaQuest1.'+id)
+  legacyProgress=engine.report(old.book||{})
+  legacyProgress.resume=old.suspended?.quest?.level
+  routeState={turn:0,errors:{},scores:{},level:legacyProgress.resume||legacyProgress.front||1,paused:null,pending:{},...readSave(routeKey)}
+ }
+ paintPath()
+ window.scrollTo(0,0)
+ syncPath()
+}
+function paintPath(){
+ const {paused,scores,errors}=routeState
+ current=paused?.quest.level||routeState.level
+ const q=engine.mission(current),stats=engine.routeStats(scores)
+ const start=(current-1)*30,step=paused?.quest.step??engine.firstFight(scores,current)
+ const info=engine.routeInfo(step)
+ const finished=wonStep(start+29),remaining=Object.keys(errors).filter(id=>+id.split(':')[0]<=current).length
+ const goal=finished&&!paused?'Тема пройдена':paused?.quest.review?'Работа над ошибками':info.title
+ const number=stats.sessions,completion=stats.count===engine.totalFights
+ const selectedTopic=n=>'<option value="'+n+'"'+(n===current?' selected':'')+'>'+(wonStep(n*30-1)?'✓ ':'')+pad(n)+' · '+esc(engine.mission(n).topic)+'</option>'
+ const selector=[[1,27],[28,52],[53,70]].map(([lo,hi])=>'<optgroup label="'+engine.mission(lo).band+'">'+Array.from({length:hi-lo+1},(_,i)=>selectedTopic(lo+i)).join('')+'</optgroup>').join('')
+ const track=Array.from({length:5},(_,i)=>{
+  const at=start+i*6,group=engine.routeInfo(at),done=wonStep(at+5)
+  const dots=Array.from({length:6},(_,j)=>'<i class="'+(wonStep(at+j)?'passed':at+j===step?'present':'')+'" title="'+esc(engine.routeInfo(at+j).title)+'"></i>').join('')
+  return '<li'+(i===info.unit?' aria-current="step"':'')+'><span>'+pad(group.session+1)+'</span><b>'+esc(group.sessionTitle)+'</b><span class="beads" aria-label="'+(done?'Пройдено':'Пройдено боёв '+Array.from({length:6},(_,j)=>wonStep(at+j)).filter(Boolean).length)+'">'+dots+'</span></li>'
+ }).join('')
+ $('h1').textContent='Английский в боях'
+ $('#brand').innerHTML='<b>'+number+' / 350 занятий</b>'
+ const resume=paused?'Продолжить · ход '+paused.seq+' из 10':scores[step]!=null?'Ещё попытка':'Начать бой'
+ const next=finished&&!paused&&current<70?btn('nextTopic','Перейти к уроку '+pad(current+1),'primary'):''
+ panel.innerHTML='<section id="route-board"><label>Тема урока<select id="path-lesson"'+(paused?' disabled':'')+'>'+selector+'</select></label>'+
+ '<p class="objective">'+esc(q.goal)+'.</p><div class="next-bout">'+
+ title(paused?.quest.review?'Повторение':finished&&!paused?'Урок '+pad(current)+' · 30 из 30':'Занятие '+(info.session+1)+' · Бой '+(info.round+1)+' из 6',goal)+
+ '<p>'+(finished&&!paused?(completion?'Все 350 занятий пройдены.':'Все пять занятий пройдены.'):(paused?.quest.review?'10 заданий без оценки':'10 заданий · нужно '+info.limit+' верных ответов'))+'</p>'+
+ (next||btn('takePath',finished&&!paused?'Повторить проверку':resume,'primary'))+
+ (paused?btn('leavePath','Завершить попытку без оценки'):'')+'</div>'+
+ '<ol id="path-track">'+track+'</ol>'+
+ (!paused?btn('practicePath',remaining?'Повторить ошибки · '+remaining:'Дополнительная тренировка'):'')+
+ '<details><summary>Что входит в занятие</summary><p>Пять боёв на навык и проверка. В обычном бою нужно 7 верных ответов из 10, в проверке — 8. Без таймера. После ошибки открой разбор и попробуй снова.</p><ol>'+
+ Array.from({length:6},(_,j)=>{const at=step-info.round+j;return '<li>'+esc(engine.routeInfo(at).title)+(scores[at]!=null?' · '+scores[at]+'/10':'')+'</li>'}).join('')+
+ '</ol><p>Ошибки возвращаются на повтор. После трёх успешных повторов по расписанию вопрос уходит из списка. Повторить вне расписания можно в этом уроке.</p></details></section>'
+ under.innerHTML='<section id="path-meter"><div><b>'+stats.count+' из 2 100 боёв</b><span>'+stats.xp+' XP</span></div><progress value="'+stats.count+'" max="2100"></progress>'+
+ '<p>'+stats.lessons+' из 70 тем · '+(completion?'Весь маршрут пройден':(350-number)+' занятий осталось')+'</p>'+
+ '<span class="path-sync">'+esc(linked?syncNote||'Сохранено на устройстве':'Гость · прогресс хранится на этом устройстве')+'</span></section>'+
+ '<details class="tray"><summary>Сохранение и другие режимы</summary><p>За каждое улучшение лучшего результата начисляется разница в XP. Войди в один аккаунт курса на телефоне и компьютере, чтобы перенести лучшие баллы. Текущий ход и очередь ошибок остаются здесь.</p>'+
+ btn('campaign','По одному бою на урок · '+legacyProgress.wins+' из 70'+(legacyProgress.resume?' · продолжить':''))+btn('solo','Быстрый бой')+
+ (canSave()?btn('download','Скачать урок для игры без сети')+'<p id="offlineInfo" role="status">Арена и аудио выбранного урока.</p>':'')+'</details>'
+ const mobile=document.createElement('div')
+ mobile.id='route-mobile'
+ panel.append(mobile)
+ const mobileLayout=pathLayout
+ const align=()=>{if($('#route-board'))(mobileLayout.matches?mobile:under).append(...(mobileLayout.matches?under:mobile).children)}
+ align()
+ mobileLayout.onchange=align
+ $('#path-lesson').onchange=e=>selectPath(+e.target.value)
+ dressPath()
+}
+function selectPath(n){
+ if(!routeState.paused&&n>=1&&n<=70){routeState.level=n;routeState.selected=true;savePath();paintPath()}
+}
+actions.route=routeHome
+actions.nextTopic=()=>selectPath(current+1)
+actions.takePath=()=>startPath(engine.firstFight(routeState.scores,current))
+actions.practicePath=()=>startPath(engine.firstFight(routeState.scores,current),true)
+actions.leavePath=()=>{
+ if(!confirm('Сбросить текущую попытку? Пройденные бои и очередь ошибок сохранятся.'))return
+ routeState.paused=null;savePath();paintPath()
+}
+function startPath(step,review=false){
+ stop();resetBoard()
+ code='npc-'+serial
+ if(routeState.paused){
+  solo=routeState.paused
+  solo.code=code;solo.start=performance.now()+250;solo.end=solo.until=Infinity
+  if(solo.phase==='break')animated=code+':'+solo.seq
+ }else{
+  current=engine.routeInfo(step).level
+  routeState.level=current
+  const player={nick:me?.nick||'Ты',crest:me?.crest||0,kit:pathKit(),marks:homeData?.marks||0}
+  solo=engine.courseFight({step,player,state:routeState,code,review},performance.now())
+ }
+ window.scrollTo(0,0)
+ return refresh()
+}
+function recordPath(s){
+ if(solo.stamp!==s.phase+s.seq){
+  solo.stamp=s.phase+s.seq
+  for(const item of solo.history.slice(solo.processed||0)){
+   const q=item.qs[0]
+   engine.retain(routeState.errors,q.skippedAudio||q.key,!q.skippedAudio&&item.answers[0].ok,routeState.turn,Date.now())
+  }
+  solo.processed=solo.history.length
+  if(s.phase==='done'&&!solo.reward){
+   solo.reward=engine.finishPath(routeState,solo)
+   const {step,clear,slot,level}=solo.reward
+   if(!s.quest.review){
+    if(linked)routeState.pending[step]=routeState.scores[step]
+    if(slot===29&&clear&&level<70)routeState.level=level+1
+   }
+   routeState.paused=null
+  }else if(!solo.reward)routeState.paused=solo
+  savePath()
+  if(solo.reward&&linked)syncPath()
+ }
+ s.reward=solo.reward
+}
+function outputPractice(spoken){
+ if(!spoken)return '<label>Твой текст<textarea rows="4" placeholder="Напиши по-английски…"></textarea></label><p>Черновик останется до выхода из разбора.</p>'
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)return '<p>Произнеси вслух и сравни с образцом. В этом браузере микрофон недоступен.</p>'
+ return '<div id="path-voice">'+btn('recordPractice','Записать голосом')+'<p role="status">До двух минут. Запись только здесь, до выхода из разбора.</p></div>'
+}
+let recording
+actions.recordPractice=async(_,button)=>{
+ if(recording){recording.stop();return}
+ const box=button.parentElement,note=box.querySelector('p')
+ const release=stream=>stream?.getTracks().forEach(t=>t.stop())
+ let stream
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:true})
+  if(!box.isConnected||document.hidden){release(stream);return}
+  box.querySelector('audio')?.remove()
+  const recorder=new MediaRecorder(stream),chunks=[]
+  const stop=()=>{if(recorder.state!=='inactive')recorder.stop()}
+  const watcher=new MutationObserver(()=>{if(!box.isConnected)stop()})
+  recorder.ondataavailable=ev=>{if(ev.data.size)chunks.push(ev.data)}
+  recorder.onstop=()=>{
+   recording=null
+   clearTimeout(deadline);watcher.disconnect()
+   document.removeEventListener('visibilitychange',stop)
+   release(stream)
+   if(!box.isConnected)return
+   button.textContent='Записать ещё раз'
+   if(!chunks.length){note.textContent='Запись пустая. Проверь микрофон.';return}
+   const file=URL.createObjectURL(new Blob(chunks,{type:recorder.mimeType}))
+   const player=new Audio(file)
+   player.controls=true;box.append(player)
+   note.textContent='Послушай себя и сравни с образцом ниже.'
+   const clean=new MutationObserver(()=>{if(!player.isConnected){player.pause();URL.revokeObjectURL(file);clean.disconnect()}})
+   clean.observe(panel,{subtree:true,childList:true})
+  }
+  recorder.start()
+  const deadline=setTimeout(stop,120000)
+  recording={stop}
+  watcher.observe(panel,{subtree:true,childList:true})
+  document.addEventListener('visibilitychange',stop)
+  note.textContent='Идёт запись…'
+  button.textContent='Остановить запись'
+ }catch{release(stream);note.textContent='Не удалось включить микрофон. Скажи фразу вслух и сравни с образцом.'}
+}
+function pathResult(s,fixed=false){
+ const r=s.reward,review=s.quest.review
+ const mistakes=s.log.filter(h=>!h.ok[0])
+ const skip=s.log.filter(h=>h.question.skippedAudio).length
+ const more=r.step<engine.totalFights-1
+ const next=engine.routeInfo(more?r.step+1:r.step)
+ const label=review?'Повторение':!r.clear?'Ещё раз':r.slot===29?'Тема пройдена':r.round===5?'Занятие пройдено':'Бой пройден'
+ let prompt=''
+ if(!review&&r.clear&&r.round===5){
+  const task=engine.afterSession(r.step)
+  prompt='<section class="path-task"><small>Примени сам · без оценки</small><p>'+esc(task.instruction)+'</p>'+outputPractice(task.spoken)+'<details><summary>Сравнить с образцом</summary><p>'+esc(task.example)+'</p>'+(task.audio?'<audio controls preload="none" src="../audio/'+encodeURIComponent(task.audio)+'.mp3"></audio>':'')+'</details></section>'
+ }
+ panel.innerHTML=title(label+(r.gain?' · +'+r.gain+' XP':''),r.hits+' из 10 верно')+
+ (fixed?'<p>Ошибки разобраны. Проверим ещё раз позже.</p>':'')+
+ (!review&&!r.clear?'<p>Для перехода нужно '+r.limit+' верных ответов. Разбери ошибки и попробуй ещё раз.</p>':'')+
+ (skip?'<p>Пропущенные записи вернутся на повтор · '+skip+'</p>':'')+
+ '<details open><summary>Последний ответ</summary>'+explanation(s.log.at(-1),0)+'</details>'+
+ (mistakes.length&&!fixed?btn('fix','Разобрать ошибки · '+mistakes.length):'')+prompt+
+ (review||r.clear&&!more?btn('route','К занятиям','primary'):r.clear?btn('continuePath',(r.round===5?'Занятие '+(next.session+1):'Бой '+(next.round+1))+' · '+next.title,'primary'):btn('again','Повторить бой','primary'))+
+ (review||r.clear&&!more?'':btn('route','К занятиям'))+
+ '<details><summary>Все десять ответов</summary>'+s.log.map((x,j)=>'<details><summary>'+(j+1)+' · '+esc(x.question.skill)+' '+(x.ok[0]?'✓':'×')+'</summary>'+explanation(x,0)+'</details>').join('')+'</details>'
+}
+actions.continuePath=()=>startPath(last.quest.step+1)
+function submitPath(value){
+ return $('#path-entry').dataset.mode==='redo'?actions.redo(-1,value):send(value)
+}
+actions.showKey=()=>submitPath('')
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='path-entry')return
+ e.preventDefault()
+ const value=e.target.elements.answer.value.trim()
+ if(value)submitPath(value)
+})
 
 let engine,solo=null,selection=0,recordKey='',records=[],prefs={}
 const soloEntry=()=>campaignEntry()+'<button class="ai-entry" data-act="solo">'+shield(2)+'<span><b>Быстрый бой</b><span>С компьютером · свои настройки</span></span><i>›</i></button>'
@@ -966,7 +1221,7 @@ async function loadSolo(route){
  $('#brand').innerHTML='<b>Без рейтинга</b>'
  panel.innerHTML='<p>Готовим тренировку…</p>'
  try{
-  engine=await import('./opponent.mjs?v=44')
+  engine=await import('./opponent.mjs?v=45')
   recordKey='arenaSolo1.'+(await credential).slice(0,20)
  }catch{
   if(n===serial)panel.innerHTML=title('Тренировка','Не удалось загрузить задания')+btn('reload','Повторить','primary')
@@ -1010,14 +1265,14 @@ function remember(){
  saveSolo()
 }
 const canSave=()=>window.isSecureContext&&'serviceWorker' in navigator&&'caches' in window
-const cacheKey='solo-v44-'+new URL('./',location.href).pathname
+const cacheKey='solo-v45-'+new URL('./',location.href).pathname
 async function missing(cache,files){
  const result=[]
  for(const path of files)if(!await cache.match(path))result.push(path)
  return result
 }
 actions.download=async()=>{
- const stage=$('#trail')?engine.mission(current):null
+ const stage=$('#trail,#route-board')?engine.mission(current):null
  if(!stage)remember()
  const info=$('#offlineInfo'),chosen=stage?.level??(prefs.mode==='phonetics'?1:prefs.level),place=stage?.place??prefs.place
  info.textContent='Сохраняю арену и записи урока '+chosen+'…'
@@ -1025,11 +1280,11 @@ actions.download=async()=>{
   await navigator.serviceWorker.register('./offline.js',{scope:'./'})
   await navigator.serviceWorker.ready
   const cache=await caches.open(cacheKey)
-  const core=['./','court.css?v=44','court.mjs?v=44','opponent.mjs?v=44',
+  const core=['./','court.css?v=45','court.mjs?v=45','opponent.mjs?v=45',
    ...['arena.css','citadel.css?v=42','combat.mjs?v=42','keep.mjs?v=42','steel.mjs?v=42','hill.png','armour.png','stone.png','merge.mjs','three.mjs','yard.png'].map(x=>'../duel/ui/'+x)]
   if($('.film'))core.push('../duel/ui/film.mjs?v=42','../duel/ui/motions/timing.mjs?v=42',...['rest','defend','win','loss','bow0','bow1',...['blue','red'].flatMap(side=>Array.from({length:14},(_,j)=>side+j))].map(x=>'../duel/ui/motions/'+x+'.webp?v=42'))
   if(place)core.push('place-'+place+'.png')
-  const files=await missing(cache,core.slice(1).concat(engine.clips(chosen)))
+  const files=await missing(cache,core.slice(1).concat($('#route-board')?engine.routeClips(chosen):engine.clips(chosen)))
   await cache.addAll([new Request(new URL('./',location.href),{cache:'reload'}),...files])
   info.textContent='Сохранено · '+places[place]+' и звук урока '+chosen+'. Добавь эту страницу в закладки. Текстовые режимы работают без сети для всех уроков.'
  }catch{info.textContent='Сохранить не удалось. Проверь интернет, свободное место и доступ к хранилищу браузера.'}
@@ -1065,9 +1320,10 @@ function rematch(){
  window.scrollTo(0,0)
  return refresh()
 }
-if(location.hash==='#campaign'||(!navigator.onLine&&!location.hash))campaign()
+if(location.hash==='#classic')campaign()
+else if(location.hash==='#campaign'||(!navigator.onLine&&!location.hash))routeHome()
 else if(location.hash==='#solo')soloSetup()
 else boot().catch(err=>{
- if(!['#solo','#campaign'].includes(location.hash))panel.innerHTML=soloEntry()+title('Связь с ареной',err.message)+btn('reload','Повторить','primary')
+ if(!['#solo','#campaign','#classic'].includes(location.hash))panel.innerHTML=soloEntry()+title('Связь с ареной',err.message)+btn('reload','Повторить','primary')
 })
 

@@ -81,14 +81,15 @@ function resetBoard(){
 function enter(){
  const h=location.hash.slice(1)
  if(h==='solo')return soloSetup()
- if(h==='campaign')return campaign()
+ if(h==='campaign')return routeHome()
+ if(h==='classic')return campaign()
  if(document.body.classList.contains('solo'))return location.reload()
  if(/^[a-f0-9]{20}$/.test(h))return openRoom(h)
  if(h.startsWith('cup-'))return openCup(h.slice(4))
  return hall()
 }
 function hash(v){history.replaceState(null,'',location.pathname+(v?'#'+v:''))}
-addEventListener('hashchange',()=>{if(me||['#solo','#campaign'].includes(location.hash)||document.body.classList.contains('solo'))Promise.resolve(enter()).catch(err=>say(err.message))})
+addEventListener('hashchange',()=>{if(me||['#solo','#campaign','#classic'].includes(location.hash)||document.body.classList.contains('solo'))Promise.resolve(enter()).catch(err=>say(err.message))})
 function inviteStrip(items){
  const strip=$('#inbox')
  strip.hidden=!items.length
@@ -162,7 +163,7 @@ actions.land=d=>{
  }
  $('#banner').textContent='Выбор арены'
 }
-actions.home=()=>last?.quest?campaign():last?.solo?soloSetup():hall()
+actions.home=()=>last?.quest?.path?routeHome():last?.quest?campaign():last?.solo?soloSetup():hall()
 actions.fromCode=()=>{
  const ref=$('#joinCode').value.trim().split('#').pop()
  if(!/^(cup-)?[a-f0-9]{20}$/.test(ref))return say('Вставь ссылку от друга целиком.')
@@ -211,8 +212,9 @@ async function refresh(op='view',args={}){
   if(n!==serial)return
   if(s.goto)return openRoom(s.goto)
   last=s
-  if(s.solo)rememberExercise(s)
-  if(s.quest)checkpoint(s)
+  if(s.solo&&!s.quest?.path)rememberExercise(s)
+  if(s.quest?.path)recordPath(s)
+  else if(s.quest)checkpoint(s)
   if(s.phase==='wait'||s.phase==='closed')wait=waiting(s)
   else wait=await fight(s,n)
  }catch(err){

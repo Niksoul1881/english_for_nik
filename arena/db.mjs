@@ -1,5 +1,6 @@
 // The Arena owns these tables, independent of encrypted study journals.
 const schema=[
+ 'CREATE TABLE IF NOT EXISTS arena_path (digest TEXT PRIMARY KEY, scores TEXT NOT NULL, rev INTEGER NOT NULL)',
  'CREATE TABLE IF NOT EXISTS knights (id TEXT PRIMARY KEY, digest TEXT UNIQUE NOT NULL, nick TEXT NOT NULL, folded TEXT UNIQUE NOT NULL, crest INTEGER NOT NULL, seen INTEGER NOT NULL)',
  'CREATE TABLE IF NOT EXISTS bouts (code TEXT PRIMARY KEY, a TEXT NOT NULL, b TEXT, mode TEXT NOT NULL, phase TEXT NOT NULL, rev INTEGER NOT NULL, updated INTEGER NOT NULL, data TEXT NOT NULL, outcome INTEGER, delta INTEGER DEFAULT 0, replay TEXT UNIQUE)',
  'CREATE INDEX IF NOT EXISTS arena_a ON bouts(a,updated)',

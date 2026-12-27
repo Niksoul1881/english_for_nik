@@ -62,7 +62,7 @@ with sync_playwright() as pw:
  p=b.new_page(viewport=dict(width=1440,height=960))
  p.on('pageerror',lambda e: print(e,flush=True))
  p.route('**/keep.mjs*',lambda r:r.fulfill(status=200,content_type='text/javascript',body=source))
- p.goto('http://127.0.0.1:8039/arena/#campaign')
+ p.goto('http://127.0.0.1:8039/arena/#classic')
  p.wait_for_function('!!window.shot')
  p.wait_for_timeout(800)
  cases=[('thrust','shield','block','guard'),('feint','plate','flank','guard'),('press','shield','pressure','guard'),('bash','plate','bash','thrust'),('riposte','plate','parry','thrust'),('riposte','plate','evade','press'),('thrust','plate','intercept','press'),('press','plate','crush','riposte'),('bind','bind','bind','bind'),('step','miss','wait','guard')]

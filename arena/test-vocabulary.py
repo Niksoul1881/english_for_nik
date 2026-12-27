@@ -11,14 +11,14 @@ with sync_playwright() as pw:
   p.set_default_timeout(14500)
   errors=[]
   p.on('pageerror',lambda e: errors.append(str(e)))
-  p.goto(base+'arena/?v=44#campaign',wait_until='domcontentloaded')
+  p.goto(base+'arena/?v=45#classic',wait_until='domcontentloaded')
   p.click('[data-mode=words]');p.uncheck('#flow');p.click('[data-act=march]')
   p.wait_for_selector('.answers button')
   key=p.evaluate("Object.keys(localStorage).find(k=>k.startsWith('arenaQuest1.'))")
   assert key
   def pose(n,kind):
    p.evaluate("""async ([key,n,type])=>{
-    const engine=await import('./opponent.mjs?v=44')
+    const engine=await import('./opponent.mjs?v=45')
     const level=Math.floor(n/17)+1
     const s=engine.soloGame({level,mode:type==='s'?'sound':'words',tier:0,place:3,untimed:true,player:{crest:0,nick:'Ты'},campaign:true},0)
     s.qs=[{key:'w'+n,type,word:'old',target:'old',choices:['old']}];s.cpu.value='old'

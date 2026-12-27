@@ -15,7 +15,7 @@ function prepare(s,now){
  if(save&&s.rescue===0)return
  const q=s.qs[1]
  const correct=s.tier===0&&(s.seq===1||s.history.at(-1)?.beat?.reason==='pressure')||Math.random()<(s.quest?.accuracy??bot.accuracy)*(save ? .82 : 1)
- const wrong=q.type==='b'?q.choices.join(' '):pick(q.choices.filter(x=>!accepted(q,x)))
+ const wrong=q.type==='input'?'':q.type==='b'?q.choices.join(' '):pick(q.choices.filter(x=>!accepted(q,x)))
  // Commit before the player's first click. CPU times are simulated, so a quick
  // player never has to wait for the full thinking time after answering.
  const ms=Math.round(Math.min(duration-300,bot.pace*(.77+.46*Math.random())+(q.type==='b'?3300:q.audio?1100:0)))

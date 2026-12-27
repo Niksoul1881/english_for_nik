@@ -6,7 +6,7 @@ with sync_playwright() as w:
  errors=[]
  p.on('pageerror',lambda e: errors.append(str(e)))
  base='https://polevoy-angliyskiy.vocalcress1.chatgpt.site/arena/' if 'live' in sys.argv else 'http://127.0.0.1:8039/arena/'
- p.goto(base+'?v=42#campaign')
+ p.goto(base+'?v=42#classic')
  p.wait_for_selector('#trail')
  p.wait_for_selector('.keep')
  p.evaluate("document.querySelector('.arena').dispatchEvent(new CustomEvent('kit',{detail:[8,5]}))")

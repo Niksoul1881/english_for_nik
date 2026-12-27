@@ -1,0 +1,49 @@
+#panel #route-board label{font-size:13px;font-weight:650;color:#b4ccc9}
+#panel #path-lesson{margin:6px 0 0;font-size:17px;font-weight:650;text-overflow:ellipsis}
+#panel .objective{margin:8px 0 18px;font-size:15px;line-height:1.45}
+.next-bout{background:linear-gradient(120deg,#0e2427,#101a21);border:1px solid #3c595d;padding:18px;border-radius:14px}
+#panel .next-bout h2{margin:6px 0;font-size:clamp(25px,2.1vw,34px);line-height:1.14}
+#panel .next-bout p{margin:0 0 14px;font-size:14px}
+#panel .next-bout button,#panel [data-act="practicePath"],#path-entry button{width:100%;margin:0}
+#panel .next-bout button+button,#path-entry button+button{margin-top:8px}
+#path-track{margin:14px 0;padding:0;list-style:none}
+#path-track li{display:flex;align-items:center;gap:12px;padding:12px 8px;border-block-end:1px solid #ffffff13;color:#b6c4c6;font-size:14px}
+#path-track li[aria-current]{background:#efa6430d;color:#ffd288;border-radius:6px}
+#path-track b{font-weight:550}
+#path-track li>span:first-child{min-width:28px;font-size:12px;font-variant-numeric:tabular-nums}
+.beads{margin-left:auto;display:flex;gap:5px}
+.beads i{width:8px;height:8px;border-radius:50%;background:#405258}
+.beads i:nth-child(6){border-radius:1px;transform:rotate(45deg);margin-left:2px}
+.beads .passed{background:#67d8c6}
+.beads .present{background:#ffc672;box-shadow:0 0 0 3px #ffc6722a}
+#path-meter{border-radius:12px;border:1px solid #354950;padding:17px 18px;background:#17252b}
+#path-meter div{display:flex;justify-content:space-between;font-size:16px}
+#path-meter span{color:#ffcd83;font-variant-numeric:tabular-nums}
+#path-meter progress{width:100%;height:7px;display:block;margin:10px 0;accent-color:#66cfbf}
+#path-meter p{margin:3px 0 7px;font-size:14px}
+#path-meter .path-sync{color:#a7bfbd;font-size:13px}
+#panel .long-options{grid-template-columns:1fr}
+#panel .long-options button{text-align:left;justify-content:flex-start;line-height:1.35;font-size:16px;padding:12px 15px}
+#panel #path-entry{margin-top:14px}
+#panel #path-entry input{font-size:17px}
+#panel .path-task{padding:14px;border:1px solid #40565b;border-radius:10px;margin-bottom:12px}
+#panel .path-task textarea{box-sizing:border-box;display:block;width:100%;margin:7px 0;background:#112026;color:#fff4d8;line-height:1.55;border:1px solid #536a73;border-radius:8px;resize:vertical;font:inherit;padding:12px}
+#panel .path-task label,#panel .path-task p[role]{font-size:14px;color:#b8cacf}
+#panel .path-task audio{width:100%;margin:5px 0}
+#panel .path-task p{white-space:pre-line}
+#panel #route-board details{margin-top:14px}
+#route-board li{line-height:1.55}
+@media(max-width:940px){
+ .ring:has(#route-board) .view #under{display:none}
+ .ring:has(#route-board) .view .keep{height:clamp(125px,20vh,230px)}
+  #route-mobile{margin-top:14px}
+ #panel #route-board .next-bout{padding:14px}
+ #panel #route-board .objective{margin:8px 0 12px}
+ #path-track li{gap:7px;padding:10px 4px}
+ .beads{gap:4px}
+ .beads i{width:7px;height:7px}
+ #court:has(#route-board) #titles h1{font-size:clamp(22px,6.5vw,32px)}
+ #court:has(#route-board) #brand{font-size:12px;text-align:right}
+ #court:has(#route-board) #titles small{display:none}
+}
+@media(min-width:941px){#route-mobile{display:none}}

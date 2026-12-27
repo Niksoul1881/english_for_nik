@@ -11,26 +11,27 @@ actions.recap=()=>{
 }
 let card
 let redo=[]
-const replayOK=(q,v)=>[q.target,...(q.variants||[])].some(a=>a.toLowerCase()===v?.toLowerCase())
+const replayOK=(q,v)=>q.skill?engine.routeCorrect(q,v):[q.target,...(q.variants||[])].some(a=>a.toLowerCase()===v?.toLowerCase())
 actions.fix=()=>{
  redo=last.log.filter(l=>!l.ok[last.i])
  actions.revise()
 }
 actions.revise=()=>{
  if(!redo.length){
+  if(last.quest?.path){pathResult(last,true);return}
   panel.innerHTML=title('Повтор закончен','Все ошибки исправлены')+(last.solo?btn('again','Реванш','primary'):'<p>Следующее повторение появится завтра в разделе «Ошибки».</p>')+btn('home','В зал')
   return
  }
  const q=redo[0].question
  panel.innerHTML='<small>Осталось · '+redo.length+'</small>'+exerciseHeading(q)+(q.audio?'<audio controls src="../audio/'+encodeURIComponent(q.audio)+'.mp3"></audio>':'')+
- answers(q,'redo')+btn('home','В зал')
+ answers(q,'redo')+btn('home',last.quest?.path?'К занятиям':'В зал')
  if(q.type==='b')tiles(q,v=>actions.redo(-1,v))
 }
 actions.redo=(j,input)=>{
  const item=redo.shift(),value=j===-1?input:item.question.choices[j],ok=replayOK(item.question,value)
  if(!ok)redo.push(item)
  const flags=item.ok.slice();flags[last.i]=ok
- panel.innerHTML=explanation({...item,mine:value,ok:flags})+btn('revise','Дальше','primary')+btn('home','В зал')
+ panel.innerHTML=explanation({...item,mine:value,ok:flags})+btn('revise','Дальше','primary')+btn('home',last.quest?.path?'К занятиям':'В зал')
 }
 actions.study=async(after='')=>{
  stop();code='';hash('');resetBoard();under.innerHTML=''

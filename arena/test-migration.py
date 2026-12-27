@@ -8,7 +8,7 @@ with sync_playwright() as pw:
  errors=[]
  p.on('pageerror',lambda e: errors.append(str(e)))
  p.route('**/v41.mjs',lambda r:r.fulfill(status=200,content_type='text/javascript',body=old))
- p.goto('http://127.0.0.1:8039/arena/#campaign')
+ p.goto('http://127.0.0.1:8039/arena/#classic')
  p.wait_for_selector('#trail')
  p.click('[data-act=march]')
  p.wait_for_selector('.answers button')

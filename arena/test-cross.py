@@ -30,7 +30,7 @@ with sync_playwright() as pw:
   p.set_default_timeout(21000)
   p.on('pageerror',lambda e:errors.append(str(e)))
   p.on('dialog',lambda dialog:dialog.accept())
-  p.goto(urls[index]+'?v=44',wait_until='domcontentloaded')
+  p.goto(urls[index]+'?v=45',wait_until='domcontentloaded')
   p.wait_for_selector('#nickname')
   p.evaluate("""i=>{
    localStorage.fullCoursePoint=JSON.stringify({lesson:i?32:17,block:3})

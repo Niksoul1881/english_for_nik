@@ -51,7 +51,7 @@ async function loadSolo(route){
  $('#brand').innerHTML='<b>Без рейтинга</b>'
  panel.innerHTML='<p>Готовим тренировку…</p>'
  try{
-  engine=await import('./opponent.mjs?v=44')
+  engine=await import('./opponent.mjs?v=45')
   recordKey='arenaSolo1.'+(await credential).slice(0,20)
  }catch{
   if(n===serial)panel.innerHTML=title('Тренировка','Не удалось загрузить задания')+btn('reload','Повторить','primary')
@@ -95,14 +95,14 @@ function remember(){
  saveSolo()
 }
 const canSave=()=>window.isSecureContext&&'serviceWorker' in navigator&&'caches' in window
-const cacheKey='solo-v44-'+new URL('./',location.href).pathname
+const cacheKey='solo-v45-'+new URL('./',location.href).pathname
 async function missing(cache,files){
  const result=[]
  for(const path of files)if(!await cache.match(path))result.push(path)
  return result
 }
 actions.download=async()=>{
- const stage=$('#trail')?engine.mission(current):null
+ const stage=$('#trail,#route-board')?engine.mission(current):null
  if(!stage)remember()
  const info=$('#offlineInfo'),chosen=stage?.level??(prefs.mode==='phonetics'?1:prefs.level),place=stage?.place??prefs.place
  info.textContent='Сохраняю арену и записи урока '+chosen+'…'
@@ -110,11 +110,11 @@ actions.download=async()=>{
   await navigator.serviceWorker.register('./offline.js',{scope:'./'})
   await navigator.serviceWorker.ready
   const cache=await caches.open(cacheKey)
-  const core=['./','court.css?v=44','court.mjs?v=44','opponent.mjs?v=44',
+  const core=['./','court.css?v=45','court.mjs?v=45','opponent.mjs?v=45',
    ...['arena.css','citadel.css?v=42','combat.mjs?v=42','keep.mjs?v=42','steel.mjs?v=42','hill.png','armour.png','stone.png','merge.mjs','three.mjs','yard.png'].map(x=>'../duel/ui/'+x)]
   if($('.film'))core.push('../duel/ui/film.mjs?v=42','../duel/ui/motions/timing.mjs?v=42',...['rest','defend','win','loss','bow0','bow1',...['blue','red'].flatMap(side=>Array.from({length:14},(_,j)=>side+j))].map(x=>'../duel/ui/motions/'+x+'.webp?v=42'))
   if(place)core.push('place-'+place+'.png')
-  const files=await missing(cache,core.slice(1).concat(engine.clips(chosen)))
+  const files=await missing(cache,core.slice(1).concat($('#route-board')?engine.routeClips(chosen):engine.clips(chosen)))
   await cache.addAll([new Request(new URL('./',location.href),{cache:'reload'}),...files])
   info.textContent='Сохранено · '+places[place]+' и звук урока '+chosen+'. Добавь эту страницу в закладки. Текстовые режимы работают без сети для всех уроков.'
  }catch{info.textContent='Сохранить не удалось. Проверь интернет, свободное место и доступ к хранилищу браузера.'}
@@ -150,8 +150,9 @@ function rematch(){
  window.scrollTo(0,0)
  return refresh()
 }
-if(location.hash==='#campaign'||(!navigator.onLine&&!location.hash))campaign()
+if(location.hash==='#classic')campaign()
+else if(location.hash==='#campaign'||(!navigator.onLine&&!location.hash))routeHome()
 else if(location.hash==='#solo')soloSetup()
 else boot().catch(err=>{
- if(!['#solo','#campaign'].includes(location.hash))panel.innerHTML=soloEntry()+title('Связь с ареной',err.message)+btn('reload','Повторить','primary')
+ if(!['#solo','#campaign','#classic'].includes(location.hash))panel.innerHTML=soloEntry()+title('Связь с ареной',err.message)+btn('reload','Повторить','primary')
 })

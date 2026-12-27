@@ -8,7 +8,10 @@ function exchangeResult(s){
  const [a,b]=s.answers.map(v=>v.ok)
  const solo=!!s.cpu
  const win=solo?(a?0:1):a===b?2:a?0:1
- const damage=win===2?0:Math.min(s.hp[1-win],a===b?10:20)
+ // In a ten-question course fight everyone plays through the final turn.
+ const courseCost=s.training?(a?10:(s.quest.step%6===5?24:16)):0
+ const payable=s.training&&s.seq<10?Math.max(0,s.hp[1-win]-1):s.hp[1-win]
+ const damage=win===2?0:Math.min(payable,courseCost||(a===b?10:20))
  const from=footing(s).range,round=s.history.length
  const actor=win===2?round%2:win
  const previous=s.history.at(-1)?.beat

@@ -11,7 +11,7 @@ with sync_playwright() as w:
   errors=[];calls=[]
   p.on('pageerror',lambda e:errors.append(str(e)))
   p.route('**/api/arena',lambda r:(calls.append(r.request.url),r.abort()))
-  p.goto(url+'?v=44#solo',wait_until='domcontentloaded')
+  p.goto(url+'?v=45#solo',wait_until='domcontentloaded')
   p.wait_for_selector('#rivals button')
   assert p.locator('#rivals button').count()==4
   assert p.locator('#mode option').count()==6 and p.locator('#place option').count()==8
@@ -75,7 +75,7 @@ with sync_playwright() as w:
   assert not calls and not errors,(calls,errors)
   print('PASS CPU only, full battle, corrections, replay, local record, lesson 70 audio, no API',url,i,flush=True)
   if i:
-   p.goto(url+'?v=44',wait_until='domcontentloaded')
+   p.goto(url+'?v=45',wait_until='domcontentloaded')
    p.click('[data-act=solo]')
    p.wait_for_selector('#rivals')
    print('PASS API down -> CPU',flush=True)

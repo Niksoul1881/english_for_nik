@@ -10,7 +10,7 @@ with sync_playwright() as pw:
   errors=[]
   p.on('pageerror',lambda e:errors.append(str(e)))
   p.set_default_timeout(30000)
-  p.goto(base+'?v=44#campaign',wait_until='domcontentloaded',timeout=40000)
+  p.goto(base+'?v=45#classic',wait_until='domcontentloaded',timeout=40000)
   p.wait_for_selector('#trail')
   p.wait_for_selector('.keep.film' if cpu else 'canvas.keep:not(.film)')
   def click(action):p.locator('[data-act="'+action+'"]').click()

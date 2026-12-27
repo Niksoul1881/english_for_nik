@@ -6,7 +6,7 @@ with sync_playwright() as pw:
  errors=[]
  p.on('pageerror',lambda e: errors.append(str(e)))
  p.set_default_timeout(20000)
- p.goto('http://127.0.0.1:8039/arena/#campaign')
+ p.goto('http://127.0.0.1:8039/arena/#classic')
  p.wait_for_selector('#trail')
  p.click('[data-mode=grammar]');p.uncheck('#flow');p.click('[data-act=march]')
  p.wait_for_selector('.answers button')

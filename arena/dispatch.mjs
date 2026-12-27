@@ -1,4 +1,20 @@
 async function dispatch(db,digest,p,now){
+ // Solo best marks only. This table never affects competitive rewards.
+ if(p.op==='courseProgress'){
+  const changes=p.changes||[]
+  check(Array.isArray(changes)&&changes.length<=50&&changes.every(x=>Array.isArray(x)&&x.length===2&&Number.isInteger(x[0])&&x[0]>=0&&x[0]<2100&&Number.isInteger(x[1])&&x[1]>=0&&x[1]<=10))
+  for(let turn=0;turn<6;turn++){
+   const row=await get(db,'SELECT scores,rev FROM arena_path WHERE digest=?',digest)
+   const scores=row?JSON.parse(row.scores):{}
+   let changed=false
+   for(const [step,hits] of changes)if(hits>(scores[step]??-1)){scores[step]=hits;changed=true}
+   if(!changed)return {scores}
+   const data=JSON.stringify(scores)
+   if(row?await run(db,'UPDATE arena_path SET scores=?,rev=rev+1 WHERE digest=? AND rev=?',data,digest,row.rev):
+      await run(db,'INSERT OR IGNORE INTO arena_path VALUES (?,?,1)',digest,data))return {scores}
+  }
+  check(false,'Повтори синхронизацию.',409)
+ }
  const me=await identity(db,digest,p,now)
  if(!me){check(['me','register'].includes(p.op),'Войди на арену',401);return {me:null}}
  if(['me','register'].includes(p.op))return {me}

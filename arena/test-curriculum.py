@@ -15,7 +15,7 @@ with sync_playwright() as pw:
   errors=[]
   p.on('pageerror',lambda e: errors.append(str(e)))
   p.route('**/v43-lesson.mjs',lambda r:r.fulfill(status=200,content_type='text/javascript',body=old))
-  p.goto(base+'arena/?v=44#campaign',wait_until='domcontentloaded')
+  p.goto(base+'arena/?v=45#classic',wait_until='domcontentloaded')
   p.click('[data-mode=build]');p.uncheck('#flow');p.click('[data-act=march]')
   p.wait_for_selector('#tokens')
   assert 'по буквам' in p.inner_text('.instruction')

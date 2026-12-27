@@ -13,6 +13,11 @@ export async function call(n,op,x={},status=200){
  return data
 }
 assert.equal((await call(1,'me')).me,null)
+assert.deepEqual((await call(1,'courseProgress',{changes:[[0,8],[2099,10]]})).scores,{0:8,2099:10})
+assert.deepEqual((await call(2,'courseProgress')).scores,{})
+assert.deepEqual((await call(1,'courseProgress',{changes:[[0,4],[12,0]]})).scores,{0:8,12:0,2099:10})
+await call(1,'courseProgress',{changes:[[3000,10]]},400)
+await call(1,'courseProgress',{changes:[[0,11]]},400)
 for(const n of [1,2,3,4]){
  const {me}=await call(n,'register',{nick:'Тест'+n,crest:n})
  assert(!me.digest&&me.nick==='Тест'+n)

@@ -48,7 +48,20 @@ function assembly(n){
  for(let j=0;j<choices.length&&accepted(item,choices.join(' '));j++)choices.push(choices.shift())
  return item
 }
+function writtenForm(s,dictation=false){
+ let v=norm(s).replace(/ё/g,'е').replace(/[«»“”"]/g,'').trim()
+ if(dictation)v=v.replace(/\bim\b/g,'i am').replace(/\bi'm\b/g,'i am').replace(/\b(we|you|they)'re\b/g,'$1 are')
+  .replace(/\b(can't|cannot)\b/g,'can not').replace(/\bwon't\b/g,'will not')
+  .replace(/\b(does|do|did|is|was|were|are|has|have|had|could|would|should)n'?t\b/g,'$1 not')
+  .replace(/[.,!?;:]/g,' ').replace(/'/g,'')
+ else v=v.replace(/(\d),(\d)/g,'$1.$2').replace(/[,;:!?](?=\s|$)/g,' ')
+ return v.replace(/\s+/g,' ').trim()
+}
 function accepted(q,answer){
+ if(q.type==='input'){
+  const value=writtenForm(answer,q.dictation)
+  return [q.target,...q.variants].some(x=>value?writtenForm(x,q.dictation)===value:String(x).trim()===String(answer).trim()&&String(answer).trim()!=='')
+ }
  if(q.symbols)return answer===q.target
  if(norm(q.target)===norm(answer))return true
  if(q.type!=='b')return false

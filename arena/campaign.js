@@ -1,6 +1,6 @@
 let book={},current=1,journeyKey='',autoTimer,pathOptions={},suspended=null
 const pad=v=>String(v).padStart(2,'0')
-const campaignEntry=()=>'<button class="ai-entry journey" data-act="campaign">'+shield(1)+'<span><b>Соло · Прохождение</b><span>70 боёв · опыт и доспехи</span></span><i>›</i></button>'
+const campaignEntry=()=>'<button class="ai-entry journey" data-act="route">'+shield(1)+'<span><b>Английский · Прохождение</b><span>70 уроков · 350 занятий · 2 100 боёв</span></span><i>›</i></button>'
 function writeJourney(){
  try{localStorage.setItem(journeyKey,JSON.stringify({book,options:pathOptions,suspended}))}
  catch{say('Браузер не сохранил поход. Проверь доступ к хранилищу.')}
@@ -36,7 +36,7 @@ function ladder(r){
  '<progress max="'+(r.next||r.xp)+'" value="'+r.xp+'"></progress><p>'+esc(name)+(r.next?' · ещё '+(r.next-r.xp)+' XP':'')+'</p></div>'
 }
 async function campaign(j){
- if(!await loadSolo('campaign'))return
+ if(!await loadSolo('classic'))return
  journeyKey='arenaQuest1.'+recordKey.split('.').at(-1)
  let saved={}
  try{saved=JSON.parse(localStorage.getItem(journeyKey))||{}}catch{}
@@ -124,7 +124,8 @@ actions.advance=()=>march(current+1)
 actions.suspend=()=>campaign()
 actions.textInstead=()=>{
  if(!solo?.quest||!last.q?.audio)return
- engine.silentQuestion(solo)
+ if(solo.quest.path)engine.replaceSound(solo)
+ else engine.silentQuestion(solo)
  scene='';solo.stamp=''
  return refresh()
 }

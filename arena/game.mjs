@@ -37,6 +37,11 @@ function question(type,lvl,seen=[],fixed=null,recent=[]){
 function startGame(s,now){
  footing(s)
  s.seq++;s.phase='live';s.answers=[null,null];s.start=now+(s.seq===1?3500:2200)
+ if(s.training){
+  const q=s.training[s.seq-1]
+  s.qs=[q,q];s.end=s.start+30000
+  return
+ }
  const type=s.deck?.[s.seq-1]||({grammar:'g',sound:'s',words:s.seq%2?'w':'r',phonetics:'f',build:'b'})[s.mode]||(['w','r','w','g','r','w','g','b','r','b'][s.seq-1])
  const ranked=s.mode==='rank',low=Math.min(...s.levels)
  const next=(l,i)=>question(type,l,s.history.map(h=>h.qs[i].key),null,s.recent?.[i]||[])
@@ -57,7 +62,7 @@ function settle(s,now){
  s.history.push({beat,qs:s.qs,answers:s.answers,win,damage,hp:[...s.hp],combo:[...s.combo]})
  s.phase='break';s.until=now+15500;s.ready=[false,false]
  if(damage&&s.hp[lost]===0){
-  if(!(s.cpu&&lost===1)&&!s.saved[lost]&&s.history.some(h=>!h.answers[lost].ok)){
+  if(!s.training&&!(s.cpu&&lost===1)&&!s.saved[lost]&&s.history.some(h=>!h.answers[lost].ok)){
    s.rescue=lost;s.saved[lost]=true
   }else endGame(s,win)
  }else if(s.seq===10)endGame(s,s.hp[0]===s.hp[1]?2:s.hp[0]>s.hp[1]?0:1)
@@ -67,8 +72,8 @@ function viewGame(s,i,now){
  if(s.phase==='live'||s.phase==='save'){
   v.sent=!!s.answers[i]
   if(now>=s.start&&!v.sent&&(s.phase==='live'||s.rescue===i)){
-   const {type,prompt,choices,audio,instruction,context,symbols,letters}=s.qs[i]
-   v.q=s.phase==='save'?{prompt:s.qs[i].retry,type:'text'}:{type,prompt,choices,audio,instruction,context,symbols,letters}
+   const {type,prompt,choices,audio,instruction,context,symbols,letters,skill,source,reason,wide}=s.qs[i]
+   v.q=s.phase==='save'?{prompt:s.qs[i].retry,type:'text'}:{type,prompt,choices,audio,instruction,context,symbols,letters,skill,source,reason,wide}
   }
  }
  if(['break','done'].includes(s.phase)){
@@ -97,7 +102,7 @@ function turn(s,i,p,now,write=false){
   if(p.op==='answer'&&s.seq===p.seq&&p.phase===s.phase&&now>=s.start&&now<s.end&&!s.answers[i]&&(!save||s.rescue===i)){
    const q=s.qs[i]
    check(typeof p.value==='string'&&p.value.length<=240,'Нужен короткий ответ')
-   const valid=q.type==='b'?JSON.stringify(p.value.split(' ').sort())===JSON.stringify(q.choices.slice().sort()):q.choices.includes(p.value)
+   const valid=q.type==='input'?!!s.training:q.type==='b'?JSON.stringify(p.value.split(' ').sort())===JSON.stringify(q.choices.slice().sort()):q.choices.includes(p.value)
    check(save||valid,'Вариант недоступен')
    const ok=save?norm(p.value)===norm(q.word):accepted(q,p.value)
    s.answers[i]={ok,value:save?'':p.value,ms:now-s.start}
