@@ -1,9 +1,9 @@
-const types={casual:'Дружеский',rank:'Рейтинговый',grammar:'Грамматика',words:'Словарь',sound:'На слух',build:'Собрать фразу',phonetics:'Фонетика'}
+const types={casual:'Дружеский',rank:'Рейтинговый',grammar:'Грамматика',words:'Слова',sound:'На слух',build:'Собери предложение',phonetics:'Фонетика'}
 const modeText={
  casual:['Смешанный','Разные задания','Переводи слова, вставляй пропуски и собирай фразы.'],
  words:['Слова','EN ↔ RU','Выбирай перевод с английского на русский и обратно.'],
  grammar:['Грамматика','I ___ Alex','Заполни пропуск. После каждого ответа увидишь разбор правила.'],
- build:['Предложения','Собрать фразу','Прочитай перевод и поставь английские слова в нужном порядке.'],
+ build:['Собери предложение','Порядок слов','Прочитай перевод и поставь английские слова в нужном порядке.'],
  sound:['На слух','Слово → перевод','Прослушай запись и выбери перевод. Можно включить её повторно.'],
  phonetics:['Фонетика','Различить звуки','Сравни похожие по звучанию слова из первого урока.'],
  rank:['Рейтинг','±16 RP','Одинаковые вопросы на общем уровне. Рейтинг меняется после трёх и более ходов.']
@@ -62,7 +62,7 @@ function stop(){
  clearTimeout(timer);sound?.pause();serial++;scene='';last=null
 }
 function resetBoard(){
- delete arena.dataset.fallen;delete arena.dataset.ending;arena.dataset.pose='idle'
+ animated='';delete arena.dataset.technique;delete arena.dataset.fallen;delete arena.dataset.ending;arena.dataset.pose='idle'
  arena.querySelectorAll('.hit-number').forEach(x=>x.remove())
  document.body.classList.remove('live')
  $('#brand').textContent=''
@@ -122,7 +122,7 @@ async function hall(){
  $('#mode').onchange=()=>{
   const m=$('#mode').value
   if(m==='phonetics')$('#explain').textContent='Различай близкие звуки по записям урока 1. В этом режиме нет бонуса за скорость.'
-  else if(m==='build')$('#explain').textContent='Собери английское предложение по русскому переводу. На ход — 20 секунд.'
+  else if(m==='build')$('#explain').textContent='Собери английское предложение по русскому переводу. На ход — 32 секунды.'
   else describe()
  }
  describe()
@@ -143,7 +143,7 @@ async function hall(){
  inviteStrip(open.filter(a=>a.b===me.id&&a.phase==='wait').map(a=>({...a,nick:h.board.find(k=>k.id===a.a)?.nick||'Соперник'})))
  under.innerHTML='<div class="scene-select">'+btn('land:-1','‹')+'<div><small id="placeNum"></small><b id="placeName"></b></div>'+btn('land:1','›')+'</div>'+
  (open.length?'<div class="tray"><small>Незаконченные бои</small>'+open.map(a=>btn('open:'+a.code,types[a.mode]+' · '+(h.board.find(p=>p.id===(a.a===me.id?a.b:a.a))?.nick||'Ожидание'))).join('')+'</div>':'')+
- '<div class="tray"><small>Как победить</small><p>У каждого 100 HP. Один верный ответ против ошибки снимает 20 HP. Если оба правы, преимущество от секунды даёт 5 HP урона. Равный темп — блок. Через 10 обменов побеждает игрок с большим запасом здоровья.</p></div>'
+ '<div class="tray"><small>Как победить</small><p>У каждого 100 HP. Ошибка раскрывает защиту. Если оба правы, решают приёмы и дистанция. Оба ошиблись — урона нет. Скорость ответа не даёт бонуса. Через 10 обменов побеждает игрок с большим запасом здоровья.</p></div>'
  $('#place').onchange()
  $('#banner').textContent='Выбор арены'
 }

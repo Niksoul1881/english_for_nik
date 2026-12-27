@@ -7,7 +7,7 @@ with sync_playwright() as pl:
   p=b.new_page(viewport=dict(width=w,height=880))
   errors=[]
   p.on('pageerror',lambda e:errors.append(str(e)))
-  p.goto((base if 'live' in sys.argv else 'http://127.0.0.1:8039/arena/')+'?v=41#campaign',wait_until='domcontentloaded')
+  p.goto((base if 'live' in sys.argv else 'http://127.0.0.1:8039/arena/')+'?v=42#campaign',wait_until='domcontentloaded')
   p.wait_for_selector('#quest-mode',state='attached')
   p.wait_for_selector('.keep')
   p.wait_for_timeout(450)
@@ -20,7 +20,7 @@ with sync_playwright() as pl:
    assert p.locator('#quest-mode').input_value()==mode
   for i,kind in enumerate(['attack','counter','yield']):
    r=p.evaluate("""async kind=>{
-    const a=document.querySelector('.arena'),{exchange}=await import('../duel/ui/combat.mjs?v=41')
+    const a=document.querySelector('.arena'),{exchange}=await import('../duel/ui/combat.mjs?v=42')
     a.dispatchEvent(new CustomEvent('rival',{detail:0}))
     a.dispatchEvent(new CustomEvent('kit',{detail:[6,5]}))
     if(kind==='yield'){

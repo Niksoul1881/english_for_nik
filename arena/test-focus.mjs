@@ -11,14 +11,14 @@ for(let level=1;level<=70;level++)for(const [mode,types] of Object.entries(modes
   assert(types.includes(q.type))
   assert(!seen.has(q.key));seen.add(q.key)
   if(q.type==='b')assert(![q.target,...q.variants].map(x=>x.toLowerCase()).includes(q.choices.join(' ').toLowerCase()))
-  s.cpu.value=q.target;s.cpu.move=''
+  s.cpu.value=q.target;s.cpu.move='thrust'
   const v=playSolo(s,{op:'answer',seq:s.seq,phase:'live',value:q.target},s.start+50)
   turns++
-  assert.equal(v.hp[1],100-10*s.seq)
+  assert.deepEqual(v.hp,[100,100]);assert.equal(v.log.at(-1).beat.reason,'bind')
   if(s.phase==='break')playSolo(s,{op:'next',seq:s.seq},s.start+1000)
  }
- assert.equal(s.outcome,0)
+ assert.equal(s.outcome,2)
  assert.equal(s.seq,10)
  assert.equal(s.rescue,undefined)
 }
-console.log('PASS 70 lessons x 4 dedicated formats,',turns,'exchanges and zero-HP finishes')
+console.log('PASS 70 lessons x 4 dedicated formats,',turns,'exchanges and mirrored draw finishes')

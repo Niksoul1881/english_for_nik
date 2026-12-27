@@ -8,13 +8,13 @@ with sync_playwright() as pw:
  for cpu,base in enumerate(['https://niksoul1881.github.io/english_for_nik/arena/','https://polevoy-angliyskiy.vocalcress1.chatgpt.site/arena/']):
   if 'local' in sys.argv:base='http://127.0.0.1:8039/arena/'
   b=pw.chromium.launch(channel='msedge' if cpu else 'chrome',args=['--disable-webgl'] if cpu else ['--enable-unsafe-swiftshader'])
-  p=b.new_page(viewport=dict(width=360 if cpu else 1370,height=900))
+  p=b.new_page(viewport=dict(width=360 if cpu else 1440,height=900))
   errors=[]
   p.on('pageerror',lambda e:errors.append(str(e)))
-  p.set_default_timeout(21500)
-  p.goto(base+'?v=41#campaign',wait_until='domcontentloaded',timeout=40000)
+  p.set_default_timeout(30000)
+  p.goto(base+'?v=42#campaign',wait_until='domcontentloaded',timeout=40000)
   p.wait_for_selector('#trail')
-  if not cpu:p.wait_for_selector('.keep')
+  p.wait_for_selector('.keep.film' if cpu else 'canvas.keep:not(.film)')
   def click(action):p.locator('[data-act="'+action+'"]').click()
   p.click('[data-mode="words"]')
   p.uncheck('#flow')
@@ -23,7 +23,17 @@ with sync_playwright() as pw:
    p.wait_for_selector('.answers button')
    buttons=p.locator('.answers button')
    idx=buttons.all_inner_texts().index(target(p.inner_text('#panel h2')))
-   if not cpu and p.locator('#move').count():p.select_option('#move','press')
+   if not cpu:
+    p.locator('.stances').wait_for()
+    tell=p.inner_text('.fence strong')
+    tactic=next((x for prefix,x in [('Прячет','feint'),('Заводит','step'),('Опускает','riposte'),('Держит','press'),('Прижал','step')] if tell.startswith(prefix)),'thrust')
+    for tab in [0,1,2]:
+     p.locator('[data-row]').nth(tab).click()
+     option=p.locator('[data-art="'+tactic+'"]:enabled')
+     if option.count():
+      option.click()
+      break
+    if j<3:p.screenshot(path='../../course/guard'+str(j)+'.png')
    buttons.nth((idx+cpu)%4).click()
    p.wait_for_selector('[data-act=next],.spoils')
    if p.locator('.spoils').count():break

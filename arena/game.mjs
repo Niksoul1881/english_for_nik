@@ -43,40 +43,25 @@ function question(type,lvl,seen=[],fixed=null){
  return {key:'w'+n,type,prompt:type==='s'?'Что означает слово?':reverse?ru:word,target,choices:shuffled(choices),audio:type==='s'?audio:null,why:word+' — '+ru+'. '+eg,word,retry:'Напиши по-английски · '+ru}
 }
 function startGame(s,now){
- s.energy??=[0,0]
+ footing(s)
  s.seq++;s.phase='live';s.answers=[null,null];s.start=now+(s.seq===1?3500:2200)
  const type=s.deck?.[s.seq-1]||({grammar:'g',sound:'s',words:s.seq%2?'w':'r',phonetics:'f',build:'b'})[s.mode]||(['w','r','w','g','r','w','g','b','r','b'][s.seq-1])
  const ranked=s.mode==='rank',low=Math.min(...s.levels)
  const next=(l,i)=>question(type,l,s.history.map(h=>h.qs[i].key))
  const a=next(ranked?low:s.levels[0],0)
  s.qs=[a,ranked||s.levels[0]===s.levels[1]?a:next(s.levels[1],1)]
- s.end=s.start+(['s','f','b'].includes(type)?20000:type==='g'?16000:13500)
+ s.end=s.start+(['s','f','b'].includes(type)?32000:26000)
 }
 function endGame(s,winner){
  s.phase='done';s.outcome=winner
  s.delta=s.mode==='rank'&&winner!==2&&s.history.length>=3?(winner===0?16:-16):0
 }
 function settle(s,now){
- const [a,b]=s.answers
- const speed=!s.untimed&&a.ok&&b.ok&&!['sound','phonetics'].includes(s.mode)&&Math.abs(a.ms-b.ms)>=1000
- // Only the local, untimed CPU encounter uses pressure damage. Network rooms keep symmetric turns.
- const pressure=s.untimed&&!!s.cpu&&a.ok===b.ok
- const win=pressure?(a.ok?0:1):a.ok!==b.ok?(a.ok?0:1):speed?(a.ms<b.ms?0:1):2
- const lost=1-win
+ const {win,damage,beat}=exchangeResult(s),lost=1-win
  s.combo=s.combo.map((c,i)=>s.answers[i].ok?c+1:0)
- let damage=win===2?0:speed?5:pressure?10:20
- const moves=s.answers.map(a=>a.move||'')
- if(win!==2){
-  if(moves[win]==='press')damage+=5
-  if(moves[lost]==='guard'&&moves[win]!=='feint')damage=Math.max(0,damage-10)
-  if(moves[win]==='feint'&&moves[lost]==='guard')damage+=5
-  if(moves[win]==='riposte')damage+=moves[lost]==='press'?15:0
-  if(moves[lost]==='riposte')damage+=5
- }
- s.energy=s.energy.map((v,i)=>moves[i]?0:Math.min(2,v+Number(s.answers[i].ok)))
- if(damage)s.hp[lost]=Math.max(0,s.hp[lost]-damage)
- s.history.push({qs:s.qs,answers:s.answers,win,damage,hp:[...s.hp],combo:[...s.combo]})
- s.phase='break';s.until=now+8500;s.ready=[false,false]
+ if(damage)s.hp[1-win]-=damage
+ s.history.push({beat,qs:s.qs,answers:s.answers,win,damage,hp:[...s.hp],combo:[...s.combo]})
+ s.phase='break';s.until=now+15500;s.ready=[false,false]
  if(damage&&s.hp[lost]===0){
   if(!(s.cpu&&lost===1)&&!s.saved[lost]&&s.history.some(h=>!h.answers[lost].ok)){
    s.rescue=lost;s.saved[lost]=true
@@ -84,7 +69,7 @@ function settle(s,now){
  }else if(s.seq===10)endGame(s,s.hp[0]===s.hp[1]?2:s.hp[0]>s.hp[1]?0:1)
 }
 function viewGame(s,i,now){
- const v={...summary(s),i,seq:s.seq,hp:s.hp,combo:s.combo,energy:s.energy,now,start:s.start,end:s.end,until:s.until,ready:s.ready,rescue:s.rescue}
+ const v={...summary(s),i,seq:s.seq,hp:s.hp,combo:s.combo,field:footing(s),previous:s.history.at(-1)?.answers.map(x=>x.move),now,start:s.start,end:s.end,until:s.until,ready:s.ready,rescue:s.rescue}
  if(s.phase==='live'||s.phase==='save'){
   v.sent=!!s.answers[i]
   if(now>=s.start&&!v.sent&&(s.phase==='live'||s.rescue===i)){
@@ -94,7 +79,7 @@ function viewGame(s,i,now){
  }
  if(['break','done'].includes(s.phase)){
   v.outcome=s.outcome;v.delta=i?-s.delta:s.delta
-  v.log=s.history.map(h=>({win:h.win,damage:h.damage,moves:h.answers.map(x=>x.move||''),ms:h.answers.map(x=>x.ms),ok:h.answers.map(x=>x.ok),mine:h.answers[i].value,question:h.qs[i],saved:h.saved}))
+  v.log=s.history.map(h=>({beat:h.beat,win:h.win,damage:h.damage,moves:h.answers.map(x=>x.move||''),ms:h.answers.map(x=>x.ms),ok:h.answers.map(x=>x.ok),mine:h.answers[i].value,question:h.qs[i],saved:h.saved}))
  }
  return v
 }
@@ -121,7 +106,7 @@ function turn(s,i,p,now,write=false){
    const valid=q.type==='b'?JSON.stringify(p.value.split(' ').sort())===JSON.stringify(q.choices.slice().sort()):q.choices.includes(p.value)
    check(save||valid,'Вариант недоступен')
    const ok=save?norm(p.value)===norm(q.word):accepted(q,p.value)
-   const move=!save&&s.energy[i]===2&&['press','guard','feint','riposte'].includes(p.move)?p.move:''
+   const move=save?'':typeof p.move==='string'&&!forbidden(footing(s),i,p.move)?p.move:'thrust'
    s.answers[i]={ok,value:save?'':p.value,ms:now-s.start,move}
    write=true
   }

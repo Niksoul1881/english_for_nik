@@ -22,6 +22,14 @@ with sync_playwright() as w:
    p.wait_for_selector('.answers button')
    buttons=p.locator('.answers button')
    idx=buttons.all_inner_texts().index(target(p.inner_text('#panel h2')))
+   read=p.inner_text('.fence strong')
+   action=next((x for prefix,x in [('Прячет','feint'),('Заводит','step'),('Опускает','riposte'),('Держит','feint'),('Прижал','step')] if read.startswith(prefix)),'thrust')
+   for k in (0,1,2):
+    p.locator('[data-row]').nth(k).click()
+    option=p.locator('[data-art="'+action+'"]:enabled')
+    if option.count():
+     option.click()
+     break
    buttons.nth((idx+(0 if right else 1))%4).click()
   p.goto(base+'?v=39#campaign',wait_until='domcontentloaded')
   p.wait_for_selector('#trail')
@@ -47,8 +55,7 @@ with sync_playwright() as w:
   click('suspend')
   p.uncheck('#flow')
   click('march')
-  p.wait_for_selector('#move')
-  p.select_option('#move','press')
+  p.wait_for_selector('.stances')
   for j in range(8):
    reply()
    p.wait_for_selector('[data-act=next],.spoils')

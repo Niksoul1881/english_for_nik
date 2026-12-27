@@ -1,17 +1,23 @@
+"""Copy the reviewed game client to the existing Sites checkout without editing sources."""
 from pathlib import Path
 import shutil
-base=Path('../app')
-target=Path('../../deploy-field-english/dist/client')
-for name in ['index.html','school.js','sw.js','duel/index.html','duel/ui/main.mjs','duel/ui/combat.mjs','duel/ui/keep.mjs']:
- p=base/name
- t=p.read_text('utf8')
- if name=='index.html':t=t.replace('school.js?v=33','school.js?v=34')
- if name=='school.js':t=t.replace('./duel/?v=33','./arena/?v=34')
- if name=='sw.js':t=t.replace('field-combat-33','field-combat-34')
- if name=='duel/index.html':
-  t=t.replace('ui/main.mjs?v=33','ui/main.mjs?v=34')
-  if '../arena/' not in t:t=t.replace('<span>ПОЛЕВОЙ АНГЛИЙСКИЙ</span>','<a href="../arena/?v=34">Арена · с другом ↗</a>')
- if name=='duel/ui/main.mjs':t=t.replace('keep.mjs?v=33','keep.mjs?v=34').replace('combat.mjs?v=33','combat.mjs?v=34')
- if t!=p.read_text('utf8'):p.write_bytes(t.encode())
- shutil.copyfile(p,target/name)
-shutil.copytree(base/'arena',target/'arena',dirs_exist_ok=True)
+
+base = Path(__file__).resolve().parents[1] / 'app'
+target = base.parents[1] / 'deploy-field-english/dist/client'
+if not (target / 'index.html').is_file():
+    raise SystemExit('Missing Sites checkout')
+files = ['index.html', 'school.js', 'sw.js', 'duel/index.html']
+files.extend('duel/ui/' + name for name in (
+    'main.mjs', 'combat.mjs', 'keep.mjs', 'steel.mjs', 'film.mjs', 'citadel.css',
+    'armour.png', 'hill.png', 'stone.png', 'motions/timing.mjs',
+))
+files.extend(p.relative_to(base) for p in (base / 'duel/ui/motions').glob('*.webp'))
+files.extend(p.relative_to(base) for p in (base / 'arena').iterdir()
+             if p.suffix in {'.js', '.mjs', '.css', '.html', '.png', '.mp3'})
+for name in files:
+    source, dest = base / name, target / name
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(source, dest)
+    if source.read_bytes() != dest.read_bytes():
+        raise ValueError(f'Copy mismatch: {name}')
+print(f'Verified {len(files)} mirrored client files')

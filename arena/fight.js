@@ -16,11 +16,6 @@ function tiles(q,submit){
  redraw()
 }
 const answers=(q,action)=>q.type==='b'?'<div id="tokens"></div>':'<div class="answers">'+q.choices.map((x,j)=>btn(action+':'+j,x)).join('')+'</div>'
-const moves={press:'Натиск',guard:'Щит',feint:'Финт',riposte:'Контратака'}
-function tactics(s){
- if(s.energy[s.i]<2)return '<p>Инициатива　'+(s.energy[s.i]?'◆ ◇':'◇ ◇')+'　Два верных ответа откроют приём.</p>'
- return '<label>Приём · соперник видит после удара<select id="move"><option value="">Сберечь инициативу</option><option value="press">Натиск · +5 урона</option><option value="guard">Щит · защита на 10 HP</option><option value="feint">Финт · пробить щит и +5</option><option value="riposte">Контратака · +15 против натиска, риск 5</option></select></label>'
-}
 function clockLabel(s){
  const left=(s.phase==='break'?s.until:s.end)-s.now-(performance.now()-received)
  return Math.max(0,Math.ceil(left/1000))
@@ -44,6 +39,8 @@ function vitals(s){
 function explanation(l){
  const q=l.question,wrong=!l.ok[last.i]
  const fixed=q.type==='g'?q.prompt.replace('___',q.target):q.target
+ const actual=q.type==='g'?q.prompt.replace('___',l.mine):l.mine
+ const mark=actual?.split(' ').map((word,i)=>word===fixed.split(' ')[i]?esc(word):'<mark>'+esc(word)+'</mark>').join(' ')
  const why=wrong&&l.mine&&q.type==='g'?
   ({'is':'Форма is подходит для одного человека или предмета, например She is Lena — «Она Лена».',
     'are':'Форма are подходит к you, we, they — «ты или вы», «мы», «они».',
@@ -51,8 +48,9 @@ function explanation(l){
     'a':'Артикль a ставят перед согласным звуком, например a student — «студент».',
     'an':'Артикль an ставят перед гласным звуком, например an engineer — «инженер».'})[l.mine]:''
  return '<div class="result"><small>'+(wrong?'Где ошибка':'Верно')+'</small>'+
- (wrong?'<p class="bad">'+esc(!l.mine?'Время вышло':q.type==='g'?q.prompt.replace('___',l.mine):'Твой выбор — '+l.mine)+'</p>':'')+
- '<strong>'+esc(fixed)+'</strong><p>'+esc(q.why)+'</p>'+(why?'<p>'+esc(why)+'</p>':'')+
+ (wrong?'<p class="bad">'+(!l.mine?'Время вышло':'Твой ответ · '+mark)+'</p>':'')+
+ (wrong?'<span>Как правильно · </span>':'')+'<strong>'+esc(fixed)+'</strong><p>'+esc(q.why)+'</p>'+(why?'<p>'+esc(why)+'</p>':'')+
+ (wrong&&q.type==='b'&&l.mine?'<p>Проверь слово № '+(1+l.mine.split(' ').findIndex((w,j)=>w!==fixed.split(' ')[j]))+'. Сравни порядок слов с образцом.</p>':'')+
  (q.audio?'<audio controls preload="none" src="../audio/'+encodeURIComponent(q.audio)+'.mp3"></audio>':'')+'</div>'
 }
 async function fight(s,n){
@@ -69,24 +67,32 @@ async function fight(s,n){
  $('#brand').innerHTML=phase==='done'?'': '<b id="clock"></b>'
  $('h1').textContent=s.quest?'Бой '+pad(s.quest.level)+' · '+modeText[s.mode][0]:s.solo?soloModes[s.mode]:types[s.mode]
  $('#banner').textContent=places[s.place]
- under.innerHTML=phase==='done'?'':(s.solo?'<small>Компьютер · '+esc(s.players[enemy].nick)+' · Урок '+s.levels[0]+'</small>':'')+btn('giveup','Сдаться')
- if(s.quest&&phase!=='done')under.innerHTML=btn('suspend','‹ Сохранить и выйти')+btn('giveup','Сдаться')
+ under.innerHTML=phase==='done'?'':(s.solo?'<small>'+esc(engine.rivals[s.tier].rank)+' · '+esc(s.players[enemy].nick)+' · Урок '+s.levels[0]+'</small>':'')+btn('giveup','Сдаться')
+ if(s.quest&&phase!=='done')under.innerHTML='<small>'+esc(engine.rivals[s.tier].rank)+'</small> '+btn('suspend','‹ Сохранить и выйти')+btn('giveup','Сдаться')
+ if(phase==='live'&&s.q)under.insertAdjacentHTML('beforeend',fieldGuide())
  const l=s.log?.at(-1)
  const ko=phase==='done'&&s.outcome!==2&&s.hp[1-s.outcome]===0
  const key=code+':'+seq
  const decider=ko&&animated===key
- if(l&&(animated!==key||decider)){
-  animated=decider?key+':end':key
+ if(decider&&l){
+  animated=key+':end'
+  panel.innerHTML=title('Последний шанс исчерпан','Потеря равновесия')
+  arena.dataset.fallen=s.outcome===i?'enemy':'player'
+  arena.dataset.ending='knockout'
+  arena.dispatchEvent(new CustomEvent('victor',{detail:s.outcome===i}))
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)await new Promise(r=>setTimeout(r,1610))
+  if(n!==serial)return 0
+ }else if(l&&animated!==key){
+  animated=key
   const won=ko?s.outcome===i:l.win===i,draw=!ko&&l.damage===0
-  panel.innerHTML=title('Обмен '+seq,draw?'Клинки скрестились':won?'Твой удар':'Удар соперника')
-  if(!decider)vitals({...s,hp:s.hp.map((x,j)=>l.win===1-j?Math.min(100,x+l.damage):x)})
-  else vitals(s)
-  const tech=draw?'guard':l.moves[l.win]||(['','','feint','riposte','press'][s.combo[l.win]%5])
+  panel.innerHTML=title('Обмен '+seq,draw?(l.beat?.contact==='shield'?'Удар в щит':l.beat?.contact==='miss'?'Разрыв дистанции':'Клинки скрестились'):won?'Твой удар':'Удар соперника')
+  vitals({...s,hp:s.hp.map((x,j)=>l.win===1-j?Math.min(100,x+l.damage):x)})
+  const tech=l.beat?.art||(draw?'guard':l.moves[l.win])
   const combo=draw?0:s.combo[l.win]
   const heavy=ko||!draw&&(tech==='press'||combo>=3&&combo%3===0)
   const kind=draw?'block':won?'attack':l.ok[i]||ko?'hit':'counter'
-  if(ko)panel.innerHTML=title(decider?'Последний шанс исчерпан':'Решающий удар',won?'Пробиваешь защиту':'Удар соперника')
-  await exchange(arena,{round:seq,tech,kind,damage:decider?0:l.damage,heavy,lethal:ko,decider},()=>{
+  if(ko)panel.innerHTML=title('Решающий удар',won?'Пробиваешь защиту':'Удар соперника')
+  await exchange(arena,{beat:l.beat&&{...l.beat,blue:l.beat.actor===i},stagger:s.rescue!=null&&!ko,round:seq,tech,kind,damage:l.damage,heavy,lethal:ko},()=>{
    if(n!==serial)return
    vitals(s)
    if(localStorage.arenaBuzz==='on'&&!draw)try{navigator.vibrate?.(won?18:[28,28,45])}catch{}
@@ -96,7 +102,8 @@ async function fight(s,n){
  vitals(s)
  if(phase==='done'){
   const draw=s.outcome===2,won=s.outcome===i
-  if(!draw){
+  if(draw)stance({range:2,draw:true,choices:['step','step']})
+  if(!draw&&!arena.dataset.fallen){
    arena.dataset.fallen=won?'enemy':'player'
    arena.dataset.ending=ko?'knockout':'yield'
    arena.dispatchEvent(new CustomEvent('victor',{detail:won}))
@@ -118,13 +125,13 @@ async function fight(s,n){
    (s.quest?rewards(s):(s.cup?btn('cupView:'+s.cup,'В турнир','primary'):btn('again','Реванш','primary'))+
    (s.solo?btn('solo','Сменить соперника'):(s.log.length?btn('ghost','Бой с призраком'):'')+btn('study','Повтор ошибок')+btn('home','В зал')))+
    loss+(mistakes.length?btn('fix','Исправить ошибки этого боя','primary'):'')+
-   '<h3>Разбор по ходам</h3>'+s.log.map((x,j)=>'<details'+(s.solo&&j===s.log.length-1?' open':'')+'><summary>'+(j+1)+'　'+esc(x.question.prompt)+'　'+(x.ok[i]?'✓':'×')+'</summary>'+explanation(x)+(s.solo?rivalResult(s,x):btn('flag:'+j,'Вопрос неправильный'))+'</details>').join('')
+   accountBeat(l,i)+'<h3>Разбор по ходам</h3>'+s.log.map((x,j)=>'<details'+(s.solo&&j===s.log.length-1?' open':'')+'><summary>'+(j+1)+'　'+esc(x.question.prompt)+'　'+(x.ok[i]?'✓':'×')+'</summary>'+accountBeat(x,i)+explanation(x)+(s.solo?rivalResult(s,x):btn('flag:'+j,'Вопрос неправильный'))+'</details>').join('')
   return 0
  }
  if(phase==='break'){
   panel.innerHTML=title(!l.damage?'Без урона':l.win===i?'Соперник −'+l.damage+' HP':'Ты −'+l.damage+' HP',s.rescue!=null?'Последний шанс':l.ok[i]?'Верно':'Разбор')+
    (s.rescue!=null?'<p>Сейчас '+(s.rescue===i?'тебе':'сопернику')+' нужно напечатать слово, чтобы остаться в бою.</p>':'')+
-   (l.moves.some(Boolean)?'<p>Ты · '+(moves[l.moves[i]]||'обычный ход')+'<br>Соперник · '+(moves[l.moves[enemy]]||'обычный ход')+'</p>':'')+
+   accountBeat(l,i)+
    (s.solo?explanation(l)+rivalResult(s,l)+btn('next','Дальше','primary'):
     (s.ready[i]?'<p>Ждём соперника…</p>':btn('next','Дальше','primary'))+explanation(l)+btn('flag:'+(seq-1),'Вопрос неправильный'))
   autoNext(s,n,l)
@@ -146,7 +153,7 @@ async function fight(s,n){
  (q.type==='text'?'<form id="rescue"><input id="typed" required maxlength="120" spellcheck="false" autocomplete="off" autocorrect="off" placeholder="Ответ по-английски"><button class="primary">Отбить удар</button></form>':
  answers(q,'pick'))
  if(q.type==='b')tiles(q,send)
- if(q.type!=='text')panel.insertAdjacentHTML('beforeend',tactics(s))
+ if(q.type!=='text'&&s.field){panel.insertAdjacentHTML('afterbegin',tactics(s));chooseArt(s)}
  if(q.audio){sound=new Audio('../audio/'+encodeURIComponent(q.audio)+'.mp3');sound.play().catch(()=>{})}
  if(s.quest&&q.audio)panel.insertAdjacentHTML('beforeend',btn('textInstead','Без звука · показать слово'))
  if($('#rescue'))$('#rescue').onsubmit=e=>{e.preventDefault();send($('#typed').value)}
@@ -157,9 +164,9 @@ async function send(value){
  if(posting||!last?.q)return
  const seqAtSend=last.seq
  posting=true
- panel.querySelectorAll('button').forEach(b=>b.disabled=true)
+ panel.querySelectorAll('button:enabled').forEach(b=>{b.dataset.pending=1;b.disabled=true})
  try{await refresh('answer',{seq:last.seq,phase:last.phase,value,move:$('#move')?.value})}
- finally{posting=false;if(last?.q&&last.seq===seqAtSend)panel.querySelectorAll('button').forEach(b=>b.disabled=false)}
+ finally{posting=false;if(last?.q&&last.seq===seqAtSend)panel.querySelectorAll('button[data-pending]').forEach(b=>{delete b.dataset.pending;b.disabled=false})}
 }
 actions.listen=()=>sound.play()
 actions.pick=j=>send(last.q.choices[j])

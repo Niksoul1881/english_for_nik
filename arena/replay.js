@@ -55,7 +55,7 @@ actions.ghost=()=>{
  const s=last
  stop();code='';hash('');resetBoard();under.innerHTML=''
  $('h1').textContent='Призрак'
- ghost={log:s.log,i:s.i,hp:[100,100],players:s.players,combo:[0,0],index:0,source:s.cup?null:s.code}
+ ghost={history:[],field:footing({}),log:s.log,i:s.i,hp:[100,100],players:s.players,combo:[0,0],index:0,source:s.cup?null:s.code}
  backdrop(s.place);suit(s.players[s.i].kit,s.players[1-s.i].kit,s.players[s.i].marks,s.players[1-s.i].marks)
  arena.dispatchEvent(new CustomEvent('livery',{detail:[s.players[s.i].crest,s.players[1-s.i].crest]}))
  ghostTurn()
@@ -76,26 +76,32 @@ function ghostTurn(){
  panel.innerHTML=title('Без рейтинга · ход '+(g.index+1),q.prompt)+
  (q.audio?'<audio controls autoplay src="../audio/'+encodeURIComponent(q.audio)+'.mp3"></audio>':'')+
  answers(q,'echo')+'<p>У тебя исходное задание. У записи сохранены точность и время соперника.</p>'+btn('home','Закончить')
+ panel.insertAdjacentHTML('afterbegin',tactics(g));chooseArt(g)
  if(q.type==='b')tiles(q,v=>actions.echo(-2,v))
  g.at=performance.now()
- timer=setTimeout(()=>actions.echo(-1),['s','b','f'].includes(q.type)?20000:q.type==='g'?16000:13500)
+ timer=setTimeout(()=>actions.echo(-1),['s','b','f'].includes(q.type)?32000:26000)
 }
 actions.recapEnd=async()=>{await hall();actions.recap()}
 actions.echo=async(j,v)=>{
  const g=ghost,i=g.i,b=1-i,h=g.log[g.index],q=h.question
  if(g.sealed)return
  g.sealed=true;clearTimeout(timer)
- const mine=j===-2?v:q.choices[j],ok=replayOK(q,mine),other=h.ok[b],diff=performance.now()-g.at-h.ms[b]
- const speed=ok&&other&&Math.abs(diff)>=1000&&!q.audio
- const win=ok!==other?(ok?i:b):speed?(diff<0?i:b):2
- const damage=win===2?0:speed?5:20
+ const mine=j===-2?v:q.choices[j],ok=replayOK(q,mine),other=h.ok[b]
+ const recorded=h.moves[b]||'thrust'
+ const rip=forbidden(g.field,b,recorded)?'thrust':recorded
+ g.answers=[]
+ g.answers[i]={ok,move:$('#move').value}
+ g.answers[b]={ok:other,move:rip}
+ const {win,damage,beat}=exchangeResult(g)
+ g.history.push({beat})
+ g.previous=g.answers.map(v=>v.move)
  if(damage)g.hp[1-win]=Math.max(0,g.hp[1-win]-damage)
  g.index++;g.combo[i]=ok?g.combo[i]+1:0
  const n=serial
  panel.innerHTML=title('Запись · '+(h.ms[b]/1000).toFixed(1)+' с',other?'Соперник ответил верно':'Соперник ошибся')
- await exchange(arena,{round:g.index,kind:win===2?'block':win===i?'attack':'counter',damage},()=>vitals({...g,seq:g.index}))
+ await exchange(arena,{round:g.index,beat:{...beat,blue:beat.actor===i},lethal:g.hp.includes(0),tech:beat.art,kind:win===2?'block':win===i?'attack':'counter',damage},()=>vitals({...g,seq:g.index}))
  if(n!==serial)return
- panel.innerHTML+='<p>'+esc(mine||'Время вышло')+' · '+(ok?'верно':'нужно '+esc(q.target))+'</p><p>'+esc(q.why)+'</p>'+btn('ghostNext','Дальше','primary')
+ panel.innerHTML+=accountBeat({beat,moves:g.previous,win,damage},i)+'<p>'+esc(mine||'Время вышло')+' · '+(ok?'верно':'нужно '+esc(q.target))+'</p><p>'+esc(q.why)+'</p>'+btn('ghostNext','Дальше','primary')
 }
 actions.ghostNext=ghostTurn
 actions.returnFight=async()=>openRoom((await api('again',{code:ghost.source})).goto)

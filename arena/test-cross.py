@@ -4,6 +4,7 @@ from playwright.sync_api import sync_playwright
 import json, sys, time
 local='http://127.0.0.1:8039/arena/'
 live='live' in sys.argv
+motion='motion' in sys.argv
 urls=['https://niksoul1881.github.io/english_for_nik/arena/','https://polevoy-angliyskiy.vocalcress1.chatgpt.site/arena/'] if live else [local,local]
 slug=str(time.time_ns())[-9:]
 words=json.loads(Path('../app/units/1.json').read_text('utf8'))['phrases']
@@ -29,13 +30,13 @@ with sync_playwright() as pw:
  pages=[]
  original=[]
  for index,channel in enumerate(('chrome','msedge')):
-  b=pw.chromium.launch(channel=channel,args=['--disable-webgl'])
+  b=pw.chromium.launch(channel=channel,args=['--enable-unsafe-swiftshader'] if motion else ['--disable-webgl'])
   browsers.append(b)
-  p=b.new_page(viewport=dict(width=1220 if not index else 375,height=825),has_touch=bool(index),reduced_motion='reduce')
+  p=b.new_page(viewport=dict(width=1220 if not index else 360,height=825),has_touch=bool(index),reduced_motion='no-preference' if motion else 'reduce')
   p.set_default_timeout(21000)
   p.on('pageerror',lambda e:errors.append(str(e)))
   p.on('dialog',lambda dialog:dialog.accept())
-  p.goto(urls[index]+'?v=39',wait_until='domcontentloaded')
+  p.goto(urls[index]+'?v=42',wait_until='domcontentloaded')
   p.wait_for_selector('#nickname')
   p.evaluate("""i=>{
    localStorage.fullCoursePoint=JSON.stringify({lesson:i?32:17,block:3})
@@ -66,17 +67,46 @@ with sync_playwright() as pw:
  for n in range(1,7):
   if n==2:c.reload(wait_until='domcontentloaded')
   for p in pages:p.wait_for_selector('.answers button',timeout=30000)
+  for p in pages:assert p.locator('.stances').count()==1
   q=a.inner_text('#panel h2')
   assert q==c.inner_text('#panel h2')
   if n==1:first=q
   value=correct(q)
   wrong=next(x for x in c.locator('.answers button').all_inner_texts() if x!=value)
+  if n==1:
+   def replay(route):
+    req=route.request.post_data_json
+    if req.get('op')!='answer':
+     route.continue_()
+     return
+    first=route.fetch().json()
+    assert first['sent'] and 'intent' not in first and 'log' not in first
+    duplicate=route.fetch().json()
+    assert first['hp']==duplicate['hp']==[100,100]
+    assert duplicate['seq']==1
+    route.abort('connectionreset')
+   a.route('**/api/arena',replay)
   exact(a,value)
+  if n==1:
+   a.wait_for_selector('#toast')
+   a.unroute('**/api/arena',replay)
+   a.wait_for_function("document.querySelector('#panel').innerText.includes('Ответ принят')")
+   assert not c.locator('.result').count()
+   print('PASS duplicate answer and dropped response, no leak',flush=True)
   assert not c.locator('.result').count()
   exact(c,wrong)
   if n==6:break
   for p in pages:p.wait_for_selector('[data-act=next]')
+  if motion:
+   for player in pages:
+    assert player.locator('canvas.keep:not(.film)').count()==1
+    assert player.get_attribute('.arena','data-surface')=='plate'
+    assert float(player.get_attribute('.arena','data-offset'))<.045
+   if n==1:print('PASS mirrored WebGL impacts',flush=True)
   assert value in c.inner_text('.result strong')
+  assert a.inner_text('#enemy-value')==c.inner_text('#player-value')==str(100-n*20)+' / 100'
+  assert a.inner_text('#player-value')==c.inner_text('#enemy-value')=='100 / 100'
+  assert 'врагу' in a.inner_text('.dispatch') and 'тебе' in c.inner_text('.dispatch')
   if n==1 and not live:
    press(c,'flag:0')
    c.wait_for_selector('#toast')
