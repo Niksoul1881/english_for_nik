@@ -79,8 +79,8 @@ const types={casual:'Дружеский',rank:'Рейтинговый',grammar:'
 const modeText={
  casual:['Смешанный','Разные задания','Переводи слова, вставляй пропуски и собирай фразы.'],
  words:['Слова','EN ↔ RU','Выбирай перевод с английского на русский и обратно.'],
- grammar:['Грамматика','I ___ Alex','Заполни пропуск. После каждого ответа увидишь разбор правила.'],
- build:['Собери предложение','Порядок слов','Прочитай перевод и поставь английские слова в нужном порядке.'],
+ grammar:['Грамматика','По теме урока','В первом уроке вставляй буквы, со второго — слова. После ответа увидишь разбор.'],
+ build:['Собери предложение','Порядок слов','В первом уроке собирай слова из букв, со второго — фразы по переводу.'],
  sound:['На слух','Слово → перевод','Прослушай запись и выбери перевод. Можно включить её повторно.'],
  phonetics:['Фонетика','Различить звуки','Сравни похожие по звучанию слова из первого урока.'],
  rank:['Рейтинг','±16 RP','Одинаковые вопросы на общем уровне. Рейтинг меняется после трёх и более ходов.']
@@ -110,7 +110,13 @@ function modeCards(select,locked=false){
    b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
    b.disabled=locked
   }
-  wrap.querySelector('.mode-note').textContent=locked?'Уже идёт бой. Новый формат можно выбрать после него.':modeText[mode][2]
+  const quest=select.id==='quest-mode'
+  const reading=quest&&current===1
+  if(reading){
+   wrap.querySelector('[data-mode=grammar] span').innerHTML='Вставь букву<small>Чтение</small>'
+   wrap.querySelector('[data-mode=build] span').innerHTML='Собери слово<small>Из букв</small>'
+  }
+  wrap.querySelector('.mode-note').textContent=quest?engine.topicPractice(current,mode,recentlyShown(current)):modeText[mode][2]
  }
  wrap.onclick=e=>{
   const b=e.target.closest('button[data-mode]')
@@ -282,6 +288,7 @@ async function refresh(op='view',args={}){
   if(n!==serial)return
   if(s.goto)return openRoom(s.goto)
   last=s
+  if(s.solo)rememberExercise(s)
   if(s.quest)checkpoint(s)
   if(s.phase==='wait'||s.phase==='closed')wait=waiting(s)
   else wait=await fight(s,n)
@@ -369,7 +376,7 @@ function tiles(q,submit){
  const pool=$('#tokens'),order=[]
  const redraw=()=>{
   const word=(idx,selected)=>'<button data-idx="'+idx+'" type="button" class="'+(selected?'chosen':'')+'">'+esc(q.choices[idx])+'</button>'
-  pool.innerHTML='<div class="arrange">'+(order.map(n=>word(n,true)).join('')||'Нажимай слова по порядку')+'</div><div class="loose">'+q.choices.map((_,n)=>order.includes(n)?'':word(n,false)).join('')+'</div><button class="primary" '+(order.length===q.choices.length?'':'disabled')+'>Ответить</button>'
+  pool.innerHTML='<div class="arrange">'+(order.map(n=>word(n,true)).join('')||(q.letters?'Нажимай буквы по порядку':'Нажимай слова по порядку'))+'</div><div class="loose">'+q.choices.map((_,n)=>order.includes(n)?'':word(n,false)).join('')+'</div><button class="primary" '+(order.length===q.choices.length?'':'disabled')+'>Ответить</button>'
  }
  pool.onclick=e=>{
   const b=e.target.closest('button')
@@ -385,7 +392,7 @@ const signCaption={'@':'собака','.':'точка','-':'дефис','_':'п�
 const symbolText=x=>Object.hasOwn(signCaption,x)?x+' ('+signCaption[x]+')':x
 function exerciseHeading(q){
  const instruction=q.instruction||({g:'Вставь пропущенное слово',w:'Выбери перевод',r:'Выбери слово на английском',text:'Последний шанс · напиши ответ',s:'Послушай запись',b:'Собери предложение по переводу',f:'Сравни звуки на слух'})[q.type]||'Выбери ответ'
- const label=q.audio?'На слух':({g:'Грамматика',b:'Порядок слов',f:'Произношение',text:'Повторение'})[q.type]||'Словарь'
+ const label=q.letters?'Звуки и чтение':q.audio?'На слух':({g:'Грамматика',b:'Порядок слов',f:'Произношение',text:'Повторение'})[q.type]||'Словарь'
  return '<div class="exercise"><small>'+esc(label)+'</small>'+
   (!q.audio?'<p class="instruction">'+esc(instruction)+'</p>':'')+
   '<h2'+(q.prompt.length<22?' class="short"':'')+'>'+esc(q.prompt)+'</h2>'+
@@ -424,12 +431,15 @@ function explanation(l,i=last.i){
  let answer=q.pair||fixed
  let detail=q.pair?q.note:q.why
  let example=q.example
- if(q.type==='g'||q.type==='b'){
-  const split=q.why.match(/^(.+?[.!?])\s+(.+)$/)
+ if(q.letters){
+  answer=q.pair;detail=q.note
+ }else if(q.type==='g'||q.type==='b'){
+  const split=q.note?null:q.why.match(/^(.+?[.!?])\s+(.+)$/)
+  if(q.note){detail=q.note;example=q.type==='b'?q.prompt:q.example}
   if(split){example=split[1];detail=split[2]}
   if(!wrong&&q.type==='b'&&l.mine)answer=l.mine
  }
- if(wrong&&l.mine&&q.type==='b'){
+ if(wrong&&l.mine&&q.type==='b'&&!q.letters){
   const parts=fixed.split(' '),j=l.mine.split(' ').findIndex((w,n)=>w!==parts[n])
   if(j>=0)detail='На месте № '+(j+1)+' в образце стоит «'+parts[j]+'». '+detail
  }
@@ -460,7 +470,7 @@ async function fight(s,n){
  suit(s.players[i].kit,s.players[enemy].kit,s.players[i].marks,s.players[enemy].marks)
  arena.dispatchEvent(new CustomEvent('livery',{detail:[s.players[i].crest,s.players[enemy].crest]}))
  $('#brand').innerHTML=phase==='done'?'': '<b id="clock"></b>'
- $('h1').textContent=s.quest?'Бой '+pad(s.quest.level)+' · '+modeText[s.mode][0]:s.solo?soloModes[s.mode]:types[s.mode]
+ $('h1').textContent=s.quest?'Бой '+pad(s.quest.level)+' · '+s.quest.topic:s.solo?soloModes[s.mode]:types[s.mode]
  $('#banner').textContent=places[s.place]
  under.innerHTML=phase==='done'?'':(s.solo?'<small>'+esc(engine.rivals[s.tier].rank)+' · '+esc(s.players[enemy].nick)+' · Урок '+s.levels[0]+'</small>':'')+btn('giveup','Сдаться')
  if(s.quest&&phase!=='done')under.innerHTML='<small>'+esc(engine.rivals[s.tier].rank)+'</small> '+btn('suspend','‹ Сохранить и выйти')+btn('giveup','Сдаться')
@@ -813,9 +823,8 @@ async function campaign(j){
  const prev=start>1&&!pending,next=start+5<=r.front&&!pending
  panel.innerHTML='<div class="chapter"><small>Глава '+pad(q.chapter+1)+' из 14</small><span>★ '+r.stars+' / 210</span></div>'+
  '<div id="trail">'+nodes+'</div>'+
- '<small>'+(q.boss?'Бой с командиром':'Поединок')+' · Урок '+pad(current)+'</small><h2>'+esc(q.topic)+'</h2>'+
+ '<small>Урок '+pad(current)+' из 70 · '+q.band+'</small><h2>'+esc(q.topic)+'</h2><p class="plot">'+esc(q.goal)+'.</p>'+
  '<div class="challenger">'+shield(bot.crest===me?.crest?4:bot.crest)+'<div><b>'+bot.rank+' '+bot.nick+'</b><span>'+places[q.place]+' · '+(q.boss?'командир':'до 10 ходов')+'</span></div></div>'+
- '<p class="plot">'+esc(q.story)+'</p>'+
  '<label>Формат<select id="quest-mode">'+opts({casual:'Смешанный',words:'Слова',grammar:'Грамматика',build:'Предложения',sound:'На слух'})+'</select></label>'+
  btn('march',heading,'primary')+
  (pending?btn('giveUpJourney','Сдаться и вернуться на карту'):'')+
@@ -862,13 +871,16 @@ async function march(level=current){
  code='npc-'+serial
  if(suspended){
   solo=suspended;solo.code=code
-  if(solo.phase==='live')engine.refreshWord(solo)
+  if(solo.phase==='live'){
+   solo.recent=[recentlyShown(level)]
+   engine.refreshWord(solo)
+  }
   solo.start=performance.now()+500;solo.end=Infinity;solo.until=Infinity
   if(!audio&&solo.deck)solo.deck=engine.itinerary(level,false,mode)
   if(solo.phase==='live'&&solo.qs[0].audio&&!audio)engine.silentQuestion(solo)
  }else{
   const player={nick:me?.nick||'Ты',crest:me?.crest||0,kit:Math.max(equipped,r.kit),marks:Math.floor(r.wins/5)}
-  solo=engine.soloGame({code,level,player,tier:q.tier,place:q.place,mode,campaign:true,audio},performance.now())
+  solo=engine.soloGame({code,level,recent:recentlyShown(level),player,tier:q.tier,place:q.place,mode,campaign:true,audio},performance.now())
  }
  window.scrollTo(0,0)
  return refresh()
@@ -938,7 +950,7 @@ function soloSettings(){
  $('#tip').textContent=({
   casual:'Переводи слова, заполняй пропуски и собирай предложения.',
   words:'Переводи слова урока с английского на русский и обратно.',
-  grammar:'Вставляй пропущенные слова. Правила из пройденных тем до выбранного урока.',
+  grammar:'Вставляй пропущенные слова. Слова и конструкции выбранного урока. В уроке 01 вставляй буквы.',
   build:'По переводу собери английскую фразу из слов.',
   sound:'Слушай слово и выбирай перевод. Запись можно повторить.',
   phonetics:'Различай близкие звуки на слух. Здесь используются записи первого урока.'
@@ -954,7 +966,7 @@ async function loadSolo(route){
  $('#brand').innerHTML='<b>Без рейтинга</b>'
  panel.innerHTML='<p>Готовим тренировку…</p>'
  try{
-  engine=await import('./opponent.mjs?v=43')
+  engine=await import('./opponent.mjs?v=44')
   recordKey='arenaSolo1.'+(await credential).slice(0,20)
  }catch{
   if(n===serial)panel.innerHTML=title('Тренировка','Не удалось загрузить задания')+btn('reload','Повторить','primary')
@@ -998,7 +1010,7 @@ function remember(){
  saveSolo()
 }
 const canSave=()=>window.isSecureContext&&'serviceWorker' in navigator&&'caches' in window
-const cacheKey='solo-v43-'+new URL('./',location.href).pathname
+const cacheKey='solo-v44-'+new URL('./',location.href).pathname
 async function missing(cache,files){
  const result=[]
  for(const path of files)if(!await cache.match(path))result.push(path)
@@ -1013,7 +1025,7 @@ actions.download=async()=>{
   await navigator.serviceWorker.register('./offline.js',{scope:'./'})
   await navigator.serviceWorker.ready
   const cache=await caches.open(cacheKey)
-  const core=['./','court.css?v=43','court.mjs?v=43','opponent.mjs?v=43',
+  const core=['./','court.css?v=44','court.mjs?v=44','opponent.mjs?v=44',
    ...['arena.css','citadel.css?v=42','combat.mjs?v=42','keep.mjs?v=42','steel.mjs?v=42','hill.png','armour.png','stone.png','merge.mjs','three.mjs','yard.png'].map(x=>'../duel/ui/'+x)]
   if($('.film'))core.push('../duel/ui/film.mjs?v=42','../duel/ui/motions/timing.mjs?v=42',...['rest','defend','win','loss','bow0','bow1',...['blue','red'].flatMap(side=>Array.from({length:14},(_,j)=>side+j))].map(x=>'../duel/ui/motions/'+x+'.webp?v=42'))
   if(place)core.push('place-'+place+'.png')
@@ -1031,11 +1043,25 @@ actions.beginSolo=async()=>{
  }
  return rematch()
 }
+// A small per-profile list of surfaced IDs; no answers or account data.
+function recentlyShown(level){
+ try{
+  const ids=JSON.parse(localStorage.getItem('lessonDraw.'+recordKey+'.'+level))
+  if(Array.isArray(ids))return ids.filter(k=>typeof k==='string').slice(-60)
+ }catch{}
+ return []
+}
+function rememberExercise(s){
+ if(s.phase!=='live'||!s.q)return
+ const level=s.levels[0],key=solo.qs[0].key
+ const list=recentlyShown(level).filter(k=>k!==key)
+ try{localStorage.setItem('lessonDraw.'+recordKey+'.'+level,JSON.stringify([...list,key].slice(-60)))}catch{}
+}
 function rematch(){
  stop();resetBoard()
  code='npc-'+serial
  const player={nick:me?.nick||'Ты',crest:me?.crest||0,kit:equipped,marks:homeData?.marks||0}
- solo=engine.soloGame({...prefs,level:prefs.mode==='phonetics'?1:prefs.level,player,code},performance.now())
+ solo=engine.soloGame({...prefs,recent:recentlyShown(prefs.mode==='phonetics'?1:prefs.level),level:prefs.mode==='phonetics'?1:prefs.level,player,code},performance.now())
  window.scrollTo(0,0)
  return refresh()
 }
