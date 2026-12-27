@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 35-word-01.mp3 | chart. This chart shows orders. | Словарь |
-| 35-word-02.mp3 | graph. Look at the graph. | Словарь |
-| 35-word-03.mp3 | line. The line is blue. | Словарь |
-| 35-word-04.mp3 | bar. Each bar shows a day. | Словарь |
-| 35-word-05.mp3 | axis. Time is on the horizontal axis. | Словарь |
-| 35-word-06.mp3 | trend. What’s the trend? | Словарь |
-| 35-word-07.mp3 | rise. Prices can rise. | Словарь |
-| 35-word-08.mp3 | fall. Sales can fall. | Словарь |
-| 35-word-09.mp3 | grew. The team grew. | Словарь |
-| 35-word-10.mp3 | fell. The price fell. | Словарь |
-| 35-word-11.mp3 | rose. Sales rose. | Словарь |
-| 35-word-12.mp3 | drop. We saw a drop in orders. | Словарь |
-| 35-word-13.mp3 | stay. Will prices stay low? | Словарь |
-| 35-word-14.mp3 | stable. The rate is stable. | Словарь |
-| 35-word-15.mp3 | peak. When was the peak? | Словарь |
-| 35-word-16.mp3 | month. It was a good month. | Словарь |
-| 35-word-17.mp3 | reach. Can we reach our target? | Словарь |
+| 35-word-01.mp3 | chart | Словарь |
+| 35-word-02.mp3 | graph | Словарь |
+| 35-word-03.mp3 | line | Словарь |
+| 35-word-04.mp3 | bar | Словарь |
+| 35-word-05.mp3 | axis | Словарь |
+| 35-word-06.mp3 | trend | Словарь |
+| 35-word-07.mp3 | rise | Словарь |
+| 35-word-08.mp3 | fall | Словарь |
+| 35-word-09.mp3 | grew | Словарь |
+| 35-word-10.mp3 | fell | Словарь |
+| 35-word-11.mp3 | rose | Словарь |
+| 35-word-12.mp3 | drop | Словарь |
+| 35-word-13.mp3 | stay | Словарь |
+| 35-word-14.mp3 | stable | Словарь |
+| 35-word-15.mp3 | peak | Словарь |
+| 35-word-16.mp3 | month | Словарь |
+| 35-word-17.mp3 | reach | Словарь |
 | 35-example-01.mp3 | This graph shows daily orders. | Глава 1 |
 | 35-example-02.mp3 | The line shows orders from Monday to Friday. | Глава 1 |
 | 35-example-03.mp3 | Orders rose from ten to fifteen. | Глава 2 |
@@ -39,3 +39,27 @@
 | 35-model-02.mp3 | The price stayed stable all month. | Письмо и речь |
 | 35-model-03.mp3 | The peak was on Wednesday. We had twenty orders. | Письмо и речь |
 | 35-model-04.mp3 | Orders went up from ten to fifteen. They rose by five. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-35-01.mp3 | This chart shows orders. | Карточка · пример |
+| usage-35-02.mp3 | Look at the graph. | Карточка · пример |
+| usage-35-03.mp3 | The line is blue. | Карточка · пример |
+| usage-35-04.mp3 | Each bar shows a day. | Карточка · пример |
+| usage-35-05.mp3 | Time is on the horizontal axis. | Карточка · пример |
+| usage-35-06.mp3 | What’s the trend? | Карточка · пример |
+| usage-35-07.mp3 | Prices can rise. | Карточка · пример |
+| usage-35-08.mp3 | Sales can fall. | Карточка · пример |
+| usage-35-09.mp3 | The team grew. | Карточка · пример |
+| usage-35-10.mp3 | The price fell. | Карточка · пример |
+| usage-35-11.mp3 | Sales rose. | Карточка · пример |
+| usage-35-12.mp3 | We saw a drop in orders. | Карточка · пример |
+| usage-35-13.mp3 | Will prices stay low? | Карточка · пример |
+| usage-35-14.mp3 | The rate is stable. | Карточка · пример |
+| usage-35-15.mp3 | When was the peak? | Карточка · пример |
+| usage-35-16.mp3 | It was a good month. | Карточка · пример |
+| usage-35-17.mp3 | Can we reach our target? | Карточка · пример |
+| model-35.mp3 | Orders rose from ten to fifteen. | Разбор · образец |

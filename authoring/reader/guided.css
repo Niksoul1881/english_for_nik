@@ -1,0 +1,29 @@
+#school .language46{border-left:3px solid #e6ac39;margin:12px 0;padding:11px 15px;background:color-mix(in srgb,var(--ink) 4%,transparent);border-radius:0 12px 12px 0}
+#school .language46 b,#school .language46 span{display:block;overflow-wrap:anywhere}
+#school .language46 b{font-size:1.2em;line-height:1.3}
+#school .language46 span{margin-top:5px}
+#school .language46 audio{width:100%;max-width:380px;margin:12px 0 0;height:44px;display:block}
+#school .forms-grid46{display:grid;grid-template-columns:1fr 1.5fr auto;gap:12px 10px;align-items:center;padding:14px;background:color-mix(in srgb,var(--ink) 5%,transparent);border-radius:14px}
+#school .forms-grid46 span{font-size:.92em}
+#school .forms-grid46 strong{background:var(--accent);border-radius:9px;color:#142e29;text-align:center;padding:6px 9px}
+#school .level46,#school .answers46,#school .levelnav46,#school .checkrow46{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#school .levelnav46{justify-content:space-between}
+#school .level46{display:grid;grid-template-columns:repeat(4,1fr)}
+#school .level46 button,#school .answers46 button,#school .checkrow46 button{flex:1 1 100px;min-width:0;margin:0;padding:11px 6px}
+#school .answers46 button{font-size:18px}
+#school .recap46{display:grid;gap:6px;margin:14px 0}
+#school .recap46 button{margin:0;text-align:left;width:100%}
+#school .answer46:not(:empty){border-radius:14px;padding:14px;margin:15px 0;scroll-margin-block:110px}
+#school .good46{background:#e2f5e9;color:#134c36}
+#school .wrong46{background:#ffebe3;color:#8b2f19}
+#school .answer46 p{color:inherit}
+#school .answer46 button{color:var(--ink)}
+#school .answer46 button.go{color:#142e29}
+#school .answer46 details{color:var(--ink)}
+#school .apply46 textarea{display:block;width:100%;margin-bottom:10px}
+#school .explain46 p,#school .apply46 p{font-size:1.06em;line-height:1.65}
+#school .grammar-route{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+#school .source46{font-size:.92em}
+#school .source46 a{color:inherit}
+@media(min-width:850px){#school .level46{grid-template-columns:repeat(8,1fr)}#school .recap46{grid-template-columns:repeat(2,minmax(0,1fr))}#school .explain46,#school .apply46,#school .levelnav46{max-width:810px}}
+@media(max-width:400px){#school .level46 button{font-size:14px}#school .language46{padding-inline:10px}}

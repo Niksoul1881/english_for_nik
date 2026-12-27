@@ -55,3 +55,27 @@
 | 05-extra-6.mp3 | Fifty minutes. Not fifteen. | Слух · С6 |
 | 05-extra-7.mp3 | It’s one fifty. | Слух · С7 |
 | 05-extra-8.mp3 | What time is it? It’s three twenty. Three twenty? Yes. And the order? Fifteen pounds. Sorry, could you repeat that, please? Fifteen pounds. Fifty pounds? No, fifteen pounds. Fifteen? Yes, fifteen pounds. | Слух · С8 |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-05-01.mp3 | one file | Карточка · пример |
+| usage-05-02.mp3 | two orders | Карточка · пример |
+| usage-05-03.mp3 | three reports | Карточка · пример |
+| usage-05-04.mp3 | four files | Карточка · пример |
+| usage-05-05.mp3 | five orders | Карточка · пример |
+| usage-05-06.mp3 | ten minutes | Карточка · пример |
+| usage-05-07.mp3 | thirteen orders | Карточка · пример |
+| usage-05-08.mp3 | thirty orders | Карточка · пример |
+| usage-05-09.mp3 | fifteen minutes | Карточка · пример |
+| usage-05-10.mp3 | fifty minutes | Карточка · пример |
+| usage-05-11.mp3 | twenty files | Карточка · пример |
+| usage-05-12.mp3 | one minute | Карточка · пример |
+| usage-05-13.mp3 | one hour | Карточка · пример |
+| usage-05-14.mp3 | a clock | Карточка · пример |
+| usage-05-15.mp3 | the time | Карточка · пример |
+| usage-05-16.mp3 | one pound | Карточка · пример |
+| usage-05-17.mp3 | four o’clock | Карточка · пример |
+| model-05.mp3 | It’s two ten. | Разбор · образец |

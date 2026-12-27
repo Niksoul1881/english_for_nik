@@ -21,7 +21,7 @@
 | 03-word-15.mp3 | and | Слова урока |
 | 03-word-16.mp3 | do | Слова урока |
 | 03-word-17.mp3 | not | Слова урока |
-| 03-word-18-uk.mp3 | I don’t use a spreadsheet. | Слова урока |
+| 03-word-18-uk.mp3 | don’t | Слова урока |
 | 03-example-01.mp3 | I am a developer. | Теория |
 | 03-example-02.mp3 | I work. | Теория |
 | 03-example-03.mp3 | I study. | Теория |
@@ -49,3 +49,27 @@
 | 03-extra-6.mp3 | I study English. I work with orders. | Слух · С6 |
 | 03-extra-7.mp3 | I work with sales data. I study Python. | Слух · С7 |
 | 03-extra-8.mp3 | Hi. I’m Sam. I’m an analyst. I work with orders and reports. I use Python. And you? Hello, Sam. I’m Kim. I work with sales data. I use Excel. Python? I study Python. I don’t use Python. I use Excel. | Слух · С8 |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-03-01.mp3 | I work with data. | Карточка · пример |
+| usage-03-02.mp3 | I use a spreadsheet. | Карточка · пример |
+| usage-03-03.mp3 | I study Python. | Карточка · пример |
+| usage-03-04.mp3 | I work with a colleague. | Карточка · пример |
+| usage-03-05.mp3 | I use data. | Карточка · пример |
+| usage-03-06.mp3 | orders | Карточка · пример |
+| usage-03-07.mp3 | I work with reports. | Карточка · пример |
+| usage-03-08.mp3 | I work with a file. | Карточка · пример |
+| usage-03-09.mp3 | I work with a spreadsheet. | Карточка · пример |
+| usage-03-10.mp3 | I study code. | Карточка · пример |
+| usage-03-11.mp3 | I use Python. | Карточка · пример |
+| usage-03-12.mp3 | I study English. | Карточка · пример |
+| usage-03-13.mp3 | a tool | Карточка · пример |
+| usage-03-14.mp3 | I work with sales data. | Карточка · пример |
+| usage-03-15.mp3 | I do not use code. | Карточка · пример |
+| usage-03-16.mp3 | I do not study code. | Карточка · пример |
+| usage-03-17.mp3 | I don’t use spreadsheets. | Карточка · пример |
+| model-03.mp3 | I am an analyst. I work with data. | Разбор · образец |

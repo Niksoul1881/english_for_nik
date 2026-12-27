@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 55-word-01.mp3 | bug. I found a bug. | Словарь |
-| 55-word-02.mp3 | issue. Can you describe the issue? | Словарь |
-| 55-word-03.mp3 | error. There’s an error on the page. | Словарь |
-| 55-word-04.mp3 | step. Repeat the last step. | Словарь |
-| 55-word-05.mp3 | reproduce. Can you reproduce the problem? | Словарь |
-| 55-word-06.mp3 | expected. What’s the expected result? | Словарь |
-| 55-word-07.mp3 | actual. The actual price is different. | Словарь |
-| 55-word-08.mp3 | result. Check the result again. | Словарь |
-| 55-word-09.mp3 | screen. The screen is empty. | Словарь |
-| 55-word-10.mp3 | button. The button is blue. | Словарь |
-| 55-word-11.mp3 | click. Click the link. | Словарь |
-| 55-word-12.mp3 | open. Open the report. | Словарь |
-| 55-word-13.mp3 | save. Please save the changes. | Словарь |
-| 55-word-14.mp3 | crash. Did the app crash? | Словарь |
-| 55-word-15.mp3 | happen. When does it happen? | Словарь |
-| 55-word-16.mp3 | version. Which version do you use? | Словарь |
-| 55-word-17.mp3 | browser. Try another browser. | Словарь |
+| 55-word-01.mp3 | bug | Словарь |
+| 55-word-02.mp3 | issue | Словарь |
+| 55-word-03.mp3 | error | Словарь |
+| 55-word-04.mp3 | step | Словарь |
+| 55-word-05.mp3 | reproduce | Словарь |
+| 55-word-06.mp3 | expected | Словарь |
+| 55-word-07.mp3 | actual | Словарь |
+| 55-word-08.mp3 | result | Словарь |
+| 55-word-09.mp3 | screen | Словарь |
+| 55-word-10.mp3 | button | Словарь |
+| 55-word-11.mp3 | click | Словарь |
+| 55-word-12.mp3 | open | Словарь |
+| 55-word-13.mp3 | save | Словарь |
+| 55-word-14.mp3 | crash | Словарь |
+| 55-word-15.mp3 | happen | Словарь |
+| 55-word-16.mp3 | version | Словарь |
+| 55-word-17.mp3 | browser | Словарь |
 | 55-example-01.mp3 | The date filter resets when I reopen the report. | Глава 1 |
 | 55-example-02.mp3 | The selected date disappears after I save the report. | Глава 1 |
 | 55-example-03.mp3 | Select June and click Save. | Глава 2 |
@@ -39,3 +39,27 @@
 | 55-model-02.mp3 | I expect July. I see June instead. | Письмо и речь |
 | 55-model-03.mp3 | Open the report. Select the date. Click Save. | Письмо и речь |
 | 55-model-04.mp3 | I tried three times. The issue happened twice. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-55-01.mp3 | I found a bug. | Карточка · пример |
+| usage-55-02.mp3 | Can you describe the issue? | Карточка · пример |
+| usage-55-03.mp3 | There’s an error on the page. | Карточка · пример |
+| usage-55-04.mp3 | Repeat the last step. | Карточка · пример |
+| usage-55-05.mp3 | Can you reproduce the problem? | Карточка · пример |
+| usage-55-06.mp3 | What’s the expected result? | Карточка · пример |
+| usage-55-07.mp3 | The actual price is different. | Карточка · пример |
+| usage-55-08.mp3 | Check the result again. | Карточка · пример |
+| usage-55-09.mp3 | The screen is empty. | Карточка · пример |
+| usage-55-10.mp3 | The button is blue. | Карточка · пример |
+| usage-55-11.mp3 | Click the link. | Карточка · пример |
+| usage-55-12.mp3 | Open the report. | Карточка · пример |
+| usage-55-13.mp3 | Please save the changes. | Карточка · пример |
+| usage-55-14.mp3 | Did the app crash? | Карточка · пример |
+| usage-55-15.mp3 | When does it happen? | Карточка · пример |
+| usage-55-16.mp3 | Which version do you use? | Карточка · пример |
+| usage-55-17.mp3 | Try another browser. | Карточка · пример |
+| model-55.mp3 | The button should open the file, but nothing happens. | Разбор · образец |

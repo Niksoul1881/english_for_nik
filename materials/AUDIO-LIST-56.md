@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 56-word-01.mp3 | documentation. Check the documentation. | Словарь |
-| 56-word-02.mp3 | example. This example works. | Словарь |
-| 56-word-03.mp3 | parameter. The first parameter is required. | Словарь |
-| 56-word-04.mp3 | argument. Pass a second argument. | Словарь |
-| 56-word-05.mp3 | input. The input is a list. | Словарь |
-| 56-word-06.mp3 | output. What’s the output? | Словарь |
-| 56-word-07.mp3 | type. Check the type. | Словарь |
-| 56-word-08.mp3 | optional. The limit is optional. | Словарь |
-| 56-word-09.mp3 | default. The default is three. | Словарь |
-| 56-word-10.mp3 | value. Try a smaller value. | Словарь |
-| 56-word-11.mp3 | required. Is the name required? | Словарь |
-| 56-word-12.mp3 | return. What does the function return? | Словарь |
-| 56-word-13.mp3 | raise. This can raise an error. | Словарь |
-| 56-word-14.mp3 | error. I got an error. | Словарь |
-| 56-word-15.mp3 | invalid. The value is invalid. | Словарь |
-| 56-word-16.mp3 | format. Choose the file format. | Словарь |
-| 56-word-17.mp3 | path. Check the file path. | Словарь |
+| 56-word-01.mp3 | documentation | Словарь |
+| 56-word-02.mp3 | example | Словарь |
+| 56-word-03.mp3 | parameter | Словарь |
+| 56-word-04.mp3 | argument | Словарь |
+| 56-word-05.mp3 | input | Словарь |
+| 56-word-06.mp3 | output | Словарь |
+| 56-word-07.mp3 | type | Словарь |
+| 56-word-08.mp3 | optional | Словарь |
+| 56-word-09.mp3 | default | Словарь |
+| 56-word-10.mp3 | value | Словарь |
+| 56-word-11.mp3 | required | Словарь |
+| 56-word-12.mp3 | return | Словарь |
+| 56-word-13.mp3 | raise | Словарь |
+| 56-word-14.mp3 | error | Словарь |
+| 56-word-15.mp3 | invalid | Словарь |
+| 56-word-16.mp3 | format | Словарь |
+| 56-word-17.mp3 | path | Словарь |
 | 56-example-01.mp3 | The function returns the first rows. | Глава 1 |
 | 56-example-02.mp3 | It takes a list as input. | Глава 1 |
 | 56-example-03.mp3 | The second parameter is called limit. | Глава 2 |
@@ -39,3 +39,27 @@
 | 56-model-02.mp3 | The function returns an empty list when the limit is zero. | Письмо и речь |
 | 56-model-03.mp3 | The limit is negative, so the function raises an error. | Письмо и речь |
 | 56-model-04.mp3 | The first value is four and the second is seven. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-56-01.mp3 | Check the documentation. | Карточка · пример |
+| usage-56-02.mp3 | This example works. | Карточка · пример |
+| usage-56-03.mp3 | The first parameter is required. | Карточка · пример |
+| usage-56-04.mp3 | Pass a second argument. | Карточка · пример |
+| usage-56-05.mp3 | The input is a list. | Карточка · пример |
+| usage-56-06.mp3 | What’s the output? | Карточка · пример |
+| usage-56-07.mp3 | Check the type. | Карточка · пример |
+| usage-56-08.mp3 | The limit is optional. | Карточка · пример |
+| usage-56-09.mp3 | The default is three. | Карточка · пример |
+| usage-56-10.mp3 | Try a smaller value. | Карточка · пример |
+| usage-56-11.mp3 | Is the name required? | Карточка · пример |
+| usage-56-12.mp3 | What does the function return? | Карточка · пример |
+| usage-56-13.mp3 | This can raise an error. | Карточка · пример |
+| usage-56-14.mp3 | I got an error. | Карточка · пример |
+| usage-56-15.mp3 | The value is invalid. | Карточка · пример |
+| usage-56-16.mp3 | Choose the file format. | Карточка · пример |
+| usage-56-17.mp3 | Check the file path. | Карточка · пример |
+| model-56.mp3 | If the list is empty, the function returns zero. | Разбор · образец |

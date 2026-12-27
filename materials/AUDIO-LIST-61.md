@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 61-word-01.mp3 | role. What is your role? | Словарь |
-| 61-word-02.mp3 | background. My background is in retail. | Словарь |
-| 61-word-03.mp3 | experience. I have experience in sales. | Словарь |
-| 61-word-04.mp3 | analyst. We need an analyst. | Словарь |
-| 61-word-05.mp3 | retail. I work in retail. | Словарь |
-| 61-word-06.mp3 | focus. I focus on orders. | Словарь |
-| 61-word-07.mp3 | daily. I check sales daily. | Словарь |
-| 61-word-08.mp3 | task. This is my first task. | Словарь |
-| 61-word-09.mp3 | tool. Python is a useful tool. | Словарь |
-| 61-word-10.mp3 | skill. Writing is a skill. | Словарь |
-| 61-word-11.mp3 | strength. What is your main strength? | Словарь |
-| 61-word-12.mp3 | team. Our team is small. | Словарь |
-| 61-word-13.mp3 | support. I support the sales team. | Словарь |
-| 61-word-14.mp3 | explain. I explain the results. | Словарь |
-| 61-word-15.mp3 | improve. We improve our reports. | Словарь |
-| 61-word-16.mp3 | example. Here is one example. | Словарь |
-| 61-word-17.mp3 | position. Is the position still open? | Словарь |
+| 61-word-01.mp3 | role | Словарь |
+| 61-word-02.mp3 | background | Словарь |
+| 61-word-03.mp3 | experience | Словарь |
+| 61-word-04.mp3 | analyst | Словарь |
+| 61-word-05.mp3 | retail | Словарь |
+| 61-word-06.mp3 | focus | Словарь |
+| 61-word-07.mp3 | daily | Словарь |
+| 61-word-08.mp3 | task | Словарь |
+| 61-word-09.mp3 | tool | Словарь |
+| 61-word-10.mp3 | skill | Словарь |
+| 61-word-11.mp3 | strength | Словарь |
+| 61-word-12.mp3 | team | Словарь |
+| 61-word-13.mp3 | support | Словарь |
+| 61-word-14.mp3 | explain | Словарь |
+| 61-word-15.mp3 | improve | Словарь |
+| 61-word-16.mp3 | example | Словарь |
+| 61-word-17.mp3 | position | Словарь |
 | 61-example-01.mp3 | I’m an analyst. | Глава 1 |
 | 61-example-02.mp3 | I’m a data analyst. | Глава 1 |
 | 61-example-03.mp3 | I work as an analyst. | Глава 2 |
@@ -39,3 +39,27 @@
 | 61-model-02.mp3 | I support a small team. I’m learning Python. | Письмо и речь |
 | 61-model-03.mp3 | I’m an analyst in online retail. | Письмо и речь |
 | 61-model-04.mp3 | I compare reports. I help my team find errors. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-61-01.mp3 | What is your role? | Карточка · пример |
+| usage-61-02.mp3 | My background is in retail. | Карточка · пример |
+| usage-61-03.mp3 | I have experience in sales. | Карточка · пример |
+| usage-61-04.mp3 | We need an analyst. | Карточка · пример |
+| usage-61-05.mp3 | I work in retail. | Карточка · пример |
+| usage-61-06.mp3 | I focus on orders. | Карточка · пример |
+| usage-61-07.mp3 | I check sales daily. | Карточка · пример |
+| usage-61-08.mp3 | This is my first task. | Карточка · пример |
+| usage-61-09.mp3 | Python is a useful tool. | Карточка · пример |
+| usage-61-10.mp3 | Writing is a skill. | Карточка · пример |
+| usage-61-11.mp3 | What is your main strength? | Карточка · пример |
+| usage-61-12.mp3 | Our team is small. | Карточка · пример |
+| usage-61-13.mp3 | I support the sales team. | Карточка · пример |
+| usage-61-14.mp3 | I explain the results. | Карточка · пример |
+| usage-61-15.mp3 | We improve our reports. | Карточка · пример |
+| usage-61-16.mp3 | Here is one example. | Карточка · пример |
+| usage-61-17.mp3 | Is the position still open? | Карточка · пример |
+| model-61.mp3 | I am an analyst. I have worked in retail. | Разбор · образец |

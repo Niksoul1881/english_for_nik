@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 50-word-01.mp3 | video. This video is short. | Словарь |
-| 50-word-02.mp3 | main. What’s the main point? | Словарь |
-| 50-word-03.mp3 | idea. I understand the idea. | Словарь |
-| 50-word-04.mp3 | topic. What’s the topic? | Словарь |
-| 50-word-05.mp3 | speaker. The speaker is talking about sales. | Словарь |
-| 50-word-06.mp3 | first. Listen first. | Словарь |
-| 50-word-07.mp3 | next. What comes next? | Словарь |
-| 50-word-08.mp3 | final. Check the final number. | Словарь |
-| 50-word-09.mp3 | example. Here’s an example. | Словарь |
-| 50-word-10.mp3 | reason. Can you explain the reason? | Словарь |
-| 50-word-11.mp3 | problem. We found a problem. | Словарь |
-| 50-word-12.mp3 | solution. Is there a solution? | Словарь |
-| 50-word-13.mp3 | detail. I missed one detail. | Словарь |
-| 50-word-14.mp3 | subtitle. Read the first subtitle. | Словарь |
-| 50-word-15.mp3 | summary. Give me a short summary. | Словарь |
-| 50-word-16.mp3 | listen. Listen to the speaker. | Словарь |
-| 50-word-17.mp3 | watch. Watch the video again. | Словарь |
+| 50-word-01.mp3 | video | Словарь |
+| 50-word-02.mp3 | main | Словарь |
+| 50-word-03.mp3 | idea | Словарь |
+| 50-word-04.mp3 | topic | Словарь |
+| 50-word-05.mp3 | speaker | Словарь |
+| 50-word-06.mp3 | first | Словарь |
+| 50-word-07.mp3 | next | Словарь |
+| 50-word-08.mp3 | final | Словарь |
+| 50-word-09.mp3 | example | Словарь |
+| 50-word-10.mp3 | reason | Словарь |
+| 50-word-11.mp3 | problem | Словарь |
+| 50-word-12.mp3 | solution | Словарь |
+| 50-word-13.mp3 | detail | Словарь |
+| 50-word-14.mp3 | subtitle | Словарь |
+| 50-word-15.mp3 | summary | Словарь |
+| 50-word-16.mp3 | listen | Словарь |
+| 50-word-17.mp3 | watch | Словарь |
 | 50-example-01.mp3 | The topic is delivery. | Глава 1 |
 | 50-example-02.mp3 | The shop now offers faster delivery. | Глава 1 |
 | 50-example-03.mp3 | They moved the meeting. | Глава 2 |
@@ -47,3 +47,27 @@
 | 50-film-6.mp3 | She checked the weekend orders. There were twenty on Saturday and twenty on Sunday. That was the difference. The report was missing forty orders because the date filter was wrong. | Видео · сцена 6 |
 | 50-film-7.mp3 | The analyst changed the filter and ran the report again. This time both lists showed a hundred orders. Nobody needed to change the prices. The team decided to check the dates every Monday morning. | Видео · сцена 7 |
 | 50-film-8.mp3 | What can we learn from this story? When a number looks strange, start with a simple question. Are we looking at the same days? Check the report before you make a decision about the shop. | Видео · сцена 8 |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-50-01.mp3 | This video is short. | Карточка · пример |
+| usage-50-02.mp3 | What’s the main point? | Карточка · пример |
+| usage-50-03.mp3 | I understand the idea. | Карточка · пример |
+| usage-50-04.mp3 | What’s the topic? | Карточка · пример |
+| usage-50-05.mp3 | The speaker is talking about sales. | Карточка · пример |
+| usage-50-06.mp3 | Listen first. | Карточка · пример |
+| usage-50-07.mp3 | What comes next? | Карточка · пример |
+| usage-50-08.mp3 | Check the final number. | Карточка · пример |
+| usage-50-09.mp3 | Here’s an example. | Карточка · пример |
+| usage-50-10.mp3 | Can you explain the reason? | Карточка · пример |
+| usage-50-11.mp3 | We found a problem. | Карточка · пример |
+| usage-50-12.mp3 | Is there a solution? | Карточка · пример |
+| usage-50-13.mp3 | I missed one detail. | Карточка · пример |
+| usage-50-14.mp3 | Read the first subtitle. | Карточка · пример |
+| usage-50-15.mp3 | Give me a short summary. | Карточка · пример |
+| usage-50-16.mp3 | Listen to the speaker. | Карточка · пример |
+| usage-50-17.mp3 | Watch the video again. | Карточка · пример |
+| model-50.mp3 | Orders rose, but sales fell. | Разбор · образец |

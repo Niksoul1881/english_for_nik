@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 19-word-01.mp3 | absent. She is absent. | Словарь |
-| 19-word-02.mp3 | unwell. My child is unwell. | Словарь |
-| 19-word-03.mp3 | home. At home. | Словарь |
-| 19-word-04.mp3 | stay. Can I stay here? | Словарь |
-| 19-word-05.mp3 | better. She feels better. | Словарь |
-| 19-word-06.mp3 | back. She is back. | Словарь |
-| 19-word-07.mp3 | call. Can I call later? | Словарь |
-| 19-word-08.mp3 | message. A short message. | Словарь |
-| 19-word-09.mp3 | miss. She may miss class. | Словарь |
-| 19-word-10.mp3 | today. Not today. | Словарь |
-| 19-word-11.mp3 | tomorrow. Call tomorrow. | Словарь |
-| 19-word-12.mp3 | class. After class. | Словарь |
-| 19-word-13.mp3 | teacher. The class teacher. | Словарь |
-| 19-word-14.mp3 | let. Let me know. | Словарь |
-| 19-word-15.mp3 | know. I don’t know yet. | Словарь |
-| 19-word-16.mp3 | collect. Can I collect her? | Словарь |
-| 19-word-17.mp3 | early. An early start. | Словарь |
+| 19-word-01.mp3 | absent | Словарь |
+| 19-word-02.mp3 | unwell | Словарь |
+| 19-word-03.mp3 | home | Словарь |
+| 19-word-04.mp3 | stay | Словарь |
+| 19-word-05.mp3 | better | Словарь |
+| 19-word-06.mp3 | back | Словарь |
+| 19-word-07.mp3 | call | Словарь |
+| 19-word-08.mp3 | message | Словарь |
+| 19-word-09.mp3 | miss | Словарь |
+| 19-word-10.mp3 | today | Словарь |
+| 19-word-11.mp3 | tomorrow | Словарь |
+| 19-word-12.mp3 | class | Словарь |
+| 19-word-13.mp3 | teacher | Словарь |
+| 19-word-14.mp3 | let | Словарь |
+| 19-word-15.mp3 | know | Словарь |
+| 19-word-16.mp3 | collect | Словарь |
+| 19-word-17.mp3 | early | Словарь |
 | 19-example-01.mp3 | My daughter is unwell. | Глава 1 |
 | 19-example-02.mp3 | She is at home today. | Глава 1 |
 | 19-example-03.mp3 | She is absent today. | Глава 2 |
@@ -39,3 +39,27 @@
 | 19-model-02.mp3 | Can I send the teacher a message? | Письмо и речь |
 | 19-model-03.mp3 | I don’t know yet. I can call tomorrow. | Письмо и речь |
 | 19-model-04.mp3 | I can collect my daughter at three. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-19-01.mp3 | She is absent | Карточка · пример |
+| usage-19-02.mp3 | My child is unwell | Карточка · пример |
+| usage-19-03.mp3 | At home | Карточка · пример |
+| usage-19-04.mp3 | Can I stay here? | Карточка · пример |
+| usage-19-05.mp3 | She feels better | Карточка · пример |
+| usage-19-06.mp3 | She is back | Карточка · пример |
+| usage-19-07.mp3 | Can I call later? | Карточка · пример |
+| usage-19-08.mp3 | A short message | Карточка · пример |
+| usage-19-09.mp3 | She may miss class | Карточка · пример |
+| usage-19-10.mp3 | Not today | Карточка · пример |
+| usage-19-11.mp3 | Call tomorrow | Карточка · пример |
+| usage-19-12.mp3 | After class | Карточка · пример |
+| usage-19-13.mp3 | The class teacher | Карточка · пример |
+| usage-19-14.mp3 | Let me know | Карточка · пример |
+| usage-19-15.mp3 | I don’t know yet | Карточка · пример |
+| usage-19-16.mp3 | Can I collect her? | Карточка · пример |
+| usage-19-17.mp3 | An early start | Карточка · пример |
+| model-19.mp3 | She is at home. | Разбор · образец |

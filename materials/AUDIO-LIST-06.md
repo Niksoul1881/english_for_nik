@@ -39,3 +39,27 @@
 | 06-model-02.mp3 | The report by Thursday at ten, please. | Письмо и речь |
 | 06-model-03.mp3 | What day? Sunday afternoon? | Письмо и речь |
 | 06-model-04.mp3 | Not today. Tomorrow at one. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-06-01.mp3 | on Monday | Карточка · пример |
+| usage-06-02.mp3 | Tuesday morning | Карточка · пример |
+| usage-06-03.mp3 | on Wednesday | Карточка · пример |
+| usage-06-04.mp3 | by Thursday | Карточка · пример |
+| usage-06-05.mp3 | Friday evening | Карточка · пример |
+| usage-06-06.mp3 | on Saturday | Карточка · пример |
+| usage-06-07.mp3 | Sunday afternoon | Карточка · пример |
+| usage-06-08.mp3 | today at two | Карточка · пример |
+| usage-06-09.mp3 | tomorrow morning | Карточка · пример |
+| usage-06-10.mp3 | one day | Карточка · пример |
+| usage-06-11.mp3 | two weeks | Карточка · пример |
+| usage-06-12.mp3 | this morning | Карточка · пример |
+| usage-06-13.mp3 | this afternoon | Карточка · пример |
+| usage-06-14.mp3 | this evening | Карточка · пример |
+| usage-06-15.mp3 | on Friday | Карточка · пример |
+| usage-06-16.mp3 | by five | Карточка · пример |
+| usage-06-17.mp3 | at three | Карточка · пример |
+| model-06.mp3 | We meet on Friday at ten. | Разбор · образец |

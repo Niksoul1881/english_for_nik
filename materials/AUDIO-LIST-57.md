@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 57-word-01.mp3 | model. The model makes predictions. | Словарь |
-| 57-word-02.mp3 | prediction. Was the prediction correct? | Словарь |
-| 57-word-03.mp3 | target. What’s the target? | Словарь |
-| 57-word-04.mp3 | baseline. We need a baseline. | Словарь |
-| 57-word-05.mp3 | metric. Which metric do you use? | Словарь |
-| 57-word-06.mp3 | accuracy. The accuracy is high. | Словарь |
-| 57-word-07.mp3 | error. We found one error. | Словарь |
-| 57-word-08.mp3 | average. What’s the average? | Словарь |
-| 57-word-09.mp3 | compare. Let’s compare the results. | Словарь |
-| 57-word-10.mp3 | test. We test the model. | Словарь |
-| 57-word-11.mp3 | training. Training takes time. | Словарь |
-| 57-word-12.mp3 | data. We need more data. | Словарь |
-| 57-word-13.mp3 | simple. Start with a simple rule. | Словарь |
-| 57-word-14.mp3 | improve. Can we improve the result? | Словарь |
-| 57-word-15.mp3 | correct. The answer is correct. | Словарь |
-| 57-word-16.mp3 | wrong. One prediction was wrong. | Словарь |
-| 57-word-17.mp3 | class. Each order belongs to one class. | Словарь |
+| 57-word-01.mp3 | model | Словарь |
+| 57-word-02.mp3 | prediction | Словарь |
+| 57-word-03.mp3 | target | Словарь |
+| 57-word-04.mp3 | baseline | Словарь |
+| 57-word-05.mp3 | metric | Словарь |
+| 57-word-06.mp3 | accuracy | Словарь |
+| 57-word-07.mp3 | error | Словарь |
+| 57-word-08.mp3 | average | Словарь |
+| 57-word-09.mp3 | compare | Словарь |
+| 57-word-10.mp3 | test | Словарь |
+| 57-word-11.mp3 | training | Словарь |
+| 57-word-12.mp3 | data | Словарь |
+| 57-word-13.mp3 | simple | Словарь |
+| 57-word-14.mp3 | improve | Словарь |
+| 57-word-15.mp3 | correct | Словарь |
+| 57-word-16.mp3 | wrong | Словарь |
+| 57-word-17.mp3 | class | Словарь |
 | 57-example-01.mp3 | We predict whether a customer will return an order. | Глава 1 |
 | 57-example-02.mp3 | Each prediction is for one order. | Глава 1 |
 | 57-example-03.mp3 | The baseline always predicts no return. | Глава 2 |
@@ -39,3 +39,27 @@
 | 57-model-02.mp3 | We tested only ten orders. We need more data. | Письмо и речь |
 | 57-model-03.mp3 | Nine out of ten predictions were correct. That’s ninety percent. | Письмо и речь |
 | 57-model-04.mp3 | The model predicted a return, but the customer kept the order. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-57-01.mp3 | The model makes predictions. | Карточка · пример |
+| usage-57-02.mp3 | Was the prediction correct? | Карточка · пример |
+| usage-57-03.mp3 | What’s the target? | Карточка · пример |
+| usage-57-04.mp3 | We need a baseline. | Карточка · пример |
+| usage-57-05.mp3 | Which metric do you use? | Карточка · пример |
+| usage-57-06.mp3 | The accuracy is high. | Карточка · пример |
+| usage-57-07.mp3 | We found one error. | Карточка · пример |
+| usage-57-08.mp3 | What’s the average? | Карточка · пример |
+| usage-57-09.mp3 | Let’s compare the results. | Карточка · пример |
+| usage-57-10.mp3 | We test the model. | Карточка · пример |
+| usage-57-11.mp3 | Training takes time. | Карточка · пример |
+| usage-57-12.mp3 | We need more data. | Карточка · пример |
+| usage-57-13.mp3 | Start with a simple rule. | Карточка · пример |
+| usage-57-14.mp3 | Can we improve the result? | Карточка · пример |
+| usage-57-15.mp3 | The answer is correct. | Карточка · пример |
+| usage-57-16.mp3 | One prediction was wrong. | Карточка · пример |
+| usage-57-17.mp3 | Each order belongs to one class. | Карточка · пример |
+| model-57.mp3 | The model made fewer errors than the baseline. | Разбор · образец |

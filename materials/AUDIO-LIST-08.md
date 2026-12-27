@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 08-word-01.mp3 | coffee. a coffee. | Словарь |
-| 08-word-02.mp3 | tea. hot tea. | Словарь |
-| 08-word-03.mp3 | water. cold water. | Словарь |
-| 08-word-04.mp3 | milk. with milk. | Словарь |
-| 08-word-05.mp3 | sandwich. a sandwich. | Словарь |
-| 08-word-06.mp3 | soup. hot soup. | Словарь |
-| 08-word-07.mp3 | bread. soup with bread. | Словарь |
-| 08-word-08.mp3 | small. a small tea. | Словарь |
-| 08-word-09.mp3 | medium. a medium coffee. | Словарь |
-| 08-word-10.mp3 | large. a large sandwich. | Словарь |
-| 08-word-11.mp3 | hot. hot milk. | Словарь |
-| 08-word-12.mp3 | cold. cold milk. | Словарь |
-| 08-word-13.mp3 | menu. the menu. | Словарь |
-| 08-word-14.mp3 | take. to take away. | Словарь |
-| 08-word-15.mp3 | here. for here. | Словарь |
-| 08-word-16.mp3 | like. I like tea. | Словарь |
-| 08-word-17.mp3 | please. Water, please. | Словарь |
+| 08-word-01.mp3 | coffee | Словарь |
+| 08-word-02.mp3 | tea | Словарь |
+| 08-word-03.mp3 | water | Словарь |
+| 08-word-04.mp3 | milk | Словарь |
+| 08-word-05.mp3 | sandwich | Словарь |
+| 08-word-06.mp3 | soup | Словарь |
+| 08-word-07.mp3 | bread | Словарь |
+| 08-word-08.mp3 | small | Словарь |
+| 08-word-09.mp3 | medium | Словарь |
+| 08-word-10.mp3 | large | Словарь |
+| 08-word-11.mp3 | hot | Словарь |
+| 08-word-12.mp3 | cold | Словарь |
+| 08-word-13.mp3 | menu | Словарь |
+| 08-word-14.mp3 | take | Словарь |
+| 08-word-15.mp3 | here | Словарь |
+| 08-word-16.mp3 | like | Словарь |
+| 08-word-17.mp3 | please | Словарь |
 | 08-example-01.mp3 | A coffee, please. | Глава 1 |
 | 08-example-02.mp3 | Water, please. | Глава 1 |
 | 08-example-03.mp3 | A small coffee, please. | Глава 2 |
@@ -39,3 +39,27 @@
 | 08-model-02.mp3 | I like soup. I’d like bread, please. | Письмо и речь |
 | 08-model-03.mp3 | I’d like a large coffee, please. For here. | Письмо и речь |
 | 08-model-04.mp3 | Two sandwiches to take away, please. And water, please. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-08-01.mp3 | a coffee | Карточка · пример |
+| usage-08-02.mp3 | hot tea | Карточка · пример |
+| usage-08-03.mp3 | cold water | Карточка · пример |
+| usage-08-04.mp3 | with milk | Карточка · пример |
+| usage-08-05.mp3 | a sandwich | Карточка · пример |
+| usage-08-06.mp3 | hot soup | Карточка · пример |
+| usage-08-07.mp3 | soup with bread | Карточка · пример |
+| usage-08-08.mp3 | a small tea | Карточка · пример |
+| usage-08-09.mp3 | a medium coffee | Карточка · пример |
+| usage-08-10.mp3 | a large sandwich | Карточка · пример |
+| usage-08-11.mp3 | hot milk | Карточка · пример |
+| usage-08-12.mp3 | cold milk | Карточка · пример |
+| usage-08-13.mp3 | the menu | Карточка · пример |
+| usage-08-14.mp3 | to take away | Карточка · пример |
+| usage-08-15.mp3 | for here | Карточка · пример |
+| usage-08-16.mp3 | I like tea | Карточка · пример |
+| usage-08-17.mp3 | Water, please | Карточка · пример |
+| model-08.mp3 | I’d like a small coffee. | Разбор · образец |

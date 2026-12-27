@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 27-word-01.mp3 | call. Can I call later? | Словарь |
-| 27-word-02.mp3 | message. I got your message. | Словарь |
-| 27-word-03.mp3 | phone. Where’s my phone? | Словарь |
-| 27-word-04.mp3 | appointment. I have an appointment. | Словарь |
-| 27-word-05.mp3 | book. Can I book a table? | Словарь |
-| 27-word-06.mp3 | change. Can we change the time? | Словарь |
-| 27-word-07.mp3 | confirm. Please confirm the date. | Словарь |
-| 27-word-08.mp3 | spell. Can you spell it? | Словарь |
-| 27-word-09.mp3 | name. What’s the name of the café? | Словарь |
-| 27-word-10.mp3 | address. What’s the address? | Словарь |
-| 27-word-11.mp3 | number. Is that the right number? | Словарь |
-| 27-word-12.mp3 | order. Can I order now? | Словарь |
-| 27-word-13.mp3 | tea. Tea with milk, please. | Словарь |
-| 27-word-14.mp3 | problem. What’s the problem? | Словарь |
-| 27-word-15.mp3 | hurt. Does it hurt? | Словарь |
-| 27-word-16.mp3 | station. Is the station near here? | Словарь |
-| 27-word-17.mp3 | left. Turn left here. | Словарь |
+| 27-word-01.mp3 | call | Словарь |
+| 27-word-02.mp3 | message | Словарь |
+| 27-word-03.mp3 | phone | Словарь |
+| 27-word-04.mp3 | appointment | Словарь |
+| 27-word-05.mp3 | book | Словарь |
+| 27-word-06.mp3 | change | Словарь |
+| 27-word-07.mp3 | confirm | Словарь |
+| 27-word-08.mp3 | spell | Словарь |
+| 27-word-09.mp3 | name | Словарь |
+| 27-word-10.mp3 | address | Словарь |
+| 27-word-11.mp3 | number | Словарь |
+| 27-word-12.mp3 | order | Словарь |
+| 27-word-13.mp3 | tea | Словарь |
+| 27-word-14.mp3 | problem | Словарь |
+| 27-word-15.mp3 | hurt | Словарь |
+| 27-word-16.mp3 | station | Словарь |
+| 27-word-17.mp3 | left | Словарь |
 | 27-example-01.mp3 | Could I have a tea, please? | Глава 1 |
 | 27-example-02.mp3 | Sorry, tea, not coffee. | Глава 1 |
 | 27-example-03.mp3 | I’m calling about my appointment. | Глава 2 |
@@ -39,3 +39,27 @@
 | 27-model-02.mp3 | I need the address of the café. Could you send it to me? | Письмо и речь |
 | 27-model-03.mp3 | A tea and a coffee, please. Sorry, two coffees and a tea. | Письмо и речь |
 | 27-model-04.mp3 | How do I get to the pharmacy? Right at the station? | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-27-01.mp3 | Can I call later? | Карточка · пример |
+| usage-27-02.mp3 | I got your message. | Карточка · пример |
+| usage-27-03.mp3 | Where’s my phone? | Карточка · пример |
+| usage-27-04.mp3 | I have an appointment. | Карточка · пример |
+| usage-27-05.mp3 | Can I book a table? | Карточка · пример |
+| usage-27-06.mp3 | Can we change the time? | Карточка · пример |
+| usage-27-07.mp3 | Please confirm the date. | Карточка · пример |
+| usage-27-08.mp3 | Can you spell it? | Карточка · пример |
+| usage-27-09.mp3 | What’s the name of the café? | Карточка · пример |
+| usage-27-10.mp3 | What’s the address? | Карточка · пример |
+| usage-27-11.mp3 | Is that the right number? | Карточка · пример |
+| usage-27-12.mp3 | Can I order now? | Карточка · пример |
+| usage-27-13.mp3 | Tea with milk, please. | Карточка · пример |
+| usage-27-14.mp3 | What’s the problem? | Карточка · пример |
+| usage-27-15.mp3 | Does it hurt? | Карточка · пример |
+| usage-27-16.mp3 | Is the station near here? | Карточка · пример |
+| usage-27-17.mp3 | Turn left here. | Карточка · пример |
+| model-27.mp3 | I can’t hear you. Could you repeat that? | Разбор · образец |

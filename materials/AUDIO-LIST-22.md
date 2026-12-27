@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 22-word-01.mp3 | play. Let’s play. | Словарь |
-| 22-word-02.mp3 | look. Look at me. | Словарь |
-| 22-word-03.mp3 | touch. Touch the toy. | Словарь |
-| 22-word-04.mp3 | hand. My hand. | Словарь |
-| 22-word-05.mp3 | foot. One little foot. | Словарь |
-| 22-word-06.mp3 | nose. Here’s my nose. | Словарь |
-| 22-word-07.mp3 | eye. One eye. | Словарь |
-| 22-word-08.mp3 | ear. My left ear. | Словарь |
-| 22-word-09.mp3 | head. My head. | Словарь |
-| 22-word-10.mp3 | red. A red ball. | Словарь |
-| 22-word-11.mp3 | blue. A blue car. | Словарь |
-| 22-word-12.mp3 | yellow. A yellow duck. | Словарь |
-| 22-word-13.mp3 | green. A green frog. | Словарь |
-| 22-word-14.mp3 | happy. I’m happy. | Словарь |
-| 22-word-15.mp3 | sad. A sad face. | Словарь |
-| 22-word-16.mp3 | smile. A little smile. | Словарь |
-| 22-word-17.mp3 | clap. Clap your hands. | Словарь |
+| 22-word-01.mp3 | play | Словарь |
+| 22-word-02.mp3 | look | Словарь |
+| 22-word-03.mp3 | touch | Словарь |
+| 22-word-04.mp3 | hand | Словарь |
+| 22-word-05.mp3 | foot | Словарь |
+| 22-word-06.mp3 | nose | Словарь |
+| 22-word-07.mp3 | eye | Словарь |
+| 22-word-08.mp3 | ear | Словарь |
+| 22-word-09.mp3 | head | Словарь |
+| 22-word-10.mp3 | red | Словарь |
+| 22-word-11.mp3 | blue | Словарь |
+| 22-word-12.mp3 | yellow | Словарь |
+| 22-word-13.mp3 | green | Словарь |
+| 22-word-14.mp3 | happy | Словарь |
+| 22-word-15.mp3 | sad | Словарь |
+| 22-word-16.mp3 | smile | Словарь |
+| 22-word-17.mp3 | clap | Словарь |
 | 22-example-01.mp3 | Let’s smile. | Глава 1 |
 | 22-example-02.mp3 | Let’s clap together. | Глава 1 |
 | 22-example-03.mp3 | Look at the ball. | Глава 2 |
@@ -39,3 +39,27 @@
 | 22-model-02.mp3 | Where’s my hand? Here it is. | Письмо и речь |
 | 22-model-03.mp3 | Let’s play. Look at the yellow duck. | Письмо и речь |
 | 22-model-04.mp3 | Hello, sweetheart. I’m so happy to see you. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-22-01.mp3 | Let’s play | Карточка · пример |
+| usage-22-02.mp3 | Look at me | Карточка · пример |
+| usage-22-03.mp3 | Touch the toy | Карточка · пример |
+| usage-22-04.mp3 | My hand | Карточка · пример |
+| usage-22-05.mp3 | One little foot | Карточка · пример |
+| usage-22-06.mp3 | Here’s my nose | Карточка · пример |
+| usage-22-07.mp3 | One eye | Карточка · пример |
+| usage-22-08.mp3 | My left ear | Карточка · пример |
+| usage-22-09.mp3 | My head | Карточка · пример |
+| usage-22-10.mp3 | A red ball | Карточка · пример |
+| usage-22-11.mp3 | A blue car | Карточка · пример |
+| usage-22-12.mp3 | A yellow duck | Карточка · пример |
+| usage-22-13.mp3 | A green frog | Карточка · пример |
+| usage-22-14.mp3 | I’m happy | Карточка · пример |
+| usage-22-15.mp3 | A sad face | Карточка · пример |
+| usage-22-16.mp3 | A little smile | Карточка · пример |
+| usage-22-17.mp3 | Clap your hands | Карточка · пример |
+| model-22.mp3 | Let’s find the red ball. | Разбор · образец |

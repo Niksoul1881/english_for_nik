@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 40-word-01.mp3 | request. I have a request. | Словарь |
-| 40-word-02.mp3 | ask. Can I ask a question? | Словарь |
-| 40-word-03.mp3 | help. I need help with the chart. | Словарь |
-| 40-word-04.mp3 | please. Please check the total. | Словарь |
-| 40-word-05.mp3 | could. Could you call the team? | Словарь |
-| 40-word-06.mp3 | would. Would you check the dates? | Словарь |
-| 40-word-07.mp3 | send. I can send the report. | Словарь |
-| 40-word-08.mp3 | share. Please share the link. | Словарь |
-| 40-word-09.mp3 | prepare. Can you prepare a list? | Словарь |
-| 40-word-10.mp3 | check. I’ll check the file. | Словарь |
-| 40-word-11.mp3 | file. This file is large. | Словарь |
-| 40-word-12.mp3 | confirm. Can you confirm the time? | Словарь |
-| 40-word-13.mp3 | time. We have time. | Словарь |
-| 40-word-14.mp3 | available. Are you available today? | Словарь |
-| 40-word-15.mp3 | urgent. Is it urgent? | Словарь |
-| 40-word-16.mp3 | priority. What’s the priority? | Словарь |
-| 40-word-17.mp3 | accept. I can accept the offer. | Словарь |
+| 40-word-01.mp3 | request | Словарь |
+| 40-word-02.mp3 | ask | Словарь |
+| 40-word-03.mp3 | help | Словарь |
+| 40-word-04.mp3 | please | Словарь |
+| 40-word-05.mp3 | could | Словарь |
+| 40-word-06.mp3 | would | Словарь |
+| 40-word-07.mp3 | send | Словарь |
+| 40-word-08.mp3 | share | Словарь |
+| 40-word-09.mp3 | prepare | Словарь |
+| 40-word-10.mp3 | check | Словарь |
+| 40-word-11.mp3 | file | Словарь |
+| 40-word-12.mp3 | confirm | Словарь |
+| 40-word-13.mp3 | time | Словарь |
+| 40-word-14.mp3 | available | Словарь |
+| 40-word-15.mp3 | urgent | Словарь |
+| 40-word-16.mp3 | priority | Словарь |
+| 40-word-17.mp3 | accept | Словарь |
 | 40-example-01.mp3 | Could you prepare the sales report for May? | Глава 1 |
 | 40-example-02.mp3 | Could you send me the sales report for May? | Глава 1 |
 | 40-example-03.mp3 | Please send the file to the team. | Глава 2 |
@@ -39,3 +39,27 @@
 | 40-model-02.mp3 | I’ll send the link to the team tomorrow morning. | Письмо и речь |
 | 40-model-03.mp3 | Is this task urgent? I can finish it before lunch. | Письмо и речь |
 | 40-model-04.mp3 | I can check the file today and prepare the report tomorrow. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-40-01.mp3 | I have a request. | Карточка · пример |
+| usage-40-02.mp3 | Can I ask a question? | Карточка · пример |
+| usage-40-03.mp3 | I need help with the chart. | Карточка · пример |
+| usage-40-04.mp3 | Please check the total. | Карточка · пример |
+| usage-40-05.mp3 | Could you call the team? | Карточка · пример |
+| usage-40-06.mp3 | Would you check the dates? | Карточка · пример |
+| usage-40-07.mp3 | I can send the report. | Карточка · пример |
+| usage-40-08.mp3 | Please share the link. | Карточка · пример |
+| usage-40-09.mp3 | Can you prepare a list? | Карточка · пример |
+| usage-40-10.mp3 | I’ll check the file. | Карточка · пример |
+| usage-40-11.mp3 | This file is large. | Карточка · пример |
+| usage-40-12.mp3 | Can you confirm the time? | Карточка · пример |
+| usage-40-13.mp3 | We have time. | Карточка · пример |
+| usage-40-14.mp3 | Are you available today? | Карточка · пример |
+| usage-40-15.mp3 | Is it urgent? | Карточка · пример |
+| usage-40-16.mp3 | What’s the priority? | Карточка · пример |
+| usage-40-17.mp3 | I can accept the offer. | Карточка · пример |
+| model-40.mp3 | Could you send me the file? | Разбор · образец |

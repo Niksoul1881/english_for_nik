@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 44-word-01.mp3 | already. I’ve already checked it. | Словарь |
-| 44-word-02.mp3 | yet. Is it ready yet? | Словарь |
-| 44-word-03.mp3 | just. She’s just arrived. | Словарь |
-| 44-word-04.mp3 | still. We’re still here. | Словарь |
-| 44-word-05.mp3 | ready. The chart is ready. | Словарь |
-| 44-word-06.mp3 | done. The first task is done. | Словарь |
-| 44-word-07.mp3 | finished. Have you finished the test? | Словарь |
-| 44-word-08.mp3 | sent. We’ve sent the file. | Словарь |
-| 44-word-09.mp3 | received. I’ve received your email. | Словарь |
-| 44-word-10.mp3 | start. Can we start now? | Словарь |
-| 44-word-11.mp3 | checked. He’s checked the price. | Словарь |
-| 44-word-12.mp3 | wait. Please wait here. | Словарь |
-| 44-word-13.mp3 | result. This result is important. | Словарь |
-| 44-word-14.mp3 | so. So what happens next? | Словарь |
-| 44-word-15.mp3 | far. How far is the station? | Словарь |
-| 44-word-16.mp3 | now. Right now I’m checking the numbers. | Словарь |
-| 44-word-17.mp3 | recently. We’ve spoken recently. | Словарь |
+| 44-word-01.mp3 | already | Словарь |
+| 44-word-02.mp3 | yet | Словарь |
+| 44-word-03.mp3 | just | Словарь |
+| 44-word-04.mp3 | still | Словарь |
+| 44-word-05.mp3 | ready | Словарь |
+| 44-word-06.mp3 | done | Словарь |
+| 44-word-07.mp3 | finished | Словарь |
+| 44-word-08.mp3 | sent | Словарь |
+| 44-word-09.mp3 | received | Словарь |
+| 44-word-10.mp3 | start | Словарь |
+| 44-word-11.mp3 | checked | Словарь |
+| 44-word-12.mp3 | wait | Словарь |
+| 44-word-13.mp3 | result | Словарь |
+| 44-word-14.mp3 | so | Словарь |
+| 44-word-15.mp3 | far | Словарь |
+| 44-word-16.mp3 | now | Словарь |
+| 44-word-17.mp3 | recently | Словарь |
 | 44-example-01.mp3 | I’ve finished the report. | Глава 1 |
 | 44-example-02.mp3 | The report is ready. | Глава 1 |
 | 44-example-03.mp3 | I’ve already sent the chart. | Глава 2 |
@@ -39,3 +39,27 @@
 | 44-model-02.mp3 | I’ve just received the data. I’m checking it now. | Письмо и речь |
 | 44-model-03.mp3 | Have you received the email yet? Not yet. | Письмо и речь |
 | 44-model-04.mp3 | So far, I’ve checked three files. I’m still waiting for the last one. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-44-01.mp3 | I’ve already checked it. | Карточка · пример |
+| usage-44-02.mp3 | Is it ready yet? | Карточка · пример |
+| usage-44-03.mp3 | She’s just arrived. | Карточка · пример |
+| usage-44-04.mp3 | We’re still here. | Карточка · пример |
+| usage-44-05.mp3 | The chart is ready. | Карточка · пример |
+| usage-44-06.mp3 | The first task is done. | Карточка · пример |
+| usage-44-07.mp3 | Have you finished the test? | Карточка · пример |
+| usage-44-08.mp3 | We’ve sent the file. | Карточка · пример |
+| usage-44-09.mp3 | I’ve received your email. | Карточка · пример |
+| usage-44-10.mp3 | Can we start now? | Карточка · пример |
+| usage-44-11.mp3 | He’s checked the price. | Карточка · пример |
+| usage-44-12.mp3 | Please wait here. | Карточка · пример |
+| usage-44-13.mp3 | This result is important. | Карточка · пример |
+| usage-44-14.mp3 | So what happens next? | Карточка · пример |
+| usage-44-15.mp3 | How far is the station? | Карточка · пример |
+| usage-44-16.mp3 | Right now I’m checking the numbers. | Карточка · пример |
+| usage-44-17.mp3 | We’ve spoken recently. | Карточка · пример |
+| model-44.mp3 | I have checked the file. I have been checking orders for an hour. | Разбор · образец |

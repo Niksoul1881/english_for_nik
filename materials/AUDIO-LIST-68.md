@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 68-word-01.mp3 | application. We received your application. | Словарь |
-| 68-word-02.mp3 | letter. Keep the letter short. | Словарь |
-| 68-word-03.mp3 | profile. Update your profile. | Словарь |
-| 68-word-04.mp3 | summary. Start with a summary. | Словарь |
-| 68-word-05.mp3 | education. List your education. | Словарь |
-| 68-word-06.mp3 | qualification. Is this qualification required? | Словарь |
-| 68-word-07.mp3 | achievement. Describe one achievement. | Словарь |
-| 68-word-08.mp3 | relevant. Is this experience relevant? | Словарь |
-| 68-word-09.mp3 | include. What should I include? | Словарь |
-| 68-word-10.mp3 | attach. Please attach your CV. | Словарь |
-| 68-word-11.mp3 | contact. Who is the main contact? | Словарь |
-| 68-word-12.mp3 | experience. Describe your experience. | Словарь |
-| 68-word-13.mp3 | apply. How do I apply? | Словарь |
-| 68-word-14.mp3 | address. Check the address. | Словарь |
-| 68-word-15.mp3 | detail. Add one detail. | Словарь |
-| 68-word-16.mp3 | concise. Keep it concise. | Словарь |
-| 68-word-17.mp3 | reference. Can you provide a reference? | Словарь |
+| 68-word-01.mp3 | application | Словарь |
+| 68-word-02.mp3 | letter | Словарь |
+| 68-word-03.mp3 | profile | Словарь |
+| 68-word-04.mp3 | summary | Словарь |
+| 68-word-05.mp3 | education | Словарь |
+| 68-word-06.mp3 | qualification | Словарь |
+| 68-word-07.mp3 | achievement | Словарь |
+| 68-word-08.mp3 | relevant | Словарь |
+| 68-word-09.mp3 | include | Словарь |
+| 68-word-10.mp3 | attach | Словарь |
+| 68-word-11.mp3 | contact | Словарь |
+| 68-word-12.mp3 | experience | Словарь |
+| 68-word-13.mp3 | apply | Словарь |
+| 68-word-14.mp3 | address | Словарь |
+| 68-word-15.mp3 | detail | Словарь |
+| 68-word-16.mp3 | concise | Словарь |
+| 68-word-17.mp3 | reference | Словарь |
 | 68-example-01.mp3 | The role involves checking sales data. | Глава 1 |
 | 68-example-02.mp3 | This was a training project. | Глава 1 |
 | 68-example-03.mp3 | Checked weekly sales figures. | Глава 2 |
@@ -39,3 +39,27 @@
 | 68-model-02.mp3 | I check order data every week. | Письмо и речь |
 | 68-model-03.mp3 | I’m looking for a role in sales analytics. | Письмо и речь |
 | 68-model-04.mp3 | Thank you for your reply. I can send the file again. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-68-01.mp3 | We received your application. | Карточка · пример |
+| usage-68-02.mp3 | Keep the letter short. | Карточка · пример |
+| usage-68-03.mp3 | Update your profile. | Карточка · пример |
+| usage-68-04.mp3 | Start with a summary. | Карточка · пример |
+| usage-68-05.mp3 | List your education. | Карточка · пример |
+| usage-68-06.mp3 | Is this qualification required? | Карточка · пример |
+| usage-68-07.mp3 | Describe one achievement. | Карточка · пример |
+| usage-68-08.mp3 | Is this experience relevant? | Карточка · пример |
+| usage-68-09.mp3 | What should I include? | Карточка · пример |
+| usage-68-10.mp3 | Please attach your CV. | Карточка · пример |
+| usage-68-11.mp3 | Who is the main contact? | Карточка · пример |
+| usage-68-12.mp3 | Describe your experience. | Карточка · пример |
+| usage-68-13.mp3 | How do I apply? | Карточка · пример |
+| usage-68-14.mp3 | Check the address. | Карточка · пример |
+| usage-68-15.mp3 | Add one detail. | Карточка · пример |
+| usage-68-16.mp3 | Keep it concise. | Карточка · пример |
+| usage-68-17.mp3 | Can you provide a reference? | Карточка · пример |
+| model-68.mp3 | I built a report for the sales team. | Разбор · образец |

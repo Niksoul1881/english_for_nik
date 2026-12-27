@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 51-word-01.mp3 | article. I read the article yesterday. | Словарь |
-| 51-word-02.mp3 | title. Look at the title. | Словарь |
-| 51-word-03.mp3 | section. Open the first section. | Словарь |
-| 51-word-04.mp3 | paragraph. Read the next paragraph. | Словарь |
-| 51-word-05.mp3 | sentence. The last sentence is important. | Словарь |
-| 51-word-06.mp3 | example. This example shows two orders. | Словарь |
-| 51-word-07.mp3 | instruction. Follow the first instruction. | Словарь |
-| 51-word-08.mp3 | document. The document is ready. | Словарь |
-| 51-word-09.mp3 | guide. Here’s the guide. | Словарь |
-| 51-word-10.mp3 | step. What’s the next step? | Словарь |
-| 51-word-11.mp3 | file. Choose a file. | Словарь |
-| 51-word-12.mp3 | choose. Which option should I choose? | Словарь |
-| 51-word-13.mp3 | option. This option is useful. | Словарь |
-| 51-word-14.mp3 | include. Please include the price. | Словарь |
-| 51-word-15.mp3 | default. What’s the default value? | Словарь |
-| 51-word-16.mp3 | note. Read the note below. | Словарь |
-| 51-word-17.mp3 | limit. There’s a limit. | Словарь |
+| 51-word-01.mp3 | article | Словарь |
+| 51-word-02.mp3 | title | Словарь |
+| 51-word-03.mp3 | section | Словарь |
+| 51-word-04.mp3 | paragraph | Словарь |
+| 51-word-05.mp3 | sentence | Словарь |
+| 51-word-06.mp3 | example | Словарь |
+| 51-word-07.mp3 | instruction | Словарь |
+| 51-word-08.mp3 | document | Словарь |
+| 51-word-09.mp3 | guide | Словарь |
+| 51-word-10.mp3 | step | Словарь |
+| 51-word-11.mp3 | file | Словарь |
+| 51-word-12.mp3 | choose | Словарь |
+| 51-word-13.mp3 | option | Словарь |
+| 51-word-14.mp3 | include | Словарь |
+| 51-word-15.mp3 | default | Словарь |
+| 51-word-16.mp3 | note | Словарь |
+| 51-word-17.mp3 | limit | Словарь |
 | 51-example-01.mp3 | The article explains the change. | Глава 1 |
 | 51-example-02.mp3 | The guide shows how to export the list. | Глава 1 |
 | 51-example-03.mp3 | The analyst found both products. | Глава 2 |
@@ -39,3 +39,27 @@
 | 51-model-02.mp3 | Choose seven days and save the file. | Письмо и речь |
 | 51-model-03.mp3 | The article explains the problem. The guide shows the steps. | Письмо и речь |
 | 51-model-04.mp3 | The team added a table for products with no orders. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-51-01.mp3 | I read the article yesterday. | Карточка · пример |
+| usage-51-02.mp3 | Look at the title. | Карточка · пример |
+| usage-51-03.mp3 | Open the first section. | Карточка · пример |
+| usage-51-04.mp3 | Read the next paragraph. | Карточка · пример |
+| usage-51-05.mp3 | The last sentence is important. | Карточка · пример |
+| usage-51-06.mp3 | This example shows two orders. | Карточка · пример |
+| usage-51-07.mp3 | Follow the first instruction. | Карточка · пример |
+| usage-51-08.mp3 | The document is ready. | Карточка · пример |
+| usage-51-09.mp3 | Here’s the guide. | Карточка · пример |
+| usage-51-10.mp3 | What’s the next step? | Карточка · пример |
+| usage-51-11.mp3 | Choose a file. | Карточка · пример |
+| usage-51-12.mp3 | Which option should I choose? | Карточка · пример |
+| usage-51-13.mp3 | This option is useful. | Карточка · пример |
+| usage-51-14.mp3 | Please include the price. | Карточка · пример |
+| usage-51-15.mp3 | What’s the default value? | Карточка · пример |
+| usage-51-16.mp3 | Read the note below. | Карточка · пример |
+| usage-51-17.mp3 | There’s a limit. | Карточка · пример |
+| model-51.mp3 | Open the file. Read it. | Разбор · образец |

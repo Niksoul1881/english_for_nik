@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 20-word-01.mp3 | neighbour. My new neighbour. | Словарь |
-| 20-word-02.mp3 | hello. Hello again. | Словарь |
-| 20-word-03.mp3 | fine. I’m fine. | Словарь |
-| 20-word-04.mp3 | thanks. Fine, thanks. | Словарь |
-| 20-word-05.mp3 | weather. Nice weather. | Словарь |
-| 20-word-06.mp3 | sunny. It’s sunny. | Словарь |
-| 20-word-07.mp3 | rain. Heavy rain. | Словарь |
-| 20-word-08.mp3 | windy. It’s windy. | Словарь |
-| 20-word-09.mp3 | warm. A warm day. | Словарь |
-| 20-word-10.mp3 | cold. A cold morning. | Словарь |
-| 20-word-11.mp3 | nice. Nice to meet you. | Словарь |
-| 20-word-12.mp3 | busy. Are you busy? | Словарь |
-| 20-word-13.mp3 | weekend. This weekend. | Словарь |
-| 20-word-14.mp3 | live. I live here. | Словарь |
-| 20-word-15.mp3 | nearby. Is it nearby? | Словарь |
-| 20-word-16.mp3 | too. Me too. | Словарь |
-| 20-word-17.mp3 | meet. Good to meet you. | Словарь |
+| 20-word-01.mp3 | neighbour | Словарь |
+| 20-word-02.mp3 | hello | Словарь |
+| 20-word-03.mp3 | fine | Словарь |
+| 20-word-04.mp3 | thanks | Словарь |
+| 20-word-05.mp3 | weather | Словарь |
+| 20-word-06.mp3 | sunny | Словарь |
+| 20-word-07.mp3 | rain | Словарь |
+| 20-word-08.mp3 | windy | Словарь |
+| 20-word-09.mp3 | warm | Словарь |
+| 20-word-10.mp3 | cold | Словарь |
+| 20-word-11.mp3 | nice | Словарь |
+| 20-word-12.mp3 | busy | Словарь |
+| 20-word-13.mp3 | weekend | Словарь |
+| 20-word-14.mp3 | live | Словарь |
+| 20-word-15.mp3 | nearby | Словарь |
+| 20-word-16.mp3 | too | Словарь |
+| 20-word-17.mp3 | meet | Словарь |
 | 20-example-01.mp3 | How are you? | Глава 1 |
 | 20-example-02.mp3 | Good, thanks. And you? | Глава 1 |
 | 20-example-03.mp3 | It’s warm today. | Глава 2 |
@@ -39,3 +39,27 @@
 | 20-model-02.mp3 | I live near the school. | Письмо и речь |
 | 20-model-03.mp3 | It’s sunny but cold. | Письмо и речь |
 | 20-model-04.mp3 | Have a nice weekend. See you soon. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-20-01.mp3 | My new neighbour | Карточка · пример |
+| usage-20-02.mp3 | Hello again | Карточка · пример |
+| usage-20-03.mp3 | I’m fine | Карточка · пример |
+| usage-20-04.mp3 | Fine, thanks | Карточка · пример |
+| usage-20-05.mp3 | Nice weather | Карточка · пример |
+| usage-20-06.mp3 | It’s sunny | Карточка · пример |
+| usage-20-07.mp3 | Heavy rain | Карточка · пример |
+| usage-20-08.mp3 | It’s windy | Карточка · пример |
+| usage-20-09.mp3 | A warm day | Карточка · пример |
+| usage-20-10.mp3 | A cold morning | Карточка · пример |
+| usage-20-11.mp3 | Nice to meet you | Карточка · пример |
+| usage-20-12.mp3 | Are you busy? | Карточка · пример |
+| usage-20-13.mp3 | This weekend | Карточка · пример |
+| usage-20-14.mp3 | I live here | Карточка · пример |
+| usage-20-15.mp3 | Is it nearby? | Карточка · пример |
+| usage-20-16.mp3 | Me too | Карточка · пример |
+| usage-20-17.mp3 | Good to meet you | Карточка · пример |
+| model-20.mp3 | Do you live here? | Разбор · образец |

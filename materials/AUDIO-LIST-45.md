@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 45-word-01.mp3 | if. What if it rains? | Словарь |
-| 45-word-02.mp3 | when. Call me when you arrive. | Словарь |
-| 45-word-03.mp3 | unless. We’ll go unless it rains. | Словарь |
-| 45-word-04.mp3 | then. Then we can start. | Словарь |
-| 45-word-05.mp3 | will. I will call you. | Словарь |
-| 45-word-06.mp3 | can. We can wait. | Словарь |
-| 45-word-07.mp3 | may. It may take an hour. | Словарь |
-| 45-word-08.mp3 | happen. What will happen next? | Словарь |
-| 45-word-09.mp3 | change. The plan may change. | Словарь |
-| 45-word-10.mp3 | delay. There’s a delay with the delivery. | Словарь |
-| 45-word-11.mp3 | arrive. When will the file arrive? | Словарь |
-| 45-word-12.mp3 | late. We may be late. | Словарь |
-| 45-word-13.mp3 | early. Let’s start early. | Словарь |
-| 45-word-14.mp3 | enough. Is that enough? | Словарь |
-| 45-word-15.mp3 | available. The data is available. | Словарь |
-| 45-word-16.mp3 | otherwise. Otherwise, we’ll wait. | Словарь |
-| 45-word-17.mp3 | instead. Let’s call instead. | Словарь |
+| 45-word-01.mp3 | if | Словарь |
+| 45-word-02.mp3 | when | Словарь |
+| 45-word-03.mp3 | unless | Словарь |
+| 45-word-04.mp3 | then | Словарь |
+| 45-word-05.mp3 | will | Словарь |
+| 45-word-06.mp3 | can | Словарь |
+| 45-word-07.mp3 | may | Словарь |
+| 45-word-08.mp3 | happen | Словарь |
+| 45-word-09.mp3 | change | Словарь |
+| 45-word-10.mp3 | delay | Словарь |
+| 45-word-11.mp3 | arrive | Словарь |
+| 45-word-12.mp3 | late | Словарь |
+| 45-word-13.mp3 | early | Словарь |
+| 45-word-14.mp3 | enough | Словарь |
+| 45-word-15.mp3 | available | Словарь |
+| 45-word-16.mp3 | otherwise | Словарь |
+| 45-word-17.mp3 | instead | Словарь |
 | 45-example-01.mp3 | If it rains, we’ll stay inside. | Глава 1 |
 | 45-example-02.mp3 | If the file arrives, I’ll check it. | Глава 1 |
 | 45-example-03.mp3 | If I get the prices, I’ll send the report today. | Глава 2 |
@@ -39,3 +39,27 @@
 | 45-model-02.mp3 | If you’re free, we’ll meet today. Otherwise, we can talk on the phone tomorrow. | Письмо и речь |
 | 45-model-03.mp3 | I’ll call when I arrive. If I’m late, I’ll send a message. | Письмо и речь |
 | 45-model-04.mp3 | If I get the file today, I can finish the report. Otherwise, I’ll finish tomorrow. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-45-01.mp3 | What if it rains? | Карточка · пример |
+| usage-45-02.mp3 | Call me when you arrive. | Карточка · пример |
+| usage-45-03.mp3 | We’ll go unless it rains. | Карточка · пример |
+| usage-45-04.mp3 | Then we can start. | Карточка · пример |
+| usage-45-05.mp3 | I will call you. | Карточка · пример |
+| usage-45-06.mp3 | We can wait. | Карточка · пример |
+| usage-45-07.mp3 | It may take an hour. | Карточка · пример |
+| usage-45-08.mp3 | What will happen next? | Карточка · пример |
+| usage-45-09.mp3 | The plan may change. | Карточка · пример |
+| usage-45-10.mp3 | There’s a delay with the delivery. | Карточка · пример |
+| usage-45-11.mp3 | When will the file arrive? | Карточка · пример |
+| usage-45-12.mp3 | We may be late. | Карточка · пример |
+| usage-45-13.mp3 | Let’s start early. | Карточка · пример |
+| usage-45-14.mp3 | Is that enough? | Карточка · пример |
+| usage-45-15.mp3 | The data is available. | Карточка · пример |
+| usage-45-16.mp3 | Otherwise, we’ll wait. | Карточка · пример |
+| usage-45-17.mp3 | Let’s call instead. | Карточка · пример |
+| model-45.mp3 | If the file arrives, I will check it. | Разбор · образец |

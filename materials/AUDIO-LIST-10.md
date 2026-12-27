@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 10-word-01.mp3 | left. turn left. | Словарь |
-| 10-word-02.mp3 | right. turn right. | Словарь |
-| 10-word-03.mp3 | straight. go straight. | Словарь |
-| 10-word-04.mp3 | turn. turn here. | Словарь |
-| 10-word-05.mp3 | go. go left. | Словарь |
-| 10-word-06.mp3 | stop. stop here. | Словарь |
-| 10-word-07.mp3 | near. near the bank. | Словарь |
-| 10-word-08.mp3 | next. the next street. | Словарь |
-| 10-word-09.mp3 | opposite. opposite the shop. | Словарь |
-| 10-word-10.mp3 | station. the station. | Словарь |
-| 10-word-11.mp3 | shop. a small shop. | Словарь |
-| 10-word-12.mp3 | bank. the bank. | Словарь |
-| 10-word-13.mp3 | corner. the corner. | Словарь |
-| 10-word-14.mp3 | traffic. traffic lights. | Словарь |
-| 10-word-15.mp3 | light. a light. | Словарь |
-| 10-word-16.mp3 | past. past the bank. | Словарь |
-| 10-word-17.mp3 | ahead. straight ahead. | Словарь |
+| 10-word-01.mp3 | left | Словарь |
+| 10-word-02.mp3 | right | Словарь |
+| 10-word-03.mp3 | straight | Словарь |
+| 10-word-04.mp3 | turn | Словарь |
+| 10-word-05.mp3 | go | Словарь |
+| 10-word-06.mp3 | stop | Словарь |
+| 10-word-07.mp3 | near | Словарь |
+| 10-word-08.mp3 | next | Словарь |
+| 10-word-09.mp3 | opposite | Словарь |
+| 10-word-10.mp3 | station | Словарь |
+| 10-word-11.mp3 | shop | Словарь |
+| 10-word-12.mp3 | bank | Словарь |
+| 10-word-13.mp3 | corner | Словарь |
+| 10-word-14.mp3 | traffic | Словарь |
+| 10-word-15.mp3 | light | Словарь |
+| 10-word-16.mp3 | past | Словарь |
+| 10-word-17.mp3 | ahead | Словарь |
 | 10-example-01.mp3 | Excuse me, where is the station? | Глава 1 |
 | 10-example-02.mp3 | How do I get to the shop? | Глава 1 |
 | 10-example-03.mp3 | Go straight ahead. | Глава 2 |
@@ -39,3 +39,27 @@
 | 10-model-02.mp3 | The bank is next to the shop. The station is opposite the bank. | Письмо и речь |
 | 10-model-03.mp3 | Go past the bank. Turn left at the shop. | Письмо и речь |
 | 10-model-04.mp3 | Right at the station? Could you repeat that, please? | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-10-01.mp3 | turn left | Карточка · пример |
+| usage-10-02.mp3 | turn right | Карточка · пример |
+| usage-10-03.mp3 | go straight | Карточка · пример |
+| usage-10-04.mp3 | turn here | Карточка · пример |
+| usage-10-05.mp3 | go left | Карточка · пример |
+| usage-10-06.mp3 | stop here | Карточка · пример |
+| usage-10-07.mp3 | near the bank | Карточка · пример |
+| usage-10-08.mp3 | the next street | Карточка · пример |
+| usage-10-09.mp3 | opposite the shop | Карточка · пример |
+| usage-10-10.mp3 | the station | Карточка · пример |
+| usage-10-11.mp3 | a small shop | Карточка · пример |
+| usage-10-12.mp3 | the bank | Карточка · пример |
+| usage-10-13.mp3 | the corner | Карточка · пример |
+| usage-10-14.mp3 | traffic lights | Карточка · пример |
+| usage-10-15.mp3 | a light | Карточка · пример |
+| usage-10-16.mp3 | past the bank | Карточка · пример |
+| usage-10-17.mp3 | straight ahead | Карточка · пример |
+| model-10.mp3 | Turn left at the shop. | Разбор · образец |

@@ -45,7 +45,7 @@ window.mountPronunciation=function(host,leave,extras){
   function next(j){
    if(run!==serial||disconnected)return
    if(j===queue.length){stop();if(ready)ready();return}
-   player=new Audio('./audio/'+encodeURIComponent(queue[j])+'.mp3')
+   player=new Audio('./audio/'+encodeURIComponent(queue[j])+'.mp3?v=46')
    player.playbackRate=slow ? .76 : 1
    player.onended=()=>{wait=setTimeout(()=>next(j+1),j+1===queue.length?0:520)}
    player.onerror=failed
@@ -110,7 +110,7 @@ window.mountPronunciation=function(host,leave,extras){
     }).join('')
     body=(resumeName?pre:pre.replace('ph-help','ph-help ph-intro'))+pil(groupNames.map(g=>g+' · '+sounds.filter(x=>x[1]===g).length),group,v=>{group=v;hub(0)})+'<p class="ph-sub">'+groupHelp[group]+'</p><div class="ph-matrix">'+cells+'</div>'
    }else if(j===2){
-    body=slab('Буквы от A до Z','<p>Нажми на букву. В записи сначала может прозвучать <b lang="en">the letter</b> — «буква», затем её название. Русская подсказка приблизительная. В словах буквы могут звучать иначе.</p><div class="ph-alpha">'+letters.map((t,i)=>{
+    body=slab('Буквы от A до Z','<p>Нажми на букву. Ты услышишь только её название. Русская подсказка приблизительная. В словах буквы могут звучать иначе.</p><div class="ph-alpha">'+letters.map((t,i)=>{
      const l=String.fromCharCode(i+65)
      return btn('<b>'+l+'</b><span>/'+letterIPA[i]+'/</span><span>'+t+'</span>',b=>play('lesson01-v3-letter-'+l.toLowerCase(),b),'','data-letter="'+l+'"')
     }).join('')+'</div>'+listen('lesson01-v3-letter-zee','Z в США · «зи»'))

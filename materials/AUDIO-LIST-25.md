@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 25-word-01.mp3 | will. I will help. | Словарь |
-| 25-word-02.mp3 | plan. What’s the plan? | Словарь |
-| 25-word-03.mp3 | going. I’m going to work. | Словарь |
-| 25-word-04.mp3 | tomorrow. See you tomorrow. | Словарь |
-| 25-word-05.mp3 | tonight. I’m free tonight. | Словарь |
-| 25-word-06.mp3 | next. Next Monday. | Словарь |
-| 25-word-07.mp3 | later. Call me later. | Словарь |
-| 25-word-08.mp3 | visit. We’ll visit our parents. | Словарь |
-| 25-word-09.mp3 | meet. Can we meet? | Словарь |
-| 25-word-10.mp3 | travel. I like to travel. | Словарь |
-| 25-word-11.mp3 | stay. We’ll stay here. | Словарь |
-| 25-word-12.mp3 | probably. I’ll probably go. | Словарь |
-| 25-word-13.mp3 | maybe. Maybe tomorrow. | Словарь |
-| 25-word-14.mp3 | free. Are you free? | Словарь |
-| 25-word-15.mp3 | busy. I’m busy tomorrow. | Словарь |
-| 25-word-16.mp3 | together. Let’s work together. | Словарь |
-| 25-word-17.mp3 | weekend. This weekend. | Словарь |
+| 25-word-01.mp3 | will | Словарь |
+| 25-word-02.mp3 | plan | Словарь |
+| 25-word-03.mp3 | going | Словарь |
+| 25-word-04.mp3 | tomorrow | Словарь |
+| 25-word-05.mp3 | tonight | Словарь |
+| 25-word-06.mp3 | next | Словарь |
+| 25-word-07.mp3 | later | Словарь |
+| 25-word-08.mp3 | visit | Словарь |
+| 25-word-09.mp3 | meet | Словарь |
+| 25-word-10.mp3 | travel | Словарь |
+| 25-word-11.mp3 | stay | Словарь |
+| 25-word-12.mp3 | probably | Словарь |
+| 25-word-13.mp3 | maybe | Словарь |
+| 25-word-14.mp3 | free | Словарь |
+| 25-word-15.mp3 | busy | Словарь |
+| 25-word-16.mp3 | together | Словарь |
+| 25-word-17.mp3 | weekend | Словарь |
 | 25-example-01.mp3 | I’ll send the report. | Глава 1 |
 | 25-example-02.mp3 | We will call later. | Глава 1 |
 | 25-example-03.mp3 | I’m going to visit my sister. | Глава 2 |
@@ -39,3 +39,27 @@
 | 25-model-02.mp3 | I’m going to work at home on Friday. | Письмо и речь |
 | 25-model-03.mp3 | Are you going to stay home tonight? | Письмо и речь |
 | 25-model-04.mp3 | Maybe we can meet tomorrow. I’ll call you later. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-25-01.mp3 | I will help | Карточка · пример |
+| usage-25-02.mp3 | What’s the plan? | Карточка · пример |
+| usage-25-03.mp3 | I’m going to work | Карточка · пример |
+| usage-25-04.mp3 | See you tomorrow | Карточка · пример |
+| usage-25-05.mp3 | I’m free tonight | Карточка · пример |
+| usage-25-06.mp3 | Next Monday | Карточка · пример |
+| usage-25-07.mp3 | Call me later | Карточка · пример |
+| usage-25-08.mp3 | We’ll visit our parents | Карточка · пример |
+| usage-25-09.mp3 | Can we meet? | Карточка · пример |
+| usage-25-10.mp3 | I like to travel | Карточка · пример |
+| usage-25-11.mp3 | We’ll stay here | Карточка · пример |
+| usage-25-12.mp3 | I’ll probably go | Карточка · пример |
+| usage-25-13.mp3 | Maybe tomorrow | Карточка · пример |
+| usage-25-14.mp3 | Are you free? | Карточка · пример |
+| usage-25-15.mp3 | I’m busy tomorrow | Карточка · пример |
+| usage-25-16.mp3 | Let’s work together | Карточка · пример |
+| usage-25-17.mp3 | This weekend | Карточка · пример |
+| model-25.mp3 | I am going to call tomorrow. | Разбор · образец |

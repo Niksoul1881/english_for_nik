@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 23-word-01.mp3 | yesterday. Yesterday evening. | Словарь |
-| 23-word-02.mp3 | walk. I walked home. | Словарь |
-| 23-word-03.mp3 | work. I worked yesterday. | Словарь |
-| 23-word-04.mp3 | play. We played together. | Словарь |
-| 23-word-05.mp3 | watch. I watched a film. | Словарь |
-| 23-word-06.mp3 | call. She called me. | Словарь |
-| 23-word-07.mp3 | clean. I cleaned the kitchen. | Словарь |
-| 23-word-08.mp3 | open. I opened the file. | Словарь |
-| 23-word-09.mp3 | close. I closed the door. | Словарь |
-| 23-word-10.mp3 | start. We started early. | Словарь |
-| 23-word-11.mp3 | finish. I finished at five. | Словарь |
-| 23-word-12.mp3 | help. I helped my brother. | Словарь |
-| 23-word-13.mp3 | visit. We visited the school. | Словарь |
-| 23-word-14.mp3 | want. I wanted tea. | Словарь |
-| 23-word-15.mp3 | need. I needed help. | Словарь |
-| 23-word-16.mp3 | last. Last week. | Словарь |
-| 23-word-17.mp3 | then. Then I called. | Словарь |
+| 23-word-01.mp3 | yesterday | Словарь |
+| 23-word-02.mp3 | walk | Словарь |
+| 23-word-03.mp3 | work | Словарь |
+| 23-word-04.mp3 | play | Словарь |
+| 23-word-05.mp3 | watch | Словарь |
+| 23-word-06.mp3 | call | Словарь |
+| 23-word-07.mp3 | clean | Словарь |
+| 23-word-08.mp3 | open | Словарь |
+| 23-word-09.mp3 | close | Словарь |
+| 23-word-10.mp3 | start | Словарь |
+| 23-word-11.mp3 | finish | Словарь |
+| 23-word-12.mp3 | help | Словарь |
+| 23-word-13.mp3 | visit | Словарь |
+| 23-word-14.mp3 | want | Словарь |
+| 23-word-15.mp3 | need | Словарь |
+| 23-word-16.mp3 | last | Словарь |
+| 23-word-17.mp3 | then | Словарь |
 | 23-example-01.mp3 | I worked at home. | Глава 1 |
 | 23-example-02.mp3 | She worked at home. | Глава 1 |
 | 23-example-03.mp3 | We walked to the shop. | Глава 2 |
@@ -39,3 +39,27 @@
 | 23-model-02.mp3 | I didn’t open the file. | Письмо и речь |
 | 23-model-03.mp3 | Did you call the bank? | Письмо и речь |
 | 23-model-04.mp3 | I walked home. Then I played with my daughter. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-23-01.mp3 | Yesterday evening | Карточка · пример |
+| usage-23-02.mp3 | I walked home | Карточка · пример |
+| usage-23-03.mp3 | I worked yesterday | Карточка · пример |
+| usage-23-04.mp3 | We played together | Карточка · пример |
+| usage-23-05.mp3 | I watched a film | Карточка · пример |
+| usage-23-06.mp3 | She called me | Карточка · пример |
+| usage-23-07.mp3 | I cleaned the kitchen | Карточка · пример |
+| usage-23-08.mp3 | I opened the file | Карточка · пример |
+| usage-23-09.mp3 | I closed the door | Карточка · пример |
+| usage-23-10.mp3 | We started early | Карточка · пример |
+| usage-23-11.mp3 | I finished at five | Карточка · пример |
+| usage-23-12.mp3 | I helped my brother | Карточка · пример |
+| usage-23-13.mp3 | We visited the school | Карточка · пример |
+| usage-23-14.mp3 | I wanted tea | Карточка · пример |
+| usage-23-15.mp3 | I needed help | Карточка · пример |
+| usage-23-16.mp3 | Last week | Карточка · пример |
+| usage-23-17.mp3 | Then I called | Карточка · пример |
+| model-23.mp3 | I called yesterday. | Разбор · образец |

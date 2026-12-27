@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 34-word-01.mp3 | percent. Sales rose by ten percent. | Словарь |
-| 34-word-02.mp3 | percentage. What percentage of visitors buy? | Словарь |
-| 34-word-03.mp3 | point. One point is enough. | Словарь |
-| 34-word-04.mp3 | rate. The rate is low. | Словарь |
-| 34-word-05.mp3 | conversion. We track conversion. | Словарь |
-| 34-word-06.mp3 | share. Our share is growing. | Словарь |
-| 34-word-07.mp3 | increase. Can we increase sales? | Словарь |
-| 34-word-08.mp3 | decrease. We need to decrease costs. | Словарь |
-| 34-word-09.mp3 | from. This report is from last week. | Словарь |
-| 34-word-10.mp3 | to. Count to ten. | Словарь |
-| 34-word-11.mp3 | difference. What’s the difference? | Словарь |
-| 34-word-12.mp3 | total. What’s the total? | Словарь |
-| 34-word-13.mp3 | visitor. One visitor made two orders. | Словарь |
-| 34-word-14.mp3 | hundred. We had a hundred visitors. | Словарь |
-| 34-word-15.mp3 | double. We want to double sales. | Словарь |
-| 34-word-16.mp3 | half. Half the orders are ready. | Словарь |
-| 34-word-17.mp3 | quarter. A quarter of the visitors came back. | Словарь |
+| 34-word-01.mp3 | percent | Словарь |
+| 34-word-02.mp3 | percentage | Словарь |
+| 34-word-03.mp3 | point | Словарь |
+| 34-word-04.mp3 | rate | Словарь |
+| 34-word-05.mp3 | conversion | Словарь |
+| 34-word-06.mp3 | share | Словарь |
+| 34-word-07.mp3 | increase | Словарь |
+| 34-word-08.mp3 | decrease | Словарь |
+| 34-word-09.mp3 | from | Словарь |
+| 34-word-10.mp3 | to | Словарь |
+| 34-word-11.mp3 | difference | Словарь |
+| 34-word-12.mp3 | total | Словарь |
+| 34-word-13.mp3 | visitor | Словарь |
+| 34-word-14.mp3 | hundred | Словарь |
+| 34-word-15.mp3 | double | Словарь |
+| 34-word-16.mp3 | half | Словарь |
+| 34-word-17.mp3 | quarter | Словарь |
 | 34-example-01.mp3 | Four out of a hundred visitors bought something. | Глава 1 |
 | 34-example-02.mp3 | The conversion rate was four percent. | Глава 1 |
 | 34-example-03.mp3 | Two point five percent. | Глава 2 |
@@ -39,3 +39,27 @@
 | 34-model-02.mp3 | The rate went down by two percentage points. | Письмо и речь |
 | 34-model-03.mp3 | Three point zero five percent. | Письмо и речь |
 | 34-model-04.mp3 | Conversion doubled. It went up by two percentage points. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-34-01.mp3 | Sales rose by ten percent. | Карточка · пример |
+| usage-34-02.mp3 | What percentage of visitors buy? | Карточка · пример |
+| usage-34-03.mp3 | One point is enough. | Карточка · пример |
+| usage-34-04.mp3 | The rate is low. | Карточка · пример |
+| usage-34-05.mp3 | We track conversion. | Карточка · пример |
+| usage-34-06.mp3 | Our share is growing. | Карточка · пример |
+| usage-34-07.mp3 | Can we increase sales? | Карточка · пример |
+| usage-34-08.mp3 | We need to decrease costs. | Карточка · пример |
+| usage-34-09.mp3 | This report is from last week. | Карточка · пример |
+| usage-34-10.mp3 | Count to ten. | Карточка · пример |
+| usage-34-11.mp3 | What’s the difference? | Карточка · пример |
+| usage-34-12.mp3 | What’s the total? | Карточка · пример |
+| usage-34-13.mp3 | One visitor made two orders. | Карточка · пример |
+| usage-34-14.mp3 | We had a hundred visitors. | Карточка · пример |
+| usage-34-15.mp3 | We want to double sales. | Карточка · пример |
+| usage-34-16.mp3 | Half the orders are ready. | Карточка · пример |
+| usage-34-17.mp3 | A quarter of the visitors came back. | Карточка · пример |
+| model-34.mp3 | The rate rose from two percent to five percent. | Разбор · образец |

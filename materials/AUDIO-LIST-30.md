@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 30-word-01.mp3 | now. Right now I’m checking the numbers. | Словарь |
-| 30-word-02.mp3 | today. Today is my first day at work. | Словарь |
-| 30-word-03.mp3 | currently. We’re currently working from home. | Словарь |
-| 30-word-04.mp3 | working. I’m working on the report. | Словарь |
-| 30-word-05.mp3 | check. Can you check this file? | Словарь |
-| 30-word-06.mp3 | reading. I’m reading a message. | Словарь |
-| 30-word-07.mp3 | writing. She’s writing a report. | Словарь |
-| 30-word-08.mp3 | looking. I’m looking at the chart. | Словарь |
-| 30-word-09.mp3 | wait. Please wait a minute. | Словарь |
-| 30-word-10.mp3 | talk. Can we talk now? | Словарь |
-| 30-word-11.mp3 | running. The program is running. | Словарь |
-| 30-word-12.mp3 | loading. The page is loading. | Словарь |
-| 30-word-13.mp3 | ready. The file is ready. | Словарь |
-| 30-word-14.mp3 | almost. We’re almost there. | Словарь |
-| 30-word-15.mp3 | still. I’m still here. | Словарь |
-| 30-word-16.mp3 | update. I’ll update the report. | Словарь |
-| 30-word-17.mp3 | progress. We’re making progress. | Словарь |
+| 30-word-01.mp3 | now | Словарь |
+| 30-word-02.mp3 | today | Словарь |
+| 30-word-03.mp3 | currently | Словарь |
+| 30-word-04.mp3 | working | Словарь |
+| 30-word-05.mp3 | check | Словарь |
+| 30-word-06.mp3 | reading | Словарь |
+| 30-word-07.mp3 | writing | Словарь |
+| 30-word-08.mp3 | looking | Словарь |
+| 30-word-09.mp3 | wait | Словарь |
+| 30-word-10.mp3 | talk | Словарь |
+| 30-word-11.mp3 | running | Словарь |
+| 30-word-12.mp3 | loading | Словарь |
+| 30-word-13.mp3 | ready | Словарь |
+| 30-word-14.mp3 | almost | Словарь |
+| 30-word-15.mp3 | still | Словарь |
+| 30-word-16.mp3 | update | Словарь |
+| 30-word-17.mp3 | progress | Словарь |
 | 30-example-01.mp3 | I check orders every morning. | Глава 1 |
 | 30-example-02.mp3 | I’m checking orders now. | Глава 1 |
 | 30-example-03.mp3 | She is checking prices. | Глава 2 |
@@ -39,3 +39,27 @@
 | 30-model-02.mp3 | The file isn’t ready. I’m waiting for the data. | Письмо и речь |
 | 30-model-03.mp3 | Are you working from home today? Can you talk? | Письмо и речь |
 | 30-model-04.mp3 | I usually check orders in the morning. Right now I’m writing a report. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-30-01.mp3 | Right now I’m checking the numbers. | Карточка · пример |
+| usage-30-02.mp3 | Today is my first day at work. | Карточка · пример |
+| usage-30-03.mp3 | We’re currently working from home. | Карточка · пример |
+| usage-30-04.mp3 | I’m working on the report. | Карточка · пример |
+| usage-30-05.mp3 | Can you check this file? | Карточка · пример |
+| usage-30-06.mp3 | I’m reading a message. | Карточка · пример |
+| usage-30-07.mp3 | She’s writing a report. | Карточка · пример |
+| usage-30-08.mp3 | I’m looking at the chart. | Карточка · пример |
+| usage-30-09.mp3 | Please wait a minute. | Карточка · пример |
+| usage-30-10.mp3 | Can we talk now? | Карточка · пример |
+| usage-30-11.mp3 | The program is running. | Карточка · пример |
+| usage-30-12.mp3 | The page is loading. | Карточка · пример |
+| usage-30-13.mp3 | The file is ready. | Карточка · пример |
+| usage-30-14.mp3 | We’re almost there. | Карточка · пример |
+| usage-30-15.mp3 | I’m still here. | Карточка · пример |
+| usage-30-16.mp3 | I’ll update the report. | Карточка · пример |
+| usage-30-17.mp3 | We’re making progress. | Карточка · пример |
+| model-30.mp3 | I check sales every day. I am checking sales now. | Разбор · образец |

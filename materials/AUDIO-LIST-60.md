@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 60-word-01.mp3 | question. I have a question. | Словарь |
-| 60-word-02.mp3 | clarify. Could you clarify that? | Словарь |
-| 60-word-03.mp3 | repeat. Please repeat the number. | Словарь |
-| 60-word-04.mp3 | answer. Here is my answer. | Словарь |
-| 60-word-05.mp3 | sure. Are you sure? | Словарь |
-| 60-word-06.mp3 | know. I know the total. | Словарь |
-| 60-word-07.mp3 | understand. I understand the problem. | Словарь |
-| 60-word-08.mp3 | evidence. We need more evidence. | Словарь |
-| 60-word-09.mp3 | assumption. That is an assumption. | Словарь |
-| 60-word-10.mp3 | estimate. Can we estimate the cost? | Словарь |
-| 60-word-11.mp3 | exact. Is that the exact figure? | Словарь |
-| 60-word-12.mp3 | check. I can check the dates. | Словарь |
-| 60-word-13.mp3 | later. Let’s talk later. | Словарь |
-| 60-word-14.mp3 | possible. That is one possible reason. | Словарь |
-| 60-word-15.mp3 | information. We need more information. | Словарь |
-| 60-word-16.mp3 | point. That is a good point. | Словарь |
-| 60-word-17.mp3 | explain. Can you explain the difference? | Словарь |
+| 60-word-01.mp3 | question | Словарь |
+| 60-word-02.mp3 | clarify | Словарь |
+| 60-word-03.mp3 | repeat | Словарь |
+| 60-word-04.mp3 | answer | Словарь |
+| 60-word-05.mp3 | sure | Словарь |
+| 60-word-06.mp3 | know | Словарь |
+| 60-word-07.mp3 | understand | Словарь |
+| 60-word-08.mp3 | evidence | Словарь |
+| 60-word-09.mp3 | assumption | Словарь |
+| 60-word-10.mp3 | estimate | Словарь |
+| 60-word-11.mp3 | exact | Словарь |
+| 60-word-12.mp3 | check | Словарь |
+| 60-word-13.mp3 | later | Словарь |
+| 60-word-14.mp3 | possible | Словарь |
+| 60-word-15.mp3 | information | Словарь |
+| 60-word-16.mp3 | point | Словарь |
+| 60-word-17.mp3 | explain | Словарь |
 | 60-example-01.mp3 | Do you mean orders or questions? | Глава 1 |
 | 60-example-02.mp3 | Could you repeat the last part? | Глава 1 |
 | 60-example-03.mp3 | We had two fewer questions in total. | Глава 2 |
@@ -39,3 +39,27 @@
 | 60-model-02.mp3 | I don’t have the invoices. I’ll ask for them today. | Письмо и речь |
 | 60-model-03.mp3 | We had six questions per hundred orders. | Письмо и речь |
 | 60-model-04.mp3 | We don’t know the cause. Let’s test both emails. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-60-01.mp3 | I have a question. | Карточка · пример |
+| usage-60-02.mp3 | Could you clarify that? | Карточка · пример |
+| usage-60-03.mp3 | Please repeat the number. | Карточка · пример |
+| usage-60-04.mp3 | Here is my answer. | Карточка · пример |
+| usage-60-05.mp3 | Are you sure? | Карточка · пример |
+| usage-60-06.mp3 | I know the total. | Карточка · пример |
+| usage-60-07.mp3 | I understand the problem. | Карточка · пример |
+| usage-60-08.mp3 | We need more evidence. | Карточка · пример |
+| usage-60-09.mp3 | That is an assumption. | Карточка · пример |
+| usage-60-10.mp3 | Can we estimate the cost? | Карточка · пример |
+| usage-60-11.mp3 | Is that the exact figure? | Карточка · пример |
+| usage-60-12.mp3 | I can check the dates. | Карточка · пример |
+| usage-60-13.mp3 | Let’s talk later. | Карточка · пример |
+| usage-60-14.mp3 | That is one possible reason. | Карточка · пример |
+| usage-60-15.mp3 | We need more information. | Карточка · пример |
+| usage-60-16.mp3 | That is a good point. | Карточка · пример |
+| usage-60-17.mp3 | Can you explain the difference? | Карточка · пример |
+| model-60.mp3 | It took about ten minutes. I will check. | Разбор · образец |

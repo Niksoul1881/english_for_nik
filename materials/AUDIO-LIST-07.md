@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 07-word-01.mp3 | zero. zero five. | Словарь |
-| 07-word-02.mp3 | six. six files. | Словарь |
-| 07-word-03.mp3 | seven. seven days. | Словарь |
-| 07-word-04.mp3 | eight. eight hours. | Словарь |
-| 07-word-05.mp3 | nine. nine orders. | Словарь |
-| 07-word-06.mp3 | number. my number. | Словарь |
-| 07-word-07.mp3 | phone. phone number. | Словарь |
-| 07-word-08.mp3 | email. an email. | Словарь |
-| 07-word-09.mp3 | address. email address. | Словарь |
-| 07-word-10.mp3 | first. first name. | Словарь |
-| 07-word-11.mp3 | last. last name. | Словарь |
-| 07-word-12.mp3 | letter. the first letter. | Словарь |
-| 07-word-13.mp3 | double. double five. | Словарь |
-| 07-word-14.mp3 | street. street name. | Словарь |
-| 07-word-15.mp3 | road. the road. | Словарь |
-| 07-word-16.mp3 | flat. flat two. | Словарь |
-| 07-word-17.mp3 | postcode. the postcode. | Словарь |
+| 07-word-01.mp3 | zero | Словарь |
+| 07-word-02.mp3 | six | Словарь |
+| 07-word-03.mp3 | seven | Словарь |
+| 07-word-04.mp3 | eight | Словарь |
+| 07-word-05.mp3 | nine | Словарь |
+| 07-word-06.mp3 | number | Словарь |
+| 07-word-07.mp3 | phone | Словарь |
+| 07-word-08.mp3 | email | Словарь |
+| 07-word-09.mp3 | address | Словарь |
+| 07-word-10.mp3 | first | Словарь |
+| 07-word-11.mp3 | last | Словарь |
+| 07-word-12.mp3 | letter | Словарь |
+| 07-word-13.mp3 | double | Словарь |
+| 07-word-14.mp3 | street | Словарь |
+| 07-word-15.mp3 | road | Словарь |
+| 07-word-16.mp3 | flat | Словарь |
+| 07-word-17.mp3 | postcode | Словарь |
 | 07-example-01.mp3 | First name, please. | Глава 1 |
 | 07-example-02.mp3 | Last name, please. | Глава 1 |
 | 07-example-03.mp3 | Cat. C, A, T. | Глава 2 |
@@ -39,3 +39,27 @@
 | 07-model-02.mp3 | Zero, double five. | Письмо и речь |
 | 07-model-03.mp3 | Sam. S, A, M. | Письмо и речь |
 | 07-model-04.mp3 | Street or Road? Flat two? | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-07-01.mp3 | zero five | Карточка · пример |
+| usage-07-02.mp3 | six files | Карточка · пример |
+| usage-07-03.mp3 | seven days | Карточка · пример |
+| usage-07-04.mp3 | eight hours | Карточка · пример |
+| usage-07-05.mp3 | nine orders | Карточка · пример |
+| usage-07-06.mp3 | my number | Карточка · пример |
+| usage-07-07.mp3 | phone number | Карточка · пример |
+| usage-07-08.mp3 | an email | Карточка · пример |
+| usage-07-09.mp3 | email address | Карточка · пример |
+| usage-07-10.mp3 | first name | Карточка · пример |
+| usage-07-11.mp3 | last name | Карточка · пример |
+| usage-07-12.mp3 | the first letter | Карточка · пример |
+| usage-07-13.mp3 | double five | Карточка · пример |
+| usage-07-14.mp3 | street name | Карточка · пример |
+| usage-07-15.mp3 | the road | Карточка · пример |
+| usage-07-16.mp3 | flat two | Карточка · пример |
+| usage-07-17.mp3 | the postcode | Карточка · пример |
+| model-07.mp3 | name at example dot com | Разбор · образец |

@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 29-word-01.mp3 | day. Monday is a busy day. | Словарь |
-| 29-word-02.mp3 | morning. I work in the morning. | Словарь |
-| 29-word-03.mp3 | evening. We walk in the evening. | Словарь |
-| 29-word-04.mp3 | start. I start at nine. | Словарь |
-| 29-word-05.mp3 | finish. We finish at six. | Словарь |
-| 29-word-06.mp3 | usually. I usually have tea. | Словарь |
-| 29-word-07.mp3 | often. We often talk. | Словарь |
-| 29-word-08.mp3 | sometimes. I sometimes work late. | Словарь |
-| 29-word-09.mp3 | always. I always check the date. | Словарь |
-| 29-word-10.mp3 | never. I never skip lunch. | Словарь |
-| 29-word-11.mp3 | early. We get up early. | Словарь |
-| 29-word-12.mp3 | late. The train is late. | Словарь |
-| 29-word-13.mp3 | lunch. Lunch is at one. | Словарь |
-| 29-word-14.mp3 | break. Let’s take a break. | Словарь |
-| 29-word-15.mp3 | before. Call me before lunch. | Словарь |
-| 29-word-16.mp3 | after. We talk after work. | Словарь |
-| 29-word-17.mp3 | every. I read every day. | Словарь |
+| 29-word-01.mp3 | day | Словарь |
+| 29-word-02.mp3 | morning | Словарь |
+| 29-word-03.mp3 | evening | Словарь |
+| 29-word-04.mp3 | start | Словарь |
+| 29-word-05.mp3 | finish | Словарь |
+| 29-word-06.mp3 | usually | Словарь |
+| 29-word-07.mp3 | often | Словарь |
+| 29-word-08.mp3 | sometimes | Словарь |
+| 29-word-09.mp3 | always | Словарь |
+| 29-word-10.mp3 | never | Словарь |
+| 29-word-11.mp3 | early | Словарь |
+| 29-word-12.mp3 | late | Словарь |
+| 29-word-13.mp3 | lunch | Словарь |
+| 29-word-14.mp3 | break | Словарь |
+| 29-word-15.mp3 | before | Словарь |
+| 29-word-16.mp3 | after | Словарь |
+| 29-word-17.mp3 | every | Словарь |
 | 29-example-01.mp3 | I check sales every morning. | Глава 1 |
 | 29-example-02.mp3 | We start work at eight. | Глава 1 |
 | 29-example-03.mp3 | I often work from home. | Глава 2 |
@@ -39,3 +39,27 @@
 | 29-model-02.mp3 | I read reports before lunch. I call customers after lunch. | Письмо и речь |
 | 29-model-03.mp3 | I walk every day. Sometimes I walk before work. | Письмо и речь |
 | 29-model-04.mp3 | What time do you start? How often do you work from home? | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-29-01.mp3 | Monday is a busy day. | Карточка · пример |
+| usage-29-02.mp3 | I work in the morning. | Карточка · пример |
+| usage-29-03.mp3 | We walk in the evening. | Карточка · пример |
+| usage-29-04.mp3 | I start at nine. | Карточка · пример |
+| usage-29-05.mp3 | We finish at six. | Карточка · пример |
+| usage-29-06.mp3 | I usually have tea. | Карточка · пример |
+| usage-29-07.mp3 | We often talk. | Карточка · пример |
+| usage-29-08.mp3 | I sometimes work late. | Карточка · пример |
+| usage-29-09.mp3 | I always check the date. | Карточка · пример |
+| usage-29-10.mp3 | I never skip lunch. | Карточка · пример |
+| usage-29-11.mp3 | We get up early. | Карточка · пример |
+| usage-29-12.mp3 | The train is late. | Карточка · пример |
+| usage-29-13.mp3 | Lunch is at one. | Карточка · пример |
+| usage-29-14.mp3 | Let’s take a break. | Карточка · пример |
+| usage-29-15.mp3 | Call me before lunch. | Карточка · пример |
+| usage-29-16.mp3 | We talk after work. | Карточка · пример |
+| usage-29-17.mp3 | I read every day. | Карточка · пример |
+| model-29.mp3 | I check orders. She checks orders. | Разбор · образец |

@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 52-word-01.mp3 | conversation. We had a short conversation. | Словарь |
-| 52-word-02.mp3 | message. Thanks for your message. | Словарь |
-| 52-word-03.mp3 | topic. Let’s choose a topic. | Словарь |
-| 52-word-04.mp3 | question. Can I ask a question? | Словарь |
-| 52-word-05.mp3 | answer. I know the answer. | Словарь |
-| 52-word-06.mp3 | reason. Can you give me a reason? | Словарь |
-| 52-word-07.mp3 | example. Here’s a simple example. | Словарь |
-| 52-word-08.mp3 | opinion. I’d like to hear your opinion. | Словарь |
-| 52-word-09.mp3 | experience. I have some experience with reports. | Словарь |
-| 52-word-10.mp3 | plan. We have a new plan. | Словарь |
-| 52-word-11.mp3 | change. Can we change the time? | Словарь |
-| 52-word-12.mp3 | check. Please check the result. | Словарь |
-| 52-word-13.mp3 | explain. Can you explain it? | Словарь |
-| 52-word-14.mp3 | agree. I agree with you. | Словарь |
-| 52-word-15.mp3 | disagree. We disagree on the date. | Словарь |
-| 52-word-16.mp3 | minute. I need a minute. | Словарь |
-| 52-word-17.mp3 | summary. Here’s my summary. | Словарь |
+| 52-word-01.mp3 | conversation | Словарь |
+| 52-word-02.mp3 | message | Словарь |
+| 52-word-03.mp3 | topic | Словарь |
+| 52-word-04.mp3 | question | Словарь |
+| 52-word-05.mp3 | answer | Словарь |
+| 52-word-06.mp3 | reason | Словарь |
+| 52-word-07.mp3 | example | Словарь |
+| 52-word-08.mp3 | opinion | Словарь |
+| 52-word-09.mp3 | experience | Словарь |
+| 52-word-10.mp3 | plan | Словарь |
+| 52-word-11.mp3 | change | Словарь |
+| 52-word-12.mp3 | check | Словарь |
+| 52-word-13.mp3 | explain | Словарь |
+| 52-word-14.mp3 | agree | Словарь |
+| 52-word-15.mp3 | disagree | Словарь |
+| 52-word-16.mp3 | minute | Словарь |
+| 52-word-17.mp3 | summary | Словарь |
 | 52-example-01.mp3 | I usually start with a short meeting. | Глава 1 |
 | 52-example-02.mp3 | Yesterday we moved it to the afternoon. | Глава 1 |
 | 52-example-03.mp3 | Did you say Tuesday or Thursday? | Глава 2 |
@@ -47,3 +47,27 @@
 | 52-film-6.mp3 | The team made a small change. They took the delivery date out of the table and put it on a separate line at the top of the email. Then they tested the new message on a phone and on a computer. | Видео · сцена 6 |
 | 52-film-7.mp3 | The following week, the shop received fewer questions about delivery. The number went down from thirty to twelve. The team was happy, but the analyst wanted to check the results for another week before making a final decision. | Видео · сцена 7 |
 | 52-film-8.mp3 | Why did this matter? The shop had not changed the delivery service. It had changed the way it shared information. Sometimes the best way to understand a problem is to look at the same screen as your customer. | Видео · сцена 8 |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-52-01.mp3 | We had a short conversation. | Карточка · пример |
+| usage-52-02.mp3 | Thanks for your message. | Карточка · пример |
+| usage-52-03.mp3 | Let’s choose a topic. | Карточка · пример |
+| usage-52-04.mp3 | Can I ask a question? | Карточка · пример |
+| usage-52-05.mp3 | I know the answer. | Карточка · пример |
+| usage-52-06.mp3 | Can you give me a reason? | Карточка · пример |
+| usage-52-07.mp3 | Here’s a simple example. | Карточка · пример |
+| usage-52-08.mp3 | I’d like to hear your opinion. | Карточка · пример |
+| usage-52-09.mp3 | I have some experience with reports. | Карточка · пример |
+| usage-52-10.mp3 | We have a new plan. | Карточка · пример |
+| usage-52-11.mp3 | Can we change the time? | Карточка · пример |
+| usage-52-12.mp3 | Please check the result. | Карточка · пример |
+| usage-52-13.mp3 | Can you explain it? | Карточка · пример |
+| usage-52-14.mp3 | I agree with you. | Карточка · пример |
+| usage-52-15.mp3 | We disagree on the date. | Карточка · пример |
+| usage-52-16.mp3 | I need a minute. | Карточка · пример |
+| usage-52-17.mp3 | Here’s my summary. | Карточка · пример |
+| model-52.mp3 | Do you mean Friday? I will send it by Friday. | Разбор · образец |

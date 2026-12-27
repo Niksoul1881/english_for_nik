@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 14-word-01.mp3 | rent. How much is the rent? | Словарь |
-| 14-word-02.mp3 | room. A quiet room. | Словарь |
-| 14-word-03.mp3 | flat. Is the flat available? | Словарь |
-| 14-word-04.mp3 | furnished. Is it furnished? | Словарь |
-| 14-word-05.mp3 | bill. What about the bill? | Словарь |
-| 14-word-06.mp3 | included. Is water included? | Словарь |
-| 14-word-07.mp3 | deposit. How much is the deposit? | Словарь |
-| 14-word-08.mp3 | month. One month. | Словарь |
-| 14-word-09.mp3 | available. Available in June. | Словарь |
-| 14-word-10.mp3 | move. Can I move in? | Словарь |
-| 14-word-11.mp3 | kitchen. A small kitchen. | Словарь |
-| 14-word-12.mp3 | bathroom. Where is the bathroom? | Словарь |
-| 14-word-13.mp3 | bedroom. One bedroom. | Словарь |
-| 14-word-14.mp3 | floor. Which floor is it on? | Словарь |
-| 14-word-15.mp3 | lift. Is there a lift? | Словарь |
-| 14-word-16.mp3 | quiet. Is the street quiet? | Словарь |
-| 14-word-17.mp3 | view. Can I view the flat? | Словарь |
+| 14-word-01.mp3 | rent | Словарь |
+| 14-word-02.mp3 | room | Словарь |
+| 14-word-03.mp3 | flat | Словарь |
+| 14-word-04.mp3 | furnished | Словарь |
+| 14-word-05.mp3 | bill | Словарь |
+| 14-word-06.mp3 | included | Словарь |
+| 14-word-07.mp3 | deposit | Словарь |
+| 14-word-08.mp3 | month | Словарь |
+| 14-word-09.mp3 | available | Словарь |
+| 14-word-10.mp3 | move | Словарь |
+| 14-word-11.mp3 | kitchen | Словарь |
+| 14-word-12.mp3 | bathroom | Словарь |
+| 14-word-13.mp3 | bedroom | Словарь |
+| 14-word-14.mp3 | floor | Словарь |
+| 14-word-15.mp3 | lift | Словарь |
+| 14-word-16.mp3 | quiet | Словарь |
+| 14-word-17.mp3 | view | Словарь |
 | 14-example-01.mp3 | Is it a room? | Глава 1 |
 | 14-example-02.mp3 | Is it a flat? | Глава 1 |
 | 14-example-03.mp3 | Is the room furnished? | Глава 2 |
@@ -39,3 +39,27 @@
 | 14-model-02.mp3 | Are heating and water included? | Письмо и речь |
 | 14-model-03.mp3 | Can I view the flat tomorrow? | Письмо и речь |
 | 14-model-04.mp3 | Which floor? Is there a lift in the building? | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-14-01.mp3 | How much is the rent? | Карточка · пример |
+| usage-14-02.mp3 | A quiet room | Карточка · пример |
+| usage-14-03.mp3 | Is the flat available? | Карточка · пример |
+| usage-14-04.mp3 | Is it furnished? | Карточка · пример |
+| usage-14-05.mp3 | What about the bill? | Карточка · пример |
+| usage-14-06.mp3 | Is water included? | Карточка · пример |
+| usage-14-07.mp3 | How much is the deposit? | Карточка · пример |
+| usage-14-08.mp3 | One month | Карточка · пример |
+| usage-14-09.mp3 | Available in June | Карточка · пример |
+| usage-14-10.mp3 | Can I move in? | Карточка · пример |
+| usage-14-11.mp3 | A small kitchen | Карточка · пример |
+| usage-14-12.mp3 | Where is the bathroom? | Карточка · пример |
+| usage-14-13.mp3 | One bedroom | Карточка · пример |
+| usage-14-14.mp3 | Which floor is it on? | Карточка · пример |
+| usage-14-15.mp3 | Is there a lift? | Карточка · пример |
+| usage-14-16.mp3 | Is the street quiet? | Карточка · пример |
+| usage-14-17.mp3 | Can I view the flat? | Карточка · пример |
+| model-14.mp3 | Is there a kitchen? | Разбор · образец |

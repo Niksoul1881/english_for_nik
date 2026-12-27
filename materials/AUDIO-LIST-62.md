@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 62-word-01.mp3 | case. Let’s discuss this case. | Словарь |
-| 62-word-02.mp3 | situation. Describe the situation. | Словарь |
-| 62-word-03.mp3 | challenge. What was the challenge? | Словарь |
-| 62-word-04.mp3 | target. We set a target. | Словарь |
-| 62-word-05.mp3 | customer. The customer called. | Словарь |
-| 62-word-06.mp3 | order. The order was late. | Словарь |
-| 62-word-07.mp3 | delay. There was a delay. | Словарь |
-| 62-word-08.mp3 | investigate. We need to investigate. | Словарь |
-| 62-word-09.mp3 | cause. What was the cause? | Словарь |
-| 62-word-10.mp3 | action. We took action. | Словарь |
-| 62-word-11.mp3 | solution. We found a solution. | Словарь |
-| 62-word-12.mp3 | measure. How do you measure success? | Словарь |
-| 62-word-13.mp3 | outcome. What was the outcome? | Словарь |
-| 62-word-14.mp3 | compare. Let’s compare the dates. | Словарь |
-| 62-word-15.mp3 | before. We met before lunch. | Словарь |
-| 62-word-16.mp3 | after. Call after lunch. | Словарь |
-| 62-word-17.mp3 | lesson. I learnt a lesson. | Словарь |
+| 62-word-01.mp3 | case | Словарь |
+| 62-word-02.mp3 | situation | Словарь |
+| 62-word-03.mp3 | challenge | Словарь |
+| 62-word-04.mp3 | target | Словарь |
+| 62-word-05.mp3 | customer | Словарь |
+| 62-word-06.mp3 | order | Словарь |
+| 62-word-07.mp3 | delay | Словарь |
+| 62-word-08.mp3 | investigate | Словарь |
+| 62-word-09.mp3 | cause | Словарь |
+| 62-word-10.mp3 | action | Словарь |
+| 62-word-11.mp3 | solution | Словарь |
+| 62-word-12.mp3 | measure | Словарь |
+| 62-word-13.mp3 | outcome | Словарь |
+| 62-word-14.mp3 | compare | Словарь |
+| 62-word-15.mp3 | before | Словарь |
+| 62-word-16.mp3 | after | Словарь |
+| 62-word-17.mp3 | lesson | Словарь |
 | 62-example-01.mp3 | There was a problem with dispatch. | Глава 1 |
 | 62-example-02.mp3 | Twelve orders were late. | Глава 1 |
 | 62-example-03.mp3 | My task was to find the delay. | Глава 2 |
@@ -39,3 +39,27 @@
 | 62-model-02.mp3 | Eight orders were late in the second week. We only checked two weeks. | Письмо и речь |
 | 62-model-03.mp3 | I checked the times. The team changed the schedule. | Письмо и речь |
 | 62-model-04.mp3 | We had four fewer late orders. Let’s check next week too. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-62-01.mp3 | Let’s discuss this case. | Карточка · пример |
+| usage-62-02.mp3 | Describe the situation. | Карточка · пример |
+| usage-62-03.mp3 | What was the challenge? | Карточка · пример |
+| usage-62-04.mp3 | We set a target. | Карточка · пример |
+| usage-62-05.mp3 | The customer called. | Карточка · пример |
+| usage-62-06.mp3 | The order was late. | Карточка · пример |
+| usage-62-07.mp3 | There was a delay. | Карточка · пример |
+| usage-62-08.mp3 | We need to investigate. | Карточка · пример |
+| usage-62-09.mp3 | What was the cause? | Карточка · пример |
+| usage-62-10.mp3 | We took action. | Карточка · пример |
+| usage-62-11.mp3 | We found a solution. | Карточка · пример |
+| usage-62-12.mp3 | How do you measure success? | Карточка · пример |
+| usage-62-13.mp3 | What was the outcome? | Карточка · пример |
+| usage-62-14.mp3 | Let’s compare the dates. | Карточка · пример |
+| usage-62-15.mp3 | We met before lunch. | Карточка · пример |
+| usage-62-16.mp3 | Call after lunch. | Карточка · пример |
+| usage-62-17.mp3 | I learnt a lesson. | Карточка · пример |
+| model-62.mp3 | Sales had fallen before I joined the team. | Разбор · образец |

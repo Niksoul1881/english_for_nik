@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 32-word-01.mp3 | week. It’s a busy week. | Словарь |
-| 32-word-02.mp3 | Monday. See you on Monday. | Словарь |
-| 32-word-03.mp3 | Tuesday. Tuesday works for me. | Словарь |
-| 32-word-04.mp3 | Wednesday. Is Wednesday OK? | Словарь |
-| 32-word-05.mp3 | Thursday. We meet on Thursday. | Словарь |
-| 32-word-06.mp3 | Friday. I’m free on Friday. | Словарь |
-| 32-word-07.mp3 | deadline. What’s the deadline? | Словарь |
-| 32-word-08.mp3 | due. The report is due today. | Словарь |
-| 32-word-09.mp3 | task. This task is mine. | Словарь |
-| 32-word-10.mp3 | plan. We need a plan. | Словарь |
-| 32-word-11.mp3 | by. Please call by noon. | Словарь |
-| 32-word-12.mp3 | until. I’m here until six. | Словарь |
-| 32-word-13.mp3 | need. I need more time. | Словарь |
-| 32-word-14.mp3 | complete. Can you complete the task? | Словарь |
-| 32-word-15.mp3 | review. Let’s review the plan. | Словарь |
-| 32-word-16.mp3 | ahead. Let’s plan ahead. | Словарь |
-| 32-word-17.mp3 | schedule. Let’s check the work schedule for next week. | Словарь |
+| 32-word-01.mp3 | week | Словарь |
+| 32-word-02.mp3 | Monday | Словарь |
+| 32-word-03.mp3 | Tuesday | Словарь |
+| 32-word-04.mp3 | Wednesday | Словарь |
+| 32-word-05.mp3 | Thursday | Словарь |
+| 32-word-06.mp3 | Friday | Словарь |
+| 32-word-07.mp3 | deadline | Словарь |
+| 32-word-08.mp3 | due | Словарь |
+| 32-word-09.mp3 | task | Словарь |
+| 32-word-10.mp3 | plan | Словарь |
+| 32-word-11.mp3 | by | Словарь |
+| 32-word-12.mp3 | until | Словарь |
+| 32-word-13.mp3 | need | Словарь |
+| 32-word-14.mp3 | complete | Словарь |
+| 32-word-15.mp3 | review | Словарь |
+| 32-word-16.mp3 | ahead | Словарь |
+| 32-word-17.mp3 | schedule | Словарь |
 | 32-example-01.mp3 | We’ll check the data on Tuesday. | Глава 1 |
 | 32-example-02.mp3 | We’ll meet next week. | Глава 1 |
 | 32-example-03.mp3 | I plan to finish the chart on Monday. | Глава 2 |
@@ -39,3 +39,27 @@
 | 32-model-02.mp3 | Can we move our call from Wednesday to Friday? | Письмо и речь |
 | 32-model-03.mp3 | I’m busy until two. I’ll finish the report by four. | Письмо и речь |
 | 32-model-04.mp3 | When is the report due? Can we review the plan together? | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-32-01.mp3 | It’s a busy week. | Карточка · пример |
+| usage-32-02.mp3 | See you on Monday. | Карточка · пример |
+| usage-32-03.mp3 | Tuesday works for me. | Карточка · пример |
+| usage-32-04.mp3 | Is Wednesday OK? | Карточка · пример |
+| usage-32-05.mp3 | We meet on Thursday. | Карточка · пример |
+| usage-32-06.mp3 | I’m free on Friday. | Карточка · пример |
+| usage-32-07.mp3 | What’s the deadline? | Карточка · пример |
+| usage-32-08.mp3 | The report is due today. | Карточка · пример |
+| usage-32-09.mp3 | This task is mine. | Карточка · пример |
+| usage-32-10.mp3 | We need a plan. | Карточка · пример |
+| usage-32-11.mp3 | Please call by noon. | Карточка · пример |
+| usage-32-12.mp3 | I’m here until six. | Карточка · пример |
+| usage-32-13.mp3 | I need more time. | Карточка · пример |
+| usage-32-14.mp3 | Can you complete the task? | Карточка · пример |
+| usage-32-15.mp3 | Let’s review the plan. | Карточка · пример |
+| usage-32-16.mp3 | Let’s plan ahead. | Карточка · пример |
+| usage-32-17.mp3 | Let’s check the work schedule for next week. | Карточка · пример |
+| model-32.mp3 | I am meeting the team on Monday. | Разбор · образец |

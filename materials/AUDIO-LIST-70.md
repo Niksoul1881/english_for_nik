@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 70-word-01.mp3 | interview. The interview starts soon. | Словарь |
-| 70-word-02.mp3 | candidate. The candidate asked a question. | Словарь |
-| 70-word-03.mp3 | introduce. Please introduce yourself. | Словарь |
-| 70-word-04.mp3 | describe. Describe your role. | Словарь |
-| 70-word-05.mp3 | contribution. What was your contribution? | Словарь |
-| 70-word-06.mp3 | result. Check the result. | Словарь |
-| 70-word-07.mp3 | clarify. Could you clarify the question? | Словарь |
-| 70-word-08.mp3 | limitation. Name one limitation. | Словарь |
-| 70-word-09.mp3 | metric. Which metric changed? | Словарь |
-| 70-word-10.mp3 | explain. Please explain your choice. | Словарь |
-| 70-word-11.mp3 | decision. It was a team decision. | Словарь |
-| 70-word-12.mp3 | risk. We discussed the risk. | Словарь |
-| 70-word-13.mp3 | assumption. Check your assumption. | Словарь |
-| 70-word-14.mp3 | recommendation. What is your recommendation? | Словарь |
-| 70-word-15.mp3 | reflect. Take time to reflect. | Словарь |
-| 70-word-16.mp3 | progress. I can see my progress. | Словарь |
-| 70-word-17.mp3 | practice. I need more practice. | Словарь |
+| 70-word-01.mp3 | interview | Словарь |
+| 70-word-02.mp3 | candidate | Словарь |
+| 70-word-03.mp3 | introduce | Словарь |
+| 70-word-04.mp3 | describe | Словарь |
+| 70-word-05.mp3 | contribution | Словарь |
+| 70-word-06.mp3 | result | Словарь |
+| 70-word-07.mp3 | clarify | Словарь |
+| 70-word-08.mp3 | limitation | Словарь |
+| 70-word-09.mp3 | metric | Словарь |
+| 70-word-10.mp3 | explain | Словарь |
+| 70-word-11.mp3 | decision | Словарь |
+| 70-word-12.mp3 | risk | Словарь |
+| 70-word-13.mp3 | assumption | Словарь |
+| 70-word-14.mp3 | recommendation | Словарь |
+| 70-word-15.mp3 | reflect | Словарь |
+| 70-word-16.mp3 | progress | Словарь |
+| 70-word-17.mp3 | practice | Словарь |
 | 70-example-01.mp3 | I work with sales data. | Глава 1 |
 | 70-example-02.mp3 | Let me use a training example. | Глава 1 |
 | 70-example-03.mp3 | I checked the order numbers myself. | Глава 2 |
@@ -39,3 +39,27 @@
 | 70-model-02.mp3 | We cannot tell whether demand fell. | Письмо и речь |
 | 70-model-03.mp3 | We had a hundred and twenty attempts and a hundred paid orders. | Письмо и речь |
 | 70-model-04.mp3 | Who would I work with? Thank you for your time. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-70-01.mp3 | The interview starts soon. | Карточка · пример |
+| usage-70-02.mp3 | The candidate asked a question. | Карточка · пример |
+| usage-70-03.mp3 | Please introduce yourself. | Карточка · пример |
+| usage-70-04.mp3 | Describe your role. | Карточка · пример |
+| usage-70-05.mp3 | What was your contribution? | Карточка · пример |
+| usage-70-06.mp3 | Check the result. | Карточка · пример |
+| usage-70-07.mp3 | Could you clarify the question? | Карточка · пример |
+| usage-70-08.mp3 | Name one limitation. | Карточка · пример |
+| usage-70-09.mp3 | Which metric changed? | Карточка · пример |
+| usage-70-10.mp3 | Please explain your choice. | Карточка · пример |
+| usage-70-11.mp3 | It was a team decision. | Карточка · пример |
+| usage-70-12.mp3 | We discussed the risk. | Карточка · пример |
+| usage-70-13.mp3 | Check your assumption. | Карточка · пример |
+| usage-70-14.mp3 | What is your recommendation? | Карточка · пример |
+| usage-70-15.mp3 | Take time to reflect. | Карточка · пример |
+| usage-70-16.mp3 | I can see my progress. | Карточка · пример |
+| usage-70-17.mp3 | I need more practice. | Карточка · пример |
+| model-70.mp3 | I am an analyst. Last year I built a sales report. | Разбор · образец |

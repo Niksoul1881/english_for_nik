@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 16-word-01.mp3 | account. My account. | Словарь |
-| 16-word-02.mp3 | open. Can I open an account? | Словарь |
-| 16-word-03.mp3 | bank. At the bank. | Словарь |
-| 16-word-04.mp3 | card. This is my card. | Словарь |
-| 16-word-05.mp3 | cash. I need cash. | Словарь |
-| 16-word-06.mp3 | machine. A cash machine. | Словарь |
-| 16-word-07.mp3 | balance. What is my balance? | Словарь |
-| 16-word-08.mp3 | transfer. Can I transfer money? | Словарь |
-| 16-word-09.mp3 | payment. A card payment. | Словарь |
-| 16-word-10.mp3 | blocked. Is it blocked? | Словарь |
-| 16-word-11.mp3 | contactless. A contactless card. | Словарь |
-| 16-word-12.mp3 | PIN. I need a new PIN. | Словарь |
-| 16-word-13.mp3 | new. A new card. | Словарь |
-| 16-word-14.mp3 | current. A current account. | Словарь |
-| 16-word-15.mp3 | save. I want to save money. | Словарь |
-| 16-word-16.mp3 | help. I need help. | Словарь |
-| 16-word-17.mp3 | replacement. A replacement card. | Словарь |
+| 16-word-01.mp3 | account | Словарь |
+| 16-word-02.mp3 | open | Словарь |
+| 16-word-03.mp3 | bank | Словарь |
+| 16-word-04.mp3 | card | Словарь |
+| 16-word-05.mp3 | cash | Словарь |
+| 16-word-06.mp3 | machine | Словарь |
+| 16-word-07.mp3 | balance | Словарь |
+| 16-word-08.mp3 | transfer | Словарь |
+| 16-word-09.mp3 | payment | Словарь |
+| 16-word-10.mp3 | blocked | Словарь |
+| 16-word-11.mp3 | contactless | Словарь |
+| 16-word-12.mp3 | PIN | Словарь |
+| 16-word-13.mp3 | new | Словарь |
+| 16-word-14.mp3 | current | Словарь |
+| 16-word-15.mp3 | save | Словарь |
+| 16-word-16.mp3 | help | Словарь |
+| 16-word-17.mp3 | replacement | Словарь |
 | 16-example-01.mp3 | I’d like to open an account. | Глава 1 |
 | 16-example-02.mp3 | I’d like a new card. | Глава 1 |
 | 16-example-03.mp3 | Your account or your card? | Глава 2 |
@@ -39,3 +39,27 @@
 | 16-model-02.mp3 | I need help with my card. | Письмо и речь |
 | 16-model-03.mp3 | Is the cash machine working? | Письмо и речь |
 | 16-model-04.mp3 | I need a replacement card. What day can I collect it? | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-16-01.mp3 | My account | Карточка · пример |
+| usage-16-02.mp3 | Can I open an account? | Карточка · пример |
+| usage-16-03.mp3 | At the bank | Карточка · пример |
+| usage-16-04.mp3 | This is my card | Карточка · пример |
+| usage-16-05.mp3 | I need cash | Карточка · пример |
+| usage-16-06.mp3 | A cash machine | Карточка · пример |
+| usage-16-07.mp3 | What is my balance? | Карточка · пример |
+| usage-16-08.mp3 | Can I transfer money? | Карточка · пример |
+| usage-16-09.mp3 | A card payment | Карточка · пример |
+| usage-16-10.mp3 | Is it blocked? | Карточка · пример |
+| usage-16-11.mp3 | A contactless card | Карточка · пример |
+| usage-16-12.mp3 | I need a new PIN | Карточка · пример |
+| usage-16-13.mp3 | A new card | Карточка · пример |
+| usage-16-14.mp3 | A current account | Карточка · пример |
+| usage-16-15.mp3 | I want to save money | Карточка · пример |
+| usage-16-16.mp3 | I need help | Карточка · пример |
+| usage-16-17.mp3 | A replacement card | Карточка · пример |
+| model-16.mp3 | The card doesn’t work. | Разбор · образец |

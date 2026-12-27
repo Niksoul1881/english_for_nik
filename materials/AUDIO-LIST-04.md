@@ -48,3 +48,27 @@
 | 04-extra-6.mp3 | Could you open the report, please? | Слух · С6 |
 | 04-extra-7.mp3 | Do you work with sales data? No, I don’t. | Слух · С7 |
 | 04-extra-8.mp3 | Do you work with reports? Yes, I do. What tool do you use? I use Excel. Sorry, could you repeat that? I use Excel. Do you use Python? No, I don’t. I study Python. I use Excel. | Слух · С8 |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-04-01.mp3 | What do you study? | Карточка · пример |
+| usage-04-02.mp3 | Which report? | Карточка · пример |
+| usage-04-03.mp3 | Where do you work? | Карточка · пример |
+| usage-04-04.mp3 | How do you work with data? | Карточка · пример |
+| usage-04-05.mp3 | Yes, I do. | Карточка · пример |
+| usage-04-06.mp3 | No, I don’t. | Карточка · пример |
+| usage-04-07.mp3 | this file | Карточка · пример |
+| usage-04-08.mp3 | the report | Карточка · пример |
+| usage-04-09.mp3 | I open the report. | Карточка · пример |
+| usage-04-10.mp3 | I find the file. | Карточка · пример |
+| usage-04-11.mp3 | Which file do you mean? | Карточка · пример |
+| usage-04-12.mp3 | Could you repeat that? | Карточка · пример |
+| usage-04-13.mp3 | Could you repeat that again? | Карточка · пример |
+| usage-04-14.mp3 | Could you repeat that, please? | Карточка · пример |
+| usage-04-15.mp3 | Sorry. | Карточка · пример |
+| usage-04-16.mp3 | Could you open the file? | Карточка · пример |
+| usage-04-17.mp3 | Could you repeat that? | Карточка · пример |
+| model-04.mp3 | Are you a student? Do you study English? | Разбор · образец |

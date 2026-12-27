@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 28-word-01.mp3 | work. I work from home. | Словарь |
-| 28-word-02.mp3 | job. I like my job. | Словарь |
-| 28-word-03.mp3 | analyst. She’s an analyst. | Словарь |
-| 28-word-04.mp3 | data. We need more data. | Словарь |
-| 28-word-05.mp3 | sales. Sales are up. | Словарь |
-| 28-word-06.mp3 | team. Our team is small. | Словарь |
-| 28-word-07.mp3 | shop. The shop is open. | Словарь |
-| 28-word-08.mp3 | online. We sell online. | Словарь |
-| 28-word-09.mp3 | report. Here’s the report. | Словарь |
-| 28-word-10.mp3 | check. I check the numbers. | Словарь |
-| 28-word-11.mp3 | write. We write reports. | Словарь |
-| 28-word-12.mp3 | read. I read the news. | Словарь |
-| 28-word-13.mp3 | use. I use Excel. | Словарь |
-| 28-word-14.mp3 | customer. A customer has a question. | Словарь |
-| 28-word-15.mp3 | product. This product is new. | Словарь |
-| 28-word-16.mp3 | price. What’s the price? | Словарь |
-| 28-word-17.mp3 | order. The order is ready. | Словарь |
+| 28-word-01.mp3 | work | Словарь |
+| 28-word-02.mp3 | job | Словарь |
+| 28-word-03.mp3 | analyst | Словарь |
+| 28-word-04.mp3 | data | Словарь |
+| 28-word-05.mp3 | sales | Словарь |
+| 28-word-06.mp3 | team | Словарь |
+| 28-word-07.mp3 | shop | Словарь |
+| 28-word-08.mp3 | online | Словарь |
+| 28-word-09.mp3 | report | Словарь |
+| 28-word-10.mp3 | check | Словарь |
+| 28-word-11.mp3 | write | Словарь |
+| 28-word-12.mp3 | read | Словарь |
+| 28-word-13.mp3 | use | Словарь |
+| 28-word-14.mp3 | customer | Словарь |
+| 28-word-15.mp3 | product | Словарь |
+| 28-word-16.mp3 | price | Словарь |
+| 28-word-17.mp3 | order | Словарь |
 | 28-example-01.mp3 | I’m an analyst. | Глава 1 |
 | 28-example-02.mp3 | I’m a data analyst. | Глава 1 |
 | 28-example-03.mp3 | I have a new job. | Глава 2 |
@@ -39,3 +39,27 @@
 | 28-model-02.mp3 | I check orders and write reports for you. | Письмо и речь |
 | 28-model-03.mp3 | I’m a data analyst. I use Excel at work. | Письмо и речь |
 | 28-model-04.mp3 | I work for an online shop. I check sales data. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-28-01.mp3 | I work from home. | Карточка · пример |
+| usage-28-02.mp3 | I like my job. | Карточка · пример |
+| usage-28-03.mp3 | She’s an analyst. | Карточка · пример |
+| usage-28-04.mp3 | We need more data. | Карточка · пример |
+| usage-28-05.mp3 | Sales are up. | Карточка · пример |
+| usage-28-06.mp3 | Our team is small. | Карточка · пример |
+| usage-28-07.mp3 | The shop is open. | Карточка · пример |
+| usage-28-08.mp3 | We sell online. | Карточка · пример |
+| usage-28-09.mp3 | Here’s the report. | Карточка · пример |
+| usage-28-10.mp3 | I check the numbers. | Карточка · пример |
+| usage-28-11.mp3 | We write reports. | Карточка · пример |
+| usage-28-12.mp3 | I read the news. | Карточка · пример |
+| usage-28-13.mp3 | I use Excel. | Карточка · пример |
+| usage-28-14.mp3 | A customer has a question. | Карточка · пример |
+| usage-28-15.mp3 | This product is new. | Карточка · пример |
+| usage-28-16.mp3 | What’s the price? | Карточка · пример |
+| usage-28-17.mp3 | The order is ready. | Карточка · пример |
+| model-28.mp3 | I work for a shop. I work with data. | Разбор · образец |

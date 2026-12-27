@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 18-word-01.mp3 | nursery. A small nursery. | Словарь |
-| 18-word-02.mp3 | school. Near the school. | Словарь |
-| 18-word-03.mp3 | child. One child. | Словарь |
-| 18-word-04.mp3 | daughter. My daughter. | Словарь |
-| 18-word-05.mp3 | place. Is there a place? | Словарь |
-| 18-word-06.mp3 | register. Can I register online? | Словарь |
-| 18-word-07.mp3 | hours. What are your hours? | Словарь |
-| 18-word-08.mp3 | start. When do you start? | Словарь |
-| 18-word-09.mp3 | finish. When do you finish? | Словарь |
-| 18-word-10.mp3 | day. A full day. | Словарь |
-| 18-word-11.mp3 | list. On the list. | Словарь |
-| 18-word-12.mp3 | wait. How long is the wait? | Словарь |
-| 18-word-13.mp3 | visit. Can we visit? | Словарь |
-| 18-word-14.mp3 | week. Three days a week. | Словарь |
-| 18-word-15.mp3 | morning. Monday morning. | Словарь |
-| 18-word-16.mp3 | afternoon. In the afternoon. | Словарь |
-| 18-word-17.mp3 | available. Is a place available? | Словарь |
+| 18-word-01.mp3 | nursery | Словарь |
+| 18-word-02.mp3 | school | Словарь |
+| 18-word-03.mp3 | child | Словарь |
+| 18-word-04.mp3 | daughter | Словарь |
+| 18-word-05.mp3 | place | Словарь |
+| 18-word-06.mp3 | register | Словарь |
+| 18-word-07.mp3 | hours | Словарь |
+| 18-word-08.mp3 | start | Словарь |
+| 18-word-09.mp3 | finish | Словарь |
+| 18-word-10.mp3 | day | Словарь |
+| 18-word-11.mp3 | list | Словарь |
+| 18-word-12.mp3 | wait | Словарь |
+| 18-word-13.mp3 | visit | Словарь |
+| 18-word-14.mp3 | week | Словарь |
+| 18-word-15.mp3 | morning | Словарь |
+| 18-word-16.mp3 | afternoon | Словарь |
+| 18-word-17.mp3 | available | Словарь |
 | 18-example-01.mp3 | Is there a place for my daughter? | Глава 1 |
 | 18-example-02.mp3 | Do you have a place on Monday? | Глава 1 |
 | 18-example-03.mp3 | Can I register my child? | Глава 2 |
@@ -39,3 +39,27 @@
 | 18-model-02.mp3 | Can we visit on Friday morning? | Письмо и речь |
 | 18-model-03.mp3 | Is a full day available? | Письмо и речь |
 | 18-model-04.mp3 | How do I register my daughter? | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-18-01.mp3 | A small nursery | Карточка · пример |
+| usage-18-02.mp3 | Near the school | Карточка · пример |
+| usage-18-03.mp3 | One child | Карточка · пример |
+| usage-18-04.mp3 | My daughter | Карточка · пример |
+| usage-18-05.mp3 | Is there a place? | Карточка · пример |
+| usage-18-06.mp3 | Can I register online? | Карточка · пример |
+| usage-18-07.mp3 | What are your hours? | Карточка · пример |
+| usage-18-08.mp3 | When do you start? | Карточка · пример |
+| usage-18-09.mp3 | When do you finish? | Карточка · пример |
+| usage-18-10.mp3 | A full day | Карточка · пример |
+| usage-18-11.mp3 | On the list | Карточка · пример |
+| usage-18-12.mp3 | How long is the wait? | Карточка · пример |
+| usage-18-13.mp3 | Can we visit? | Карточка · пример |
+| usage-18-14.mp3 | Three days a week | Карточка · пример |
+| usage-18-15.mp3 | Monday morning | Карточка · пример |
+| usage-18-16.mp3 | In the afternoon | Карточка · пример |
+| usage-18-17.mp3 | Is a place available? | Карточка · пример |
+| model-18.mp3 | Is there a place for my son? | Разбор · образец |

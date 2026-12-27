@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 42-word-01.mp3 | friend. I’m meeting a friend. | Словарь |
-| 42-word-02.mp3 | write. Please write to me. | Словарь |
-| 42-word-03.mp3 | invite. Can I invite a friend? | Словарь |
-| 42-word-04.mp3 | join. Can you join us? | Словарь |
-| 42-word-05.mp3 | visit. We plan to visit friends. | Словарь |
-| 42-word-06.mp3 | free. Are you free tomorrow? | Словарь |
-| 42-word-07.mp3 | weekend. Have a good weekend. | Словарь |
-| 42-word-08.mp3 | form. Can I get a form? | Словарь |
-| 42-word-09.mp3 | application. I sent my application. | Словарь |
-| 42-word-10.mp3 | course. When does the course start? | Словарь |
-| 42-word-11.mp3 | place. Is there a place for me? | Словарь |
-| 42-word-12.mp3 | date. Please confirm the date. | Словарь |
-| 42-word-13.mp3 | start. What time do we start? | Словарь |
-| 42-word-14.mp3 | information. I need more information. | Словарь |
-| 42-word-15.mp3 | contact. How can I contact you? | Словарь |
-| 42-word-16.mp3 | interested. I’m interested in the course. | Словарь |
-| 42-word-17.mp3 | soon. I hope to see you again soon. | Словарь |
+| 42-word-01.mp3 | friend | Словарь |
+| 42-word-02.mp3 | write | Словарь |
+| 42-word-03.mp3 | invite | Словарь |
+| 42-word-04.mp3 | join | Словарь |
+| 42-word-05.mp3 | visit | Словарь |
+| 42-word-06.mp3 | free | Словарь |
+| 42-word-07.mp3 | weekend | Словарь |
+| 42-word-08.mp3 | form | Словарь |
+| 42-word-09.mp3 | application | Словарь |
+| 42-word-10.mp3 | course | Словарь |
+| 42-word-11.mp3 | place | Словарь |
+| 42-word-12.mp3 | date | Словарь |
+| 42-word-13.mp3 | start | Словарь |
+| 42-word-14.mp3 | information | Словарь |
+| 42-word-15.mp3 | contact | Словарь |
+| 42-word-16.mp3 | interested | Словарь |
+| 42-word-17.mp3 | soon | Словарь |
 | 42-example-01.mp3 | Hi! Are you free on Saturday? | Глава 1 |
 | 42-example-02.mp3 | Hello. I’m writing about the evening course. | Глава 1 |
 | 42-example-03.mp3 | Would you like to meet on Sunday? | Глава 2 |
@@ -39,3 +39,27 @@
 | 42-model-02.mp3 | Hello. I’d like to join the evening course. Is there a place available? | Письмо и речь |
 | 42-model-03.mp3 | Would you like to join us this weekend? | Письмо и речь |
 | 42-model-04.mp3 | Is the class free? Do I need an application form? | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-42-01.mp3 | I’m meeting a friend. | Карточка · пример |
+| usage-42-02.mp3 | Please write to me. | Карточка · пример |
+| usage-42-03.mp3 | Can I invite a friend? | Карточка · пример |
+| usage-42-04.mp3 | Can you join us? | Карточка · пример |
+| usage-42-05.mp3 | We plan to visit friends. | Карточка · пример |
+| usage-42-06.mp3 | Are you free tomorrow? | Карточка · пример |
+| usage-42-07.mp3 | Have a good weekend. | Карточка · пример |
+| usage-42-08.mp3 | Can I get a form? | Карточка · пример |
+| usage-42-09.mp3 | I sent my application. | Карточка · пример |
+| usage-42-10.mp3 | When does the course start? | Карточка · пример |
+| usage-42-11.mp3 | Is there a place for me? | Карточка · пример |
+| usage-42-12.mp3 | Please confirm the date. | Карточка · пример |
+| usage-42-13.mp3 | What time do we start? | Карточка · пример |
+| usage-42-14.mp3 | I need more information. | Карточка · пример |
+| usage-42-15.mp3 | How can I contact you? | Карточка · пример |
+| usage-42-16.mp3 | I’m interested in the course. | Карточка · пример |
+| usage-42-17.mp3 | I hope to see you again soon. | Карточка · пример |
+| model-42.mp3 | I would like to apply. | Разбор · образец |

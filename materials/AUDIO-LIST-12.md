@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 12-word-01.mp3 | doctor. I need a doctor. | Словарь |
-| 12-word-02.mp3 | appointment. An appointment, please. | Словарь |
-| 12-word-03.mp3 | book. Can I book a visit? | Словарь |
-| 12-word-04.mp3 | pain. I have pain here. | Словарь |
-| 12-word-05.mp3 | headache. I have a headache. | Словарь |
-| 12-word-06.mp3 | cough. I have a cough. | Словарь |
-| 12-word-07.mp3 | fever. I have a fever. | Словарь |
-| 12-word-08.mp3 | throat. My throat hurts. | Словарь |
-| 12-word-09.mp3 | sore. My throat is sore. | Словарь |
-| 12-word-10.mp3 | feel. I feel better. | Словарь |
-| 12-word-11.mp3 | sick. I feel sick. | Словарь |
-| 12-word-12.mp3 | since. Since Monday. | Словарь |
-| 12-word-13.mp3 | yesterday. Yesterday morning. | Словарь |
-| 12-word-14.mp3 | today. Is today possible? | Словарь |
-| 12-word-15.mp3 | available. Is the doctor available? | Словарь |
-| 12-word-16.mp3 | clinic. At the clinic. | Словарь |
-| 12-word-17.mp3 | urgent. Is it urgent? | Словарь |
+| 12-word-01.mp3 | doctor | Словарь |
+| 12-word-02.mp3 | appointment | Словарь |
+| 12-word-03.mp3 | book | Словарь |
+| 12-word-04.mp3 | pain | Словарь |
+| 12-word-05.mp3 | headache | Словарь |
+| 12-word-06.mp3 | cough | Словарь |
+| 12-word-07.mp3 | fever | Словарь |
+| 12-word-08.mp3 | throat | Словарь |
+| 12-word-09.mp3 | sore | Словарь |
+| 12-word-10.mp3 | feel | Словарь |
+| 12-word-11.mp3 | sick | Словарь |
+| 12-word-12.mp3 | since | Словарь |
+| 12-word-13.mp3 | yesterday | Словарь |
+| 12-word-14.mp3 | today | Словарь |
+| 12-word-15.mp3 | available | Словарь |
+| 12-word-16.mp3 | clinic | Словарь |
+| 12-word-17.mp3 | urgent | Словарь |
 | 12-example-01.mp3 | Can I book an appointment? | Глава 1 |
 | 12-example-02.mp3 | I’d like to see a doctor. | Глава 1 |
 | 12-example-03.mp3 | Is the doctor available today? | Глава 2 |
@@ -39,3 +39,27 @@
 | 12-model-02.mp3 | I have a headache. Since Friday. | Письмо и речь |
 | 12-model-03.mp3 | Is the doctor available on Monday? | Письмо и речь |
 | 12-model-04.mp3 | Today at four. Thank you. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-12-01.mp3 | I need a doctor | Карточка · пример |
+| usage-12-02.mp3 | An appointment, please | Карточка · пример |
+| usage-12-03.mp3 | Can I book a visit? | Карточка · пример |
+| usage-12-04.mp3 | I have pain here | Карточка · пример |
+| usage-12-05.mp3 | I have a headache | Карточка · пример |
+| usage-12-06.mp3 | I have a cough | Карточка · пример |
+| usage-12-07.mp3 | I have a fever | Карточка · пример |
+| usage-12-08.mp3 | My throat hurts | Карточка · пример |
+| usage-12-09.mp3 | My throat is sore | Карточка · пример |
+| usage-12-10.mp3 | I feel better | Карточка · пример |
+| usage-12-11.mp3 | I feel sick | Карточка · пример |
+| usage-12-12.mp3 | Since Monday | Карточка · пример |
+| usage-12-13.mp3 | Yesterday morning | Карточка · пример |
+| usage-12-14.mp3 | Is today possible? | Карточка · пример |
+| usage-12-15.mp3 | Is the doctor available? | Карточка · пример |
+| usage-12-16.mp3 | At the clinic | Карточка · пример |
+| usage-12-17.mp3 | Is it urgent? | Карточка · пример |
+| model-12.mp3 | Can I book an appointment? | Разбор · образец |

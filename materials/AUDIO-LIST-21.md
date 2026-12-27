@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 21-word-01.mp3 | family. My family. | Словарь |
-| 21-word-02.mp3 | mother. This is my mother. | Словарь |
-| 21-word-03.mp3 | father. My father is here. | Словарь |
-| 21-word-04.mp3 | parent. I’m a parent. | Словарь |
-| 21-word-05.mp3 | wife. My wife is at home. | Словарь |
-| 21-word-06.mp3 | husband. Her husband is here. | Словарь |
-| 21-word-07.mp3 | sister. My sister is busy. | Словарь |
-| 21-word-08.mp3 | brother. This is my brother. | Словарь |
-| 21-word-09.mp3 | baby. The baby is asleep. | Словарь |
-| 21-word-10.mp3 | daughter. Our daughter is here. | Словарь |
-| 21-word-11.mp3 | our. Our kitchen. | Словарь |
-| 21-word-12.mp3 | their. Their flat is small. | Словарь |
-| 21-word-13.mp3 | his. His new phone. | Словарь |
-| 21-word-14.mp3 | her. This is her room. | Словарь |
-| 21-word-15.mp3 | house. We live in a house. | Словарь |
-| 21-word-16.mp3 | garden. In the garden. | Словарь |
-| 21-word-17.mp3 | living. The living room. | Словарь |
+| 21-word-01.mp3 | family | Словарь |
+| 21-word-02.mp3 | mother | Словарь |
+| 21-word-03.mp3 | father | Словарь |
+| 21-word-04.mp3 | parent | Словарь |
+| 21-word-05.mp3 | wife | Словарь |
+| 21-word-06.mp3 | husband | Словарь |
+| 21-word-07.mp3 | sister | Словарь |
+| 21-word-08.mp3 | brother | Словарь |
+| 21-word-09.mp3 | baby | Словарь |
+| 21-word-10.mp3 | daughter | Словарь |
+| 21-word-11.mp3 | our | Словарь |
+| 21-word-12.mp3 | their | Словарь |
+| 21-word-13.mp3 | his | Словарь |
+| 21-word-14.mp3 | her | Словарь |
+| 21-word-15.mp3 | house | Словарь |
+| 21-word-16.mp3 | garden | Словарь |
+| 21-word-17.mp3 | living | Словарь |
 | 21-example-01.mp3 | This is our daughter. | Глава 1 |
 | 21-example-02.mp3 | These are my parents. | Глава 1 |
 | 21-example-03.mp3 | This is his phone. | Глава 2 |
@@ -39,3 +39,27 @@
 | 21-model-02.mp3 | This is their garden. | Письмо и речь |
 | 21-model-03.mp3 | My brother and I are at home. | Письмо и речь |
 | 21-model-04.mp3 | This is my daughter’s room. This is the living room. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-21-01.mp3 | My family | Карточка · пример |
+| usage-21-02.mp3 | This is my mother | Карточка · пример |
+| usage-21-03.mp3 | My father is here | Карточка · пример |
+| usage-21-04.mp3 | I’m a parent | Карточка · пример |
+| usage-21-05.mp3 | My wife is at home | Карточка · пример |
+| usage-21-06.mp3 | Her husband is here | Карточка · пример |
+| usage-21-07.mp3 | My sister is busy | Карточка · пример |
+| usage-21-08.mp3 | This is my brother | Карточка · пример |
+| usage-21-09.mp3 | The baby is asleep | Карточка · пример |
+| usage-21-10.mp3 | Our daughter is here | Карточка · пример |
+| usage-21-11.mp3 | Our kitchen | Карточка · пример |
+| usage-21-12.mp3 | Their flat is small | Карточка · пример |
+| usage-21-13.mp3 | His new phone | Карточка · пример |
+| usage-21-14.mp3 | This is her room | Карточка · пример |
+| usage-21-15.mp3 | We live in a house | Карточка · пример |
+| usage-21-16.mp3 | In the garden | Карточка · пример |
+| usage-21-17.mp3 | The living room | Карточка · пример |
+| model-21.mp3 | This is her book. | Разбор · образец |

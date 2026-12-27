@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 26-word-01.mp3 | can. Can I sit here? | Словарь |
-| 26-word-02.mp3 | could. Could I have some water? | Словарь |
-| 26-word-03.mp3 | would. Would you help me? | Словарь |
-| 26-word-04.mp3 | please. Two coffees, please. | Словарь |
-| 26-word-05.mp3 | help. I need help. | Словарь |
-| 26-word-06.mp3 | ask. Can I ask you something? | Словарь |
-| 26-word-07.mp3 | pass. Please pass the salt. | Словарь |
-| 26-word-08.mp3 | bring. Could you bring my bag? | Словарь |
-| 26-word-09.mp3 | open. Can I open this box? | Словарь |
-| 26-word-10.mp3 | close. Please close the door. | Словарь |
-| 26-word-11.mp3 | wait. Can you wait here? | Словарь |
-| 26-word-12.mp3 | repeat. Could you repeat that? | Словарь |
-| 26-word-13.mp3 | slowly. Please speak slowly. | Словарь |
-| 26-word-14.mp3 | again. Can I try again? | Словарь |
-| 26-word-15.mp3 | mind. Would you mind waiting? | Словарь |
-| 26-word-16.mp3 | favour. Can you do me a favour? | Словарь |
-| 26-word-17.mp3 | send. Could you send the file? | Словарь |
+| 26-word-01.mp3 | can | Словарь |
+| 26-word-02.mp3 | could | Словарь |
+| 26-word-03.mp3 | would | Словарь |
+| 26-word-04.mp3 | please | Словарь |
+| 26-word-05.mp3 | help | Словарь |
+| 26-word-06.mp3 | ask | Словарь |
+| 26-word-07.mp3 | pass | Словарь |
+| 26-word-08.mp3 | bring | Словарь |
+| 26-word-09.mp3 | open | Словарь |
+| 26-word-10.mp3 | close | Словарь |
+| 26-word-11.mp3 | wait | Словарь |
+| 26-word-12.mp3 | repeat | Словарь |
+| 26-word-13.mp3 | slowly | Словарь |
+| 26-word-14.mp3 | again | Словарь |
+| 26-word-15.mp3 | mind | Словарь |
+| 26-word-16.mp3 | favour | Словарь |
+| 26-word-17.mp3 | send | Словарь |
 | 26-example-01.mp3 | Can I close the window? | Глава 1 |
 | 26-example-02.mp3 | Can you close the window? | Глава 1 |
 | 26-example-03.mp3 | Can you check this? | Глава 2 |
@@ -39,3 +39,27 @@
 | 26-model-02.mp3 | Sorry, I can’t help now. Can I help tomorrow? | Письмо и речь |
 | 26-model-03.mp3 | Can I open the door? Thank you. | Письмо и речь |
 | 26-model-04.mp3 | Could you speak slowly, please? Could you repeat the last question? | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-26-01.mp3 | Can I sit here? | Карточка · пример |
+| usage-26-02.mp3 | Could I have some water? | Карточка · пример |
+| usage-26-03.mp3 | Would you help me? | Карточка · пример |
+| usage-26-04.mp3 | Two coffees, please. | Карточка · пример |
+| usage-26-05.mp3 | I need help. | Карточка · пример |
+| usage-26-06.mp3 | Can I ask you something? | Карточка · пример |
+| usage-26-07.mp3 | Please pass the salt. | Карточка · пример |
+| usage-26-08.mp3 | Could you bring my bag? | Карточка · пример |
+| usage-26-09.mp3 | Can I open this box? | Карточка · пример |
+| usage-26-10.mp3 | Please close the door. | Карточка · пример |
+| usage-26-11.mp3 | Can you wait here? | Карточка · пример |
+| usage-26-12.mp3 | Could you repeat that? | Карточка · пример |
+| usage-26-13.mp3 | Please speak slowly. | Карточка · пример |
+| usage-26-14.mp3 | Can I try again? | Карточка · пример |
+| usage-26-15.mp3 | Would you mind waiting? | Карточка · пример |
+| usage-26-16.mp3 | Can you do me a favour? | Карточка · пример |
+| usage-26-17.mp3 | Could you send the file? | Карточка · пример |
+| model-26.mp3 | Could you help me? | Разбор · образец |

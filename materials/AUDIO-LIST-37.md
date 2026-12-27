@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 37-word-01.mp3 | question. I have a question. | Словарь |
-| 37-word-02.mp3 | answer. I need an answer. | Словарь |
-| 37-word-03.mp3 | who. Who is free today? | Словарь |
-| 37-word-04.mp3 | what. What is the problem? | Словарь |
-| 37-word-05.mp3 | when. When can we talk? | Словарь |
-| 37-word-06.mp3 | where. Where is the file? | Словарь |
-| 37-word-07.mp3 | why. Why is it late? | Словарь |
-| 37-word-08.mp3 | how. How can I help? | Словарь |
-| 37-word-09.mp3 | which. Which one is yours? | Словарь |
-| 37-word-10.mp3 | whose. Whose laptop is this? | Словарь |
-| 37-word-11.mp3 | often. How often do you travel? | Словарь |
-| 37-word-12.mp3 | long. How long is the call? | Словарь |
-| 37-word-13.mp3 | many. How many orders are there? | Словарь |
-| 37-word-14.mp3 | much. How much time do we have? | Словарь |
-| 37-word-15.mp3 | exactly. Where exactly is it? | Словарь |
-| 37-word-16.mp3 | mean. What do you mean? | Словарь |
-| 37-word-17.mp3 | detail. Can I check one detail? | Словарь |
+| 37-word-01.mp3 | question | Словарь |
+| 37-word-02.mp3 | answer | Словарь |
+| 37-word-03.mp3 | who | Словарь |
+| 37-word-04.mp3 | what | Словарь |
+| 37-word-05.mp3 | when | Словарь |
+| 37-word-06.mp3 | where | Словарь |
+| 37-word-07.mp3 | why | Словарь |
+| 37-word-08.mp3 | how | Словарь |
+| 37-word-09.mp3 | which | Словарь |
+| 37-word-10.mp3 | whose | Словарь |
+| 37-word-11.mp3 | often | Словарь |
+| 37-word-12.mp3 | long | Словарь |
+| 37-word-13.mp3 | many | Словарь |
+| 37-word-14.mp3 | much | Словарь |
+| 37-word-15.mp3 | exactly | Словарь |
+| 37-word-16.mp3 | mean | Словарь |
+| 37-word-17.mp3 | detail | Словарь |
 | 37-example-01.mp3 | When is the meeting? | Глава 1 |
 | 37-example-02.mp3 | Where is the meeting? | Глава 1 |
 | 37-example-03.mp3 | When do you check orders? | Глава 2 |
@@ -39,3 +39,27 @@
 | 37-model-02.mp3 | When is the call? How long is it? | Письмо и речь |
 | 37-model-03.mp3 | How many orders did we get yesterday? | Письмо и речь |
 | 37-model-04.mp3 | Which file do you need? Why do you need it? | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-37-01.mp3 | I have a question. | Карточка · пример |
+| usage-37-02.mp3 | I need an answer. | Карточка · пример |
+| usage-37-03.mp3 | Who is free today? | Карточка · пример |
+| usage-37-04.mp3 | What is the problem? | Карточка · пример |
+| usage-37-05.mp3 | When can we talk? | Карточка · пример |
+| usage-37-06.mp3 | Where is the file? | Карточка · пример |
+| usage-37-07.mp3 | Why is it late? | Карточка · пример |
+| usage-37-08.mp3 | How can I help? | Карточка · пример |
+| usage-37-09.mp3 | Which one is yours? | Карточка · пример |
+| usage-37-10.mp3 | Whose laptop is this? | Карточка · пример |
+| usage-37-11.mp3 | How often do you travel? | Карточка · пример |
+| usage-37-12.mp3 | How long is the call? | Карточка · пример |
+| usage-37-13.mp3 | How many orders are there? | Карточка · пример |
+| usage-37-14.mp3 | How much time do we have? | Карточка · пример |
+| usage-37-15.mp3 | Where exactly is it? | Карточка · пример |
+| usage-37-16.mp3 | What do you mean? | Карточка · пример |
+| usage-37-17.mp3 | Can I check one detail? | Карточка · пример |
+| model-37.mp3 | Who called you? Who did you call? | Разбор · образец |

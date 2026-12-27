@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 36-word-01.mp3 | yesterday. Yesterday I checked the prices. | Словарь |
-| 36-word-02.mp3 | today. Today I’m working on sales. | Словарь |
-| 36-word-03.mp3 | tomorrow. Can we finish tomorrow? | Словарь |
-| 36-word-04.mp3 | progress. We made progress. | Словарь |
-| 36-word-05.mp3 | blocker. Is there a blocker? | Словарь |
-| 36-word-06.mp3 | task. My first task is done. | Словарь |
-| 36-word-07.mp3 | access. I need access to the file. | Словарь |
-| 36-word-08.mp3 | permission. I have permission to edit. | Словарь |
-| 36-word-09.mp3 | issue. There’s an issue with the data. | Словарь |
-| 36-word-10.mp3 | need. We need a new report. | Словарь |
-| 36-word-11.mp3 | finish. I can finish today. | Словарь |
-| 36-word-12.mp3 | start. When can we start? | Словарь |
-| 36-word-13.mp3 | test. The test is ready. | Словарь |
-| 36-word-14.mp3 | wait. Can you wait until tomorrow? | Словарь |
-| 36-word-15.mp3 | team. Our team needs help. | Словарь |
-| 36-word-16.mp3 | help. Could you help us? | Словарь |
-| 36-word-17.mp3 | stuck. I’m stuck on this task. | Словарь |
+| 36-word-01.mp3 | yesterday | Словарь |
+| 36-word-02.mp3 | today | Словарь |
+| 36-word-03.mp3 | tomorrow | Словарь |
+| 36-word-04.mp3 | progress | Словарь |
+| 36-word-05.mp3 | blocker | Словарь |
+| 36-word-06.mp3 | task | Словарь |
+| 36-word-07.mp3 | access | Словарь |
+| 36-word-08.mp3 | permission | Словарь |
+| 36-word-09.mp3 | issue | Словарь |
+| 36-word-10.mp3 | need | Словарь |
+| 36-word-11.mp3 | finish | Словарь |
+| 36-word-12.mp3 | start | Словарь |
+| 36-word-13.mp3 | test | Словарь |
+| 36-word-14.mp3 | wait | Словарь |
+| 36-word-15.mp3 | team | Словарь |
+| 36-word-16.mp3 | help | Словарь |
+| 36-word-17.mp3 | stuck | Словарь |
 | 36-example-01.mp3 | Yesterday I finished two reports. | Глава 1 |
 | 36-example-02.mp3 | I checked the prices but didn’t check the orders. | Глава 1 |
 | 36-example-03.mp3 | Today I’m fixing the chart. | Глава 2 |
@@ -39,3 +39,27 @@
 | 36-model-02.mp3 | Could you give me access to the report before lunch? | Письмо и речь |
 | 36-model-03.mp3 | I can’t start the test without the file. | Письмо и речь |
 | 36-model-04.mp3 | I finished the first task. I’m checking the data now. No blockers. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-36-01.mp3 | Yesterday I checked the prices. | Карточка · пример |
+| usage-36-02.mp3 | Today I’m working on sales. | Карточка · пример |
+| usage-36-03.mp3 | Can we finish tomorrow? | Карточка · пример |
+| usage-36-04.mp3 | We made progress. | Карточка · пример |
+| usage-36-05.mp3 | Is there a blocker? | Карточка · пример |
+| usage-36-06.mp3 | My first task is done. | Карточка · пример |
+| usage-36-07.mp3 | I need access to the file. | Карточка · пример |
+| usage-36-08.mp3 | I have permission to edit. | Карточка · пример |
+| usage-36-09.mp3 | There’s an issue with the data. | Карточка · пример |
+| usage-36-10.mp3 | We need a new report. | Карточка · пример |
+| usage-36-11.mp3 | I can finish today. | Карточка · пример |
+| usage-36-12.mp3 | When can we start? | Карточка · пример |
+| usage-36-13.mp3 | The test is ready. | Карточка · пример |
+| usage-36-14.mp3 | Can you wait until tomorrow? | Карточка · пример |
+| usage-36-15.mp3 | Our team needs help. | Карточка · пример |
+| usage-36-16.mp3 | Could you help us? | Карточка · пример |
+| usage-36-17.mp3 | I’m stuck on this task. | Карточка · пример |
+| model-36.mp3 | I checked the file. I am fixing an error now. | Разбор · образец |

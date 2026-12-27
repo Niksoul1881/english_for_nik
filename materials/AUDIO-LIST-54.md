@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 54-word-01.mp3 | query. What does this query do? | Словарь |
-| 54-word-02.mp3 | table. Open the orders table. | Словарь |
-| 54-word-03.mp3 | column. This column shows the price. | Словарь |
-| 54-word-04.mp3 | row. The first row in the table shows one order. | Словарь |
-| 54-word-05.mp3 | select. Select a column. | Словарь |
-| 54-word-06.mp3 | filter. We filter the orders. | Словарь |
-| 54-word-07.mp3 | group. Group the results by shop. | Словарь |
-| 54-word-08.mp3 | sort. Sort the list by date. | Словарь |
-| 54-word-09.mp3 | count. Count the rows. | Словарь |
-| 54-word-10.mp3 | join. We can join two tables. | Словарь |
-| 54-word-11.mp3 | order. The order is new. | Словарь |
-| 54-word-12.mp3 | value. Check the value. | Словарь |
-| 54-word-13.mp3 | null. The database returns a null value. | Словарь |
-| 54-word-14.mp3 | key. We need a common key. | Словарь |
-| 54-word-15.mp3 | record. We record every sale. | Словарь |
-| 54-word-16.mp3 | match. The numbers match. | Словарь |
-| 54-word-17.mp3 | database. The database has three tables. | Словарь |
+| 54-word-01.mp3 | query | Словарь |
+| 54-word-02.mp3 | table | Словарь |
+| 54-word-03.mp3 | column | Словарь |
+| 54-word-04.mp3 | row | Словарь |
+| 54-word-05.mp3 | select | Словарь |
+| 54-word-06.mp3 | filter | Словарь |
+| 54-word-07.mp3 | group | Словарь |
+| 54-word-08.mp3 | sort | Словарь |
+| 54-word-09.mp3 | count | Словарь |
+| 54-word-10.mp3 | join | Словарь |
+| 54-word-11.mp3 | order | Словарь |
+| 54-word-12.mp3 | value | Словарь |
+| 54-word-13.mp3 | null | Словарь |
+| 54-word-14.mp3 | key | Словарь |
+| 54-word-15.mp3 | record | Словарь |
+| 54-word-16.mp3 | match | Словарь |
+| 54-word-17.mp3 | database | Словарь |
 | 54-example-01.mp3 | The table contains five rows. | Глава 1 |
 | 54-example-02.mp3 | Each row represents one order. | Глава 1 |
 | 54-example-03.mp3 | The query reads data from the orders table. | Глава 2 |
@@ -39,3 +39,27 @@
 | 54-model-02.mp3 | Keep only paid orders. Group them by shop and count the rows. | Письмо и речь |
 | 54-model-03.mp3 | Shop A has two paid orders. Shop B has one. | Письмо и речь |
 | 54-model-04.mp3 | Do we need to include shops with no paid orders? | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-54-01.mp3 | What does this query do? | Карточка · пример |
+| usage-54-02.mp3 | Open the orders table. | Карточка · пример |
+| usage-54-03.mp3 | This column shows the price. | Карточка · пример |
+| usage-54-04.mp3 | The first row in the table shows one order. | Карточка · пример |
+| usage-54-05.mp3 | Select a column. | Карточка · пример |
+| usage-54-06.mp3 | We filter the orders. | Карточка · пример |
+| usage-54-07.mp3 | Group the results by shop. | Карточка · пример |
+| usage-54-08.mp3 | Sort the list by date. | Карточка · пример |
+| usage-54-09.mp3 | Count the rows. | Карточка · пример |
+| usage-54-10.mp3 | We can join two tables. | Карточка · пример |
+| usage-54-11.mp3 | The order is new. | Карточка · пример |
+| usage-54-12.mp3 | Check the value. | Карточка · пример |
+| usage-54-13.mp3 | The database returns a null value. | Карточка · пример |
+| usage-54-14.mp3 | We need a common key. | Карточка · пример |
+| usage-54-15.mp3 | We record every sale. | Карточка · пример |
+| usage-54-16.mp3 | The numbers match. | Карточка · пример |
+| usage-54-17.mp3 | The database has three tables. | Карточка · пример |
+| model-54.mp3 | We group orders by country. | Разбор · образец |

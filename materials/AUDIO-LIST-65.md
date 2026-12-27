@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 65-word-01.mp3 | call. Let’s start the call. | Словарь |
-| 65-word-02.mp3 | agenda. What’s on the agenda? | Словарь |
-| 65-word-03.mp3 | join. Can you join us? | Словарь |
-| 65-word-04.mp3 | host. Who is the host? | Словарь |
-| 65-word-05.mp3 | invite. Please invite the team. | Словарь |
-| 65-word-06.mp3 | mute. Can you mute your microphone? | Словарь |
-| 65-word-07.mp3 | camera. My camera is off. | Словарь |
-| 65-word-08.mp3 | screen. Can you see my screen? | Словарь |
-| 65-word-09.mp3 | share. I’ll share the file. | Словарь |
-| 65-word-10.mp3 | hear. Can you hear me? | Словарь |
-| 65-word-11.mp3 | connection. The connection is poor. | Словарь |
-| 65-word-12.mp3 | break. Let’s take a break. | Словарь |
-| 65-word-13.mp3 | interrupt. Sorry to interrupt. | Словарь |
-| 65-word-14.mp3 | summary. I’ll send a summary. | Словарь |
-| 65-word-15.mp3 | agree. I agree with you. | Словарь |
-| 65-word-16.mp3 | note. I’ll make a note. | Словарь |
-| 65-word-17.mp3 | finish. When do we finish? | Словарь |
+| 65-word-01.mp3 | call | Словарь |
+| 65-word-02.mp3 | agenda | Словарь |
+| 65-word-03.mp3 | join | Словарь |
+| 65-word-04.mp3 | host | Словарь |
+| 65-word-05.mp3 | invite | Словарь |
+| 65-word-06.mp3 | mute | Словарь |
+| 65-word-07.mp3 | camera | Словарь |
+| 65-word-08.mp3 | screen | Словарь |
+| 65-word-09.mp3 | share | Словарь |
+| 65-word-10.mp3 | hear | Словарь |
+| 65-word-11.mp3 | connection | Словарь |
+| 65-word-12.mp3 | break | Словарь |
+| 65-word-13.mp3 | interrupt | Словарь |
+| 65-word-14.mp3 | summary | Словарь |
+| 65-word-15.mp3 | agree | Словарь |
+| 65-word-16.mp3 | note | Словарь |
+| 65-word-17.mp3 | finish | Словарь |
 | 65-example-01.mp3 | We’re here to agree on a date. | Глава 1 |
 | 65-example-02.mp3 | Let’s check the report together. | Глава 1 |
 | 65-example-03.mp3 | I’m sharing my screen now. | Глава 2 |
@@ -39,3 +39,27 @@
 | 65-model-02.mp3 | I’ll send the file today. We’ll talk tomorrow. | Письмо и речь |
 | 65-model-03.mp3 | Could you repeat the meeting time? | Письмо и речь |
 | 65-model-04.mp3 | Thanks, everyone. I’ll send a summary by five. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-65-01.mp3 | Let’s start the call. | Карточка · пример |
+| usage-65-02.mp3 | What’s on the agenda? | Карточка · пример |
+| usage-65-03.mp3 | Can you join us? | Карточка · пример |
+| usage-65-04.mp3 | Who is the host? | Карточка · пример |
+| usage-65-05.mp3 | Please invite the team. | Карточка · пример |
+| usage-65-06.mp3 | Can you mute your microphone? | Карточка · пример |
+| usage-65-07.mp3 | My camera is off. | Карточка · пример |
+| usage-65-08.mp3 | Can you see my screen? | Карточка · пример |
+| usage-65-09.mp3 | I’ll share the file. | Карточка · пример |
+| usage-65-10.mp3 | Can you hear me? | Карточка · пример |
+| usage-65-11.mp3 | The connection is poor. | Карточка · пример |
+| usage-65-12.mp3 | Let’s take a break. | Карточка · пример |
+| usage-65-13.mp3 | Sorry to interrupt. | Карточка · пример |
+| usage-65-14.mp3 | I’ll send a summary. | Карточка · пример |
+| usage-65-15.mp3 | I agree with you. | Карточка · пример |
+| usage-65-16.mp3 | I’ll make a note. | Карточка · пример |
+| usage-65-17.mp3 | When do we finish? | Карточка · пример |
+| model-65.mp3 | Can you hear me? Could you repeat the last part? | Разбор · образец |

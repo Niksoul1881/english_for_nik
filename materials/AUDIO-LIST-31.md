@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 31-word-01.mp3 | yesterday. I was busy yesterday. | Словарь |
-| 31-word-02.mp3 | last. We met last week. | Словарь |
-| 31-word-03.mp3 | checked. I checked the file. | Словарь |
-| 31-word-04.mp3 | finished. We finished early. | Словарь |
-| 31-word-05.mp3 | changed. The price changed. | Словарь |
-| 31-word-06.mp3 | start. When did you start? | Словарь |
-| 31-word-07.mp3 | fixed. We fixed the problem. | Словарь |
-| 31-word-08.mp3 | work. Did you work yesterday? | Словарь |
-| 31-word-09.mp3 | call. I need to make a call. | Словарь |
-| 31-word-10.mp3 | sent. She sent a message. | Словарь |
-| 31-word-11.mp3 | wrote. I wrote a note. | Словарь |
-| 31-word-12.mp3 | made. We made a list. | Словарь |
-| 31-word-13.mp3 | found. Yesterday we found an old file. | Словарь |
-| 31-word-14.mp3 | Last week we ran a test. Last week we ran a test. | Словарь |
-| 31-word-15.mp3 | went. It went well. | Словарь |
-| 31-word-16.mp3 | did. What did you do? | Словарь |
-| 31-word-17.mp3 | done. The report is done. | Словарь |
+| 31-word-01.mp3 | yesterday | Словарь |
+| 31-word-02.mp3 | last | Словарь |
+| 31-word-03.mp3 | checked | Словарь |
+| 31-word-04.mp3 | finished | Словарь |
+| 31-word-05.mp3 | changed | Словарь |
+| 31-word-06.mp3 | start | Словарь |
+| 31-word-07.mp3 | fixed | Словарь |
+| 31-word-08.mp3 | work | Словарь |
+| 31-word-09.mp3 | call | Словарь |
+| 31-word-10.mp3 | sent | Словарь |
+| 31-word-11.mp3 | wrote | Словарь |
+| 31-word-12.mp3 | made | Словарь |
+| 31-word-13.mp3 | found | Словарь |
+| 31-word-14.mp3 | ran | Словарь |
+| 31-word-15.mp3 | went | Словарь |
+| 31-word-16.mp3 | did | Словарь |
+| 31-word-17.mp3 | done | Словарь |
 | 31-example-01.mp3 | Yesterday I checked the orders. | Глава 1 |
 | 31-example-02.mp3 | Last week we finished the project. | Глава 1 |
 | 31-example-03.mp3 | I started at eight. | Глава 2 |
@@ -39,3 +39,27 @@
 | 31-model-02.mp3 | I finished the check, but I didn’t call the customer. | Письмо и речь |
 | 31-model-03.mp3 | Did you check the prices? Yes, I did. | Письмо и речь |
 | 31-model-04.mp3 | I ran the test and fixed the error. I didn’t update the report. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-31-01.mp3 | I was busy yesterday. | Карточка · пример |
+| usage-31-02.mp3 | We met last week. | Карточка · пример |
+| usage-31-03.mp3 | I checked the file. | Карточка · пример |
+| usage-31-04.mp3 | We finished early. | Карточка · пример |
+| usage-31-05.mp3 | The price changed. | Карточка · пример |
+| usage-31-06.mp3 | When did you start? | Карточка · пример |
+| usage-31-07.mp3 | We fixed the problem. | Карточка · пример |
+| usage-31-08.mp3 | Did you work yesterday? | Карточка · пример |
+| usage-31-09.mp3 | I need to make a call. | Карточка · пример |
+| usage-31-10.mp3 | She sent a message. | Карточка · пример |
+| usage-31-11.mp3 | I wrote a note. | Карточка · пример |
+| usage-31-12.mp3 | We made a list. | Карточка · пример |
+| usage-31-13.mp3 | Yesterday we found an old file. | Карточка · пример |
+| usage-31-14.mp3 | Last week we ran a test. | Карточка · пример |
+| usage-31-15.mp3 | It went well. | Карточка · пример |
+| usage-31-16.mp3 | What did you do? | Карточка · пример |
+| usage-31-17.mp3 | The report is done. | Карточка · пример |
+| model-31.mp3 | I was checking the file when you called. | Разбор · образец |

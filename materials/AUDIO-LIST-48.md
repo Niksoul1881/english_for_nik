@@ -1,22 +1,22 @@
 | Файл | Текст | Раздел |
 |---|---|---|
-| 48-word-01.mp3 | picture. Look at the picture. | Словарь |
-| 48-word-02.mp3 | story. Tell me the story. | Словарь |
-| 48-word-03.mp3 | first. What happened first? | Словарь |
-| 48-word-04.mp3 | next. What happened next? | Словарь |
-| 48-word-05.mp3 | then. Then I saw the bag. | Словарь |
-| 48-word-06.mp3 | finally. Finally, we got home. | Словарь |
-| 48-word-07.mp3 | before. I saw it before lunch. | Словарь |
-| 48-word-08.mp3 | after. We spoke after work. | Словарь |
-| 48-word-09.mp3 | while. I waited while he worked. | Словарь |
-| 48-word-10.mp3 | notice. Did you notice the box? | Словарь |
-| 48-word-11.mp3 | carry. Can you carry this? | Словарь |
-| 48-word-12.mp3 | bag. The bag is red. | Словарь |
-| 48-word-13.mp3 | box. The box is yellow. | Словарь |
-| 48-word-14.mp3 | floor. It’s on the floor. | Словарь |
-| 48-word-15.mp3 | pick. Please pick up the bag. | Словарь |
-| 48-word-16.mp3 | return. I’ll return it tomorrow. | Словарь |
-| 48-word-17.mp3 | smile. They smile. | Словарь |
+| 48-word-01.mp3 | picture | Словарь |
+| 48-word-02.mp3 | story | Словарь |
+| 48-word-03.mp3 | first | Словарь |
+| 48-word-04.mp3 | next | Словарь |
+| 48-word-05.mp3 | then | Словарь |
+| 48-word-06.mp3 | finally | Словарь |
+| 48-word-07.mp3 | before | Словарь |
+| 48-word-08.mp3 | after | Словарь |
+| 48-word-09.mp3 | while | Словарь |
+| 48-word-10.mp3 | notice | Словарь |
+| 48-word-11.mp3 | carry | Словарь |
+| 48-word-12.mp3 | bag | Словарь |
+| 48-word-13.mp3 | box | Словарь |
+| 48-word-14.mp3 | floor | Словарь |
+| 48-word-15.mp3 | pick | Словарь |
+| 48-word-16.mp3 | return | Словарь |
+| 48-word-17.mp3 | smile | Словарь |
 | 48-example-01.mp3 | I can see two people in a room. | Глава 1 |
 | 48-example-02.mp3 | The person in orange is carrying a box. | Глава 1 |
 | 48-example-03.mp3 | The person in green is looking at the bag. | Глава 2 |
@@ -39,3 +39,27 @@
 | 48-model-02.mp3 | A person noticed a bag and picked it up. | Письмо и речь |
 | 48-model-03.mp3 | The person in orange put the yellow box on the floor. | Письмо и речь |
 | 48-model-04.mp3 | I saw a bag and picked it up. Maybe it belonged to the other person. | Письмо и речь |
+
+
+## Примеры и образец урока
+
+| Файл | Текст | Использование |
+|---|---|---|
+| usage-48-01.mp3 | Look at the picture. | Карточка · пример |
+| usage-48-02.mp3 | Tell me the story. | Карточка · пример |
+| usage-48-03.mp3 | What happened first? | Карточка · пример |
+| usage-48-04.mp3 | What happened next? | Карточка · пример |
+| usage-48-05.mp3 | Then I saw the bag. | Карточка · пример |
+| usage-48-06.mp3 | Finally, we got home. | Карточка · пример |
+| usage-48-07.mp3 | I saw it before lunch. | Карточка · пример |
+| usage-48-08.mp3 | We spoke after work. | Карточка · пример |
+| usage-48-09.mp3 | I waited while he worked. | Карточка · пример |
+| usage-48-10.mp3 | Did you notice the box? | Карточка · пример |
+| usage-48-11.mp3 | Can you carry this? | Карточка · пример |
+| usage-48-12.mp3 | The bag is red. | Карточка · пример |
+| usage-48-13.mp3 | The box is yellow. | Карточка · пример |
+| usage-48-14.mp3 | It’s on the floor. | Карточка · пример |
+| usage-48-15.mp3 | Please pick up the bag. | Карточка · пример |
+| usage-48-16.mp3 | I’ll return it tomorrow. | Карточка · пример |
+| usage-48-17.mp3 | They smile. | Карточка · пример |
+| model-48.mp3 | She is carrying a bag. Then she put it down. | Разбор · образец |
