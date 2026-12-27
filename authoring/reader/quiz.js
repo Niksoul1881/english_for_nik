@@ -46,68 +46,21 @@ function playCard46(b){
 }
 const preview46=(id,title,what)=>'<button type="button" class="hear" aria-pressed="false" aria-label="'+html46(title+' · '+what)+'" data-clip="'+html46(id)+'" data-label="▶ '+title+'">▶ '+title+'</button>'
 const example46=(en,ru)=>'<div class="model"><b lang="en">'+html46(en)+'</b><span>'+html46(ru)+'</span></div>'
-function bridge46(c){
- const [num,from,title,rule,en,ru,stem,meaning,correct,other,why]=syllabus46[c.week-1]
- const card=document.createElement('section')
- card.className='bridge'
- const intro=c.week===2?'<div class="blueprint">'+
- '<p><b>Кто?</b> I — я. You — ты или вы. В английском слово you подходит и одному человеку, и нескольким.</p>'+
- example46('I am Ben. → You are Ben.','Я Бен. → Ты Бен.')+
- '<p><b>Что меняется?</b> После I говори am, после you — are. Если начинаешь с My name («моё имя»), говори is. Это три формы одного глагола be — «быть».</p>'+
- example46('My name is Ben.','Меня зовут Бен.')+
- '<p><b>А если назвать работу?</b> Перед одной профессией ставим короткое слово a или an. Оно называется артиклем. Выбор зависит от первого звука. Перед согласным — a, перед гласным — an. Перед именем в этих примерах артикля нет.</p>'+
- example46('I am a teacher. → I am an analyst.','Я преподаватель. → Я аналитик.')+
- '<p><b>Как переспросить?</b> Перенеси are перед you. Для отрицания поставь not («не») сразу после are.</p>'+
- example46('You are an engineer. → Are you an engineer?','Вы инженер. → Вы инженер?')+
- example46('You are not an engineer.','Вы не инженер.')+
- '<p>В речи I am часто сокращают до I’m, you are — до you’re. Смысл тот же. Второй глагол после сокращения не нужен.</p></div>':''
- const extra=c.week===2?[
- ['You ___ a student.','Ты студент.','are','am','You требует are. Am подходит только после I.'],
- ['My name ___ Kim.','Меня зовут Ким.','is','am','Начало My name говорит об одном имени, поэтому выбираем is.'],
- ['I am ___ engineer.','Я инженер.','an','a','Слово engineer начинается с гласного звука. Перед ним нужно an.'],
- ['___ you a teacher?','Вы преподаватель?','Are','Do','В этом вопросе о профессии are перемещается перед you.'],
- ['I’m ___ analyst.','Я аналитик.','an','is an','В I’m уже есть am. Перед профессией остаётся поставить артикль an.']
- ]:[]
- const checks=[[stem,meaning,correct,other,why],...extra]
- card.innerHTML='<small>Перед практикой · Урок '+num+'</small><h3>'+html46(title)+'</h3><p>'+html46(rule)+'</p>'+example46(en,ru)+preview46('model-'+String(c.week).padStart(2,'0'),'Образец',en)+intro+
- '<div class="mini"></div>'+(+from?'<button type="button" class="previous sub">Вспомнить урок '+from+' · '+html46(syllabus46[from-1][2])+'</button>':'')
- let index=0
- const play=at46(card,'.hear')
- if(S.value==='3'){
-  const cards=syllabus46[c.week-1][13]
-  at46(card,'.mini').insertAdjacentHTML('beforebegin',cards.map(([name,summary,e1,r1,e2,r2,e3,r3,tip])=>
-    '<details class="forms46" '+(c.week===2?'':'open')+'><summary>'+html46(name)+'</summary><p>'+html46(summary)+'</p>'+
-    example46(e1,r1)+example46(e2,r2)+example46(e3,r3)+'<p class="tip46">'+html46(tip)+'</p></details>').join(''))
- }
- play.onclick=()=>playCard46(play)
- const area=at46(card,'.mini')
- function draw(){
-  const [sentence,meaning,yes,no,why]=checks[index]
-  const choices=Math.random()<.5?[yes,no]:[no,yes]
-  area.innerHTML='<small>Попробуй · '+(index+1)+' из '+checks.length+'</small>'+example46(sentence,meaning)+
-   '<div class="pair46">'+choices.map((x,j)=>button46(x,j)).join('')+'</div><div role="status"></div>'
-  area.onclick=e=>{
-   const b=e.target.closest('button');if(!b)return
-   if(b.dataset.do==='more'){
-    if(++index<checks.length)return draw()
-    index=0
-    return recall46(area,card,en,ru,rule,draw)
-   }
-   const ok=choices[Number(b.dataset.do)]===yes
-   at46(area,'[role]').innerHTML='<div class="notice '+(ok?'good':'wrong')+'"><strong>'+(ok?'Верно':'Пока не получилось')+'</strong><p>'+html46(why)+'</p></div>'+(ok?button46(index+1<checks.length?'Ещё вопрос':'Собрать образец по памяти','more'):'')
-  }
- }
- draw()
- if(+from)at46(card,'.previous').onclick=()=>show(from-1,3)
- return card
-}
-function related46(c){
- if(c.week===1||parent===window)return
- const b=document.createElement('button')
- b.className='sub'
- b.textContent=c.week===2?'Разобрать с нуля · am, is, are':'Основа этой темы · с примерами'
- b.onclick=()=>parent.postMessage({openBase46:c.week},location.origin==='null'?'*':location.origin)
- M.querySelector('h2')?.after(b)
+function introduction47(){
+ const extra=[
+ ['Кто говорит?', 'I — «я». You — «ты» или «вы». Одно и то же you подходит и одному человеку, и нескольким. Вместе с человеком меняется и связка.',
+  'You are Ben.','Ты Бен.', 'You ___ a student.','Ты студент.','are','am','После you нужна форма are. Am подходит только после I.'],
+ ['Как назвать имя?', 'Если начинаешь с My name («моё имя»), говори is. Мы говорим об одном имени, даже когда представляем себя.',
+  'My name is Ana.','Меня зовут Ана.', 'My name ___ Kim.','Меня зовут Ким.','is','am','Начало My name говорит об одном имени. Сравни с I am Kim — «Я Ким».'],
+ ['Как назвать профессию?', 'Перед названием профессии одного человека ставим артикль — короткое слово a или an. Перед согласным звуком нужно a, перед гласным — an. Перед именем в этих примерах артикля нет.',
+  'I am an analyst.','Я аналитик.', 'I am ___ engineer.','Я инженер.','an','a','В начале engineer слышен гласный звук. Перед ним нужно an.'],
+ ['Как переспросить?', 'Для вопроса перенеси are перед you. Получится Are you an engineer? — «Вы инженер?» Для отрицания поставь not («не») сразу после are.',
+  'You are an engineer.','Вы инженер.', '___ you a teacher?','Вы преподаватель?','Are','Do','Связка are переходит в начало. Сравни с отрицанием You are not a teacher — «Вы не преподаватель».'],
+ ['Как сказать короче?', 'В речи I am часто сокращают до I’m, you are — до you’re. Смысл тот же. В сокращении уже есть связка.',
+  'I’m a teacher.','Я преподаватель.', 'I’m ___ analyst.','Я аналитик.','an','is an','В I’m уже есть am. Перед профессией остаётся поставить артикль an.']
+ ]
+ const clips=['usage-02-03','usage-02-05','02-example-10','usage-02-04','usage-02-14']
+ return extra.map(([title,rule,en,ru,...test],j)=>({id:'intro-'+j,title,rule,samples:[[en,ru,clips[j]]],test}))
 }
 function wordCards(c){
  const section=document.createElement('div')
@@ -121,11 +74,11 @@ function wordCards(c){
  section.onclick=ev=>{const b=ev.target.closest('[data-clip]');if(b)playCard46(b)}
  const heading=M.querySelector('h2')
  M.append(section)
- if(c.week<=2)heading.after(bridge46(c))
- else if(c.week>2){
-  const [, ,topic,rule,en,ru]=syllabus46[c.week-1]
-  heading.insertAdjacentHTML('afterend','<section class="bridge"><small>Как читать примеры</small><h3>'+html46(topic)+'</h3><p>'+html46(rule)+'</p>'+example46(en,ru)+'</section>')
- }
+ const b=document.createElement('button')
+ b.className='sub revisit47'
+ b.textContent='Повторить основу урока'
+ b.onclick=()=>stepState47(c.week-1,2,wordSteps47(c).length).move(0)
+ heading.after(b)
 }
 function plan46(c,e,j,k){
  const [mode='',hint='',prompt='',target='']=authored[e.id]||[]
@@ -150,32 +103,6 @@ function plan46(c,e,j,k){
   }
  }
  return {type,keys,choices,question,hint}
-}
-function recall46(area,card,en,ru,rule,done){
- const hidden=[...card.children].filter(x=>x!==area&&!x.matches('small,h3,.hear,.previous'))
- const target=en.replace(' · ',' '),parts=target.split(' '),pile=mix46(parts,true),picked=[]
- hidden.forEach(x=>x.hidden=true)
- const finish=()=>{hidden.forEach(x=>x.hidden=false);done()}
- function draw(){
-  const item=n=>button46(pile[n],n,'option46')
-  area.innerHTML='<small>Скажи вслух и собери фразу из образца</small><p>'+html46(ru)+'</p><div class="ordered">'+(picked.length?picked.map(item).join(''):'Нажимай части по порядку')+'</div><div class="loose46">'+pile.map((x,n)=>picked.includes(n)?'':item(n)).join('')+'</div>'+
-    '<div class="action46">'+button46('Проверить','check','primary46')+button46('Вернуть объяснение','return')+'</div><div role="status"></div>'
-  area.onclick=e=>{
-   const b=e.target.closest('button');if(!b)return
-   const cmd=b.dataset.do
-   if(cmd==='return')return finish()
-   if(cmd==='check'){
-    const ok=match46([target],picked.map(n=>pile[n]).join(' '))
-    const missed=parts.findIndex((x,n)=>clean46(x)!==clean46(pile[picked[n]]??''))
-    at46(area,'[role]').innerHTML='<div class="notice '+(ok?'good':'wrong')+'"><strong>'+(ok?'Верно. Теперь замени одну деталь и повтори вслух.':picked.length<pile.length?'Собери все части.':'Проверь место № '+(missed+1)+'. Нажми на лишнюю часть, чтобы вернуть её вниз.')+'</strong><p>'+html46(rule)+'</p></div>'
-    return
-   }
-   const n=+cmd,p=picked.indexOf(n)
-   if(p<0)picked.push(n);else picked.splice(p,1)
-   draw()
-  }
- }
- draw()
 }
 M.addEventListener('click',ev=>{
  const b=ev.target.closest('.hear')
@@ -202,7 +129,7 @@ function practice(c,i,j,tasks){
   }
   if(parent!==window)parent.postMessage({lesson:c.week,block:j,oral:e.type==='speak',attempt:row},location.origin==='null'?'*':location.origin)
  }
- const prev=()=>show(i,j-1),next=()=>show(i,j+1)
+ const prev=()=>j===5?revisit47(c,i,j):show(i,j-1),next=()=>show(i,j+1)
  function finish(){
   quiet46()
   const wrong=tasks.filter(e=>state.results[e.id]==='wrong')

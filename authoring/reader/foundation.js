@@ -4,7 +4,7 @@ const shelves46=[
  [1,'Настоящее время'],[10,'Прошедшее время'],[15,'Прошлое и результат сейчас'],[21,'Пассивный залог'],[23,'Формы глагола'],[25,'Будущее'],[29,'Возможность, просьба и обязанность'],[37,'Наличие, время и погода'],[40,'Ответы и отрицание'],[44,'Вопросы'],[50,'Пересказ'],[51,'Как соединять действия'],[55,'Частые глаголы'],[59,'Люди и принадлежность'],[65,'Артикли и существительные'],[74,'Указание и количество'],[85,'Признаки и сравнения'],[93,'Порядок слов'],[97,'Связи между мыслями'],[103,'Предлоги'],[114,'Глаголы с частицами']
 ]
 const basePoint46=()=>Math.min(foundation46.length,Math.max(1,Number(localStorage['field-base46-point'])||1))
-const baseMenu46=()=>btn('Основы грамматики · тема '+basePoint46(),()=>foundationLesson46(basePoint46()))
+const baseMenu46=()=>btn('Повторить тему '+basePoint46(),()=>foundationLesson46(basePoint46()))
 const safeStore46=(key,value)=>{try{localStorage.setItem(key,value)}catch{info('Не удалось сохранить результат в браузере.')}}
 function foundationMenu46(){
  const done=read('field-base46-check',{})
@@ -74,7 +74,7 @@ function foundationLesson46(n){
  render(title,()=>'<div class="levelnav46">'+btn('‹ Все темы',foundationMenu46)+'<b>'+n+' из 115</b></div>'+
   '<div class="explain46">'+panel(section,(n===1?'<p>'+h(explain.split(' С I ')[0])+'</p><div class="forms-grid46"><b>I</b><span>я</span><strong>am</strong><b>he, she, it</b><span>он, она, оно или одно имя</span><strong>is</strong><b>you, we, they</b><span>ты, вы, мы, они</span><strong>are</strong></div><p>При переводе сама связка обычно исчезает. В английском предложении она остаётся.</p>':'<p>'+h(explain)+'</p>')+sample46(en1,ru1,'base-'+n+'-0')+sample46(en2,ru2,'base-'+n+'-1'))+'</div>'+
   '<section class="sheet apply46"></section><div class="levelnav46">'+(n>1?btn('‹ Назад',()=>foundationLesson46(n-1)):'')+(n<115?btn('Пропустить',()=>foundationLesson46(n+1)):'')+'</div>'+
-  '<details><summary>Связанный урок и источник</summary><p>В основном курсе похожая ситуация встречается в уроке '+link+'.</p>'+btn('Открыть урок '+link,()=>lesson(+link,3))+'<p>Тема '+n+' по оглавлению Essential Grammar in Use, четвёртое издание. Примеры и упражнения курса авторские. Озвучка Piper Cori.</p></details>',4)
+  '<details><summary>Связанный урок и источник</summary><p>В основном курсе этот разбор входит в раздел «Основа и слова» урока '+link+'.</p>'+btn('Открыть урок '+link,()=>lesson(+link,2))+'<p>Тема '+n+' по оглавлению Essential Grammar in Use, четвёртое издание. Примеры и упражнения курса авторские. Озвучка Piper Cori.</p></details>',4)
  ask()
 }
 el.addEventListener('play',e=>{if(e.target.closest('.language46'))el.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()})},true)

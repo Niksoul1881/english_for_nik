@@ -1,7 +1,6 @@
 // Start of guided grammar practice
 const levels46=['A1','A2.1','A2.2','B1.1','B1.2','B1.3','B1.4','B2.1']
 const units46=__TRANSFER__
-const references46=__REFERENCES__
 function guided46(level=0,question=null){
  const pack=units46.slice(level*10,level*10+10)
  const saved='field-guided46-'+level
@@ -24,7 +23,7 @@ function guided46(level=0,question=null){
    btn(remaining()===-1?'Повторить с начала':'Продолжить · '+(remaining()+1),()=>jump(level,Math.max(0,remaining())),true)+
    (finish&&level<7?btn('Следующий блок · '+levels46[level+1],()=>jump(level+1)):'')+
    recap()+'<small>Здесь виден последний результат по каждой теме на этом устройстве. Для проверки уровня нужны ещё слух, письмо и разговор.</small>')+
-   btn('Программа и грамматика',grammar)+btn('Все уроки',course),4)
+   btn('Грамматика для повторения',grammar)+btn('Все уроки',course),4)
   return
  }
  const [lessonNumber,title,why,en,ru,stem,meaning,correct,other,detail]=pack[question]
@@ -53,6 +52,6 @@ function guided46(level=0,question=null){
  render(title,()=>header+panel('Как это устроено','<p>'+h(why)+'</p>'+card(en,ru))+
    panel('Подставь пропущенную часть',card(stem,meaning)+'<div class="answers46">'+choose.map(x=>btn(x,()=>answer(x))).join('')+'</div><div class="answer46" role="status"></div>')+
    '<div class="levelnav46">'+btn('‹ Назад',()=>jump(level,question===0?null:question-1))+btn('Пропустить',()=>jump(level,question+1))+'</div>'+
-   '<details><summary>Связь с основным курсом</summary><p>Близкая ситуация в уроке '+h(lessonNumber)+'. Глубина объяснения может отличаться.</p>'+btn('Открыть урок '+lessonNumber,()=>lesson(Number(lessonNumber),3))+'</details>',4)
+   '<details><summary>Связь с основным курсом</summary><p>Это задание входит в практику урока '+h(lessonNumber)+'.</p>'+btn('Открыть урок '+lessonNumber,()=>lesson(Number(lessonNumber),5))+'</details>',4)
 }
 // End of guided grammar practice

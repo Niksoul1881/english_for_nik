@@ -10,7 +10,7 @@ const menu=['Сегодня','Все уроки','Практика','Фонет�
 rail.innerHTML='<div class="wordmark"><b>↗</b>ПОЛЕВОЙ<br>АНГЛИЙСКИЙ</div>'+menu.map((t,i)=>(i===0?'<small>Обучение</small>':i===3?'<small>Тренажёры</small>':i===6?'<small>Личный раздел</small>':'')+'<button>'+icon(i)+t+'</button>').join('')+'<div class="footmark">FIELD ENGLISH　/　70</div>'
 rail.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{api.route(i);select(i)})
 function select(i){rail.querySelectorAll('button').forEach((b,n)=>b.classList.toggle('chosen',n===i))}
-const names=['Коротко','Зачем','Слова урока','Теория','На слух','Практика','Письмо и речь','Ошибки и итог']
+const names=['Коротко','Зачем','Основа и слова','Теория','На слух','Практика','Письмо и речь','Ошибки и итог']
 const pic=`<svg class="scenery" viewBox="0 0 460 260" aria-hidden="true">
 <defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#ffffec" opacity=".24"/></pattern></defs>
 <path fill="url(#dots)" d="M0 0H460V260H0Z"/><circle fill="#ffc354" cx="306" cy="103" r="65"/>
@@ -26,7 +26,7 @@ const pct=Math.min(100,Math.round(ms/600/target))
 const stage=n<28?1:n<53?2:3
 const rows=api.blocks().map(([id,t,m])=>[id,t,m,db.done[L.day()+'-'+id]])
 const chart=Array.from({length:7},(_,i)=>{const a=L.add(L.week(Date.now()),i),min=Math.floor(L.sum(a,L.add(a,1))/60000);return '<div><b style="height:'+Math.max(4,Math.min(100,min*100/Math.max(1,target)))+'%" title="'+min+' мин"></b><span>'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'][i]+'</span></div>'}).join('')
-api.render('Сегодня',()=>`<div class="dash"><section class="trail">${pic}<small>ЭТАП 0${stage}　 /　 УРОК ${String(n).padStart(2,'0')} ИЗ 70</small><h2>${syllabus[n-1][1]}</h2><p>${syllabus[n-1][2]}</p>${api.baseMenu46()}${api.button(localStorage.fullCoursePoint?'Продолжить':'Начать урок',()=>api.lesson(n,j),true)}<span>${j+1} из 8 · ${names[j]}</span></section>
+api.render('Сегодня',()=>`<div class="dash"><section class="trail">${pic}<small>ЭТАП 0${stage}　 /　 УРОК ${String(n).padStart(2,'0')} ИЗ 70</small><h2>${syllabus[n-1][1]}</h2><p>${syllabus[n-1][2]}</p>${api.button(localStorage.fullCoursePoint?'Продолжить':'Начать урок',()=>api.lesson(n,j),true)}<span>${j+1} из 8 · ${names[j]}</span></section>
 <section class="sheet todaygoal"><h3>Цель на сегодня</h3><div class="donut" style="--pct:${pct}%"><strong>${pct}%</strong></div><b>${Math.floor(ms/60000)} из ${target} мин</b>${api.button('Изменить план',api.settings)}</section>
 <section class="sheet agenda"><h3>План занятий</h3>${rows.map(([id,t,m,done])=>api.button((done?'✓':id)+'　　 '+t+'　 ·　 '+m+' мин',()=>api.start(id,m))).join('')}${api.button('Есть несколько минут?',api.short)}</section>
 <section class="sheet"><h3>Эта неделя</h3><b>${L.format(L.sum(L.week(Date.now())))}</b> из 12 ч<div class="bars">${chart}</div>${api.button('Моя статистика',()=>api.route(6))}</section>
