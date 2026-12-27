@@ -18,7 +18,7 @@ def run(p,url,width):
  def click(name):
   p.get_by_text(name,exact=True).filter(visible=True).first.click()
  def visit(query):
-  p.goto(url+'?v=47&'+query,wait_until='domcontentloaded')
+  p.goto(url+'?v=48&'+query,wait_until='domcontentloaded')
   p.wait_for_selector('#school .answers46' if query.startswith('base=') else '#school .recap46')
  def play():
   a=p.locator('#school .language46 audio').first
@@ -83,7 +83,7 @@ def run(p,url,width):
    }""",transfer[i*10:i*10+10])
   print('PASS 8 packs × 10 checks',flush=True)
  for name in ['audio/base-1-0.mp3','audio/context-21.mp3','school.js','school.css']:
-  response=p.request.get(url+name+'?v=47')
+  response=p.request.get(url+name+'?v=48')
   assert response.ok and response.body()==(base/'app'/name).read_bytes(),(name,response.status)
  print('PASS direct links and content',width,flush=True)
 with sync_playwright() as pw:

@@ -5,7 +5,7 @@ const shelves46=[
 ]
 const basePoint46=()=>Math.min(foundation46.length,Math.max(1,Number(localStorage['field-base46-point'])||1))
 const baseMenu46=()=>btn('Повторить тему '+basePoint46(),()=>foundationLesson46(basePoint46()))
-const safeStore46=(key,value)=>{try{localStorage.setItem(key,value)}catch{info('Не удалось сохранить результат в браузере.')}}
+const safeStore46=(key,value)=>{try{localStorage.setItem(key,value);window.dispatchEvent(new Event('course-review-change'))}catch{info('Не удалось сохранить результат в браузере.')}}
 function foundationMenu46(){
  const done=read('field-base46-check',{})
  render('Основы грамматики',()=>panel('От смысла к своей фразе','<p>115 коротких разборов. Сначала узнай, зачем нужна форма. Сравни два примера и реши задание. Затем напиши фразу по памяти. Исправляй одну трудность за раз.</p>'+baseMenu46()+

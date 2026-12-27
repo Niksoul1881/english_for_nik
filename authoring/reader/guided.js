@@ -37,7 +37,7 @@ function guided46(level=0,question=null){
   if(!feedback||feedback.dataset.done)return
   records[question]=ok
   let stored=true
-  try{localStorage.setItem(saved,JSON.stringify(records))}catch{stored=false}
+  try{localStorage.setItem(saved,JSON.stringify(records));window.dispatchEvent(new Event('course-review-change'))}catch{stored=false}
   feedback.className='answer46 '+(ok?'good46':'wrong46')
   feedback.innerHTML='<b>'+(ok?'Верно':'Пока неверно. Выбери ещё раз.')+'</b>'+
    (ok?card(stem.replace('___',correct),meaning):'')+'<p>'+h(detail)+'</p>'+

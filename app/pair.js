@@ -5,6 +5,83 @@ const read=(k,d)=>JSON.parse(st.getItem(k)||'null')??d
 const store=(k,v)=>st.setItem(k,JSON.stringify(v))
 const status=t=>{const e=document.getElementById('pair-status');if(e)e.textContent=t}
 const merge=(a,b)=>Array.from(new Map([...a,...b].map(x=>[JSON.stringify(x),x])).values()).sort((a,b)=>a.at-b.at)
+// Only small course positions and assessment outcomes go into the encrypted journal.
+// Never serialize drafts, text fields, account information or voice blobs here.
+const study48=(()=>{
+ const meta='field-course-sync48'
+ const direct=/^field-(?:base46-(?:check|point)|guided46-[0-7]|intro-solved)$/
+ const inner=/^field-(path47|quiz46)-([1-9]|[1-6]\d|70)-([2-6])$/
+ const valid=k=>direct.test(k)||inner.test(k)
+ const task=/^l\d{1,2}-e\d{1,2}$/
+ const ok=(k,id,x)=>{
+  if(id==='_')return Number.isInteger(x)&&x>=0&&x<=(k==='field-base46-point'?115:16)
+  if(k.startsWith('field-quiz46-'))return task.test(id)&&['right','wrong','self',null].includes(x)
+  if(typeof x!=='boolean')return false
+  if(k.startsWith('field-path47-'))return /^(base|model|intro|recall|context)-\d{1,3}$/.test(id)
+  if(k==='field-intro-solved')return task.test(id)
+  return /^\d{1,3}$/.test(id)
+ }
+ function plain(k){
+  const value=read(k,null)
+  if(value==null)return {}
+  if(k==='field-base46-point')return {_:+value}
+  if(k==='field-intro-solved')return Object.fromEntries(value.filter(id=>task.test(id)).map(id=>[id,true]))
+  return inner.test(k)?{_:value.at,...value.results}:value
+ }
+ // Stamp every changed result independently, so answering on one device cannot
+ // erase another device's work on a different question in the same lesson.
+ function collect(){
+  const prior=read(meta,{}),out={}
+  for(const k of Object.keys(st).filter(valid)){
+   const current=plain(k),entries=out[k]={}
+   for(const [id,v] of Object.entries(current)){
+    if(!ok(k,id,v))continue
+    const old=prior[k]?.[id]
+    entries[id]=old?.[1]===v?old:[old?Math.max(Date.now(),old[0]+1):prior[k]||st.getItem(meta)?Date.now():1,v]
+   }
+   if(k.startsWith('field-quiz46-')){
+    for(const [id,old] of Object.entries(prior[k]||{})){
+     if(task.test(id)&&!(id in entries))entries[id]=old[1]===null?old:[Math.max(Date.now(),old[0]+1),null]
+    }
+   }
+  }
+  if(JSON.stringify(prior)!==JSON.stringify(out))store(meta,out)
+  return out
+ }
+ function union(local,remote,joining=false){
+  const out={}
+  for(const k of new Set([...Object.keys(local),...Object.keys(remote||{})])){
+   if(!valid(k))continue
+   const dest=out[k]={...local[k]}
+   for(const [id,pair] of Object.entries(remote?.[k]||{})){
+    if(!Array.isArray(pair)||!Number.isSafeInteger(pair[0])||!ok(k,id,pair[1]))continue
+    if(!dest[id]||pair[0]>=dest[id][0]||joining&&id==='_')dest[id]=[pair[0],pair[1]]
+   }
+  }
+  return out
+ }
+ function apply(sent,combined){
+  const now=collect(),changed=[]
+  for(const [k,records] of Object.entries(combined)){
+   if(JSON.stringify(now[k])!==JSON.stringify(sent[k]))continue // newer edit during PUT
+   const values=Object.fromEntries(Object.entries(records).filter(([,v])=>v[1]!=null).map(([id,v])=>[id,v[1]]))
+   if(JSON.stringify(values)!==JSON.stringify(plain(k))){
+    if(inner.test(k)){
+     const {_:at=0,...results}=values, was=read(k,{})
+     const draft=was.at===at&&records._?.[1]===sent[k]?._?.[1]?was.draft:undefined
+     store(k,{at,results,draft})
+    }else if(k==='field-base46-point')store(k,values._||1)
+    else if(k==='field-intro-solved')store(k,Object.keys(values))
+    else store(k,values)
+    changed.push(k)
+   }
+   now[k]=records
+  }
+  store(meta,now)
+  return changed
+ }
+ return {collect,union,apply,valid}
+})()
 function combineGrammar(other={}){
  const db=schoolLedger.db,out={}
  for(let k=0;k<40;k++){
@@ -59,7 +136,7 @@ async function sync(code=st.linkCode,mode='auto',name=''){
  const key=await crypto.subtle.importKey('raw',Uint8Array.from(code.match(/../g),v=>parseInt(v,16)),'AES-GCM',false,['encrypt','decrypt'])
  const id=hex(await crypto.subtle.digest('SHA-256',enc.encode('field-progress:'+code)))
  const headers={'X-Field-Id':id}
- const req=opts=>fetch(location.origin==='https://niksoul1881.github.io'?'https://polevoy-angliyskiy.vocalcress1.chatgpt.site/api/progress':'/api/progress',{headers,cache:'no-store',signal:AbortSignal.timeout(12000),...opts})
+ const req=opts=>fetch(location.origin==='https://niksoul1881.github.io'?'https://polevoy-angliyskiy.vocalcress1.chatgpt.site/api/progress':'/api/progress',{headers,cache:'no-store',signal:AbortSignal.timeout(30000),...opts})
  const r=await req({})
  if(mode==='join'&&r.status===404){status('Код не найден. Проверь код на первом устройстве.');return}
  if(!r.ok&&!(mode==='create'&&r.status===404))throw Error()
@@ -96,13 +173,16 @@ async function sync(code=st.linkCode,mode='auto',name=''){
  const phonetics=mergePhonetics(cloud.phonetics,read(phKey,{}))
  const cursor=recentCursor(cloud.cursor,read(cursorKey,null))
  const grammar=combineGrammar(cloud.grammar)
- const next={name:cloud.name||name||"Ученик",point,attempts,activity,cards,times,done,phonetics,cursor,grammar}
+ const sent=study48.collect()
+ const learning=study48.union(sent,cloud.learning,mode==='join'&&!st.linkGroup)
+ const next={...cloud,name:cloud.name||name||"Ученик",point,attempts,activity,cards,times,done,phonetics,cursor,grammar,learning}
  if(JSON.stringify(next)!==JSON.stringify(cloud)){
  const iv=rand(12),sealed=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(next)))
  const buf=new Uint8Array(12+sealed.byteLength);buf.set(iv);buf.set(new Uint8Array(sealed),12)
  headers['X-Revision']=r.headers.get('X-Revision')||'new'
  const write=await req({method:'PUT',body:buf})
  if(write.status===409){status('Есть новая версия. Повторяем обмен…');setTimeout(()=>sync(code,mode,name),1500);return}
+ if(write.status===413){status('Хранилище не приняло журнал из-за размера. Прогресс остался здесь. Сделай резервную копию.');return}
  if(!write.ok||!write.headers.get('X-Revision'))throw Error()
  }
  if(window.fieldChanging||mode==='auto'&&code!==st.linkCode)return
@@ -119,6 +199,7 @@ async function sync(code=st.linkCode,mode='auto',name=''){
  }
  const joining=mode==='join'&&!st.linkGroup
  st.linkGroup=id;store('linkTimes',applied)
+ const changed=study48.apply(sent,learning)
  const saved=read(phKey,{}),prev=read(cursorKey,null)
  const merged=mergePhonetics(phonetics,saved),latest=recentCursor(cursor,prev)
  if(JSON.stringify(merged)!==JSON.stringify(saved)||JSON.stringify(prev)!==JSON.stringify(latest)){
@@ -140,17 +221,49 @@ async function sync(code=st.linkCode,mode='auto',name=''){
  store('fullCoursePoint',{lesson:point.lesson,block:point.block});store('linkPoint',point)
  if(before?.lesson!==point.lesson||before?.block!==point.block){
  if(document.querySelector('.dash,.statusline'))window.schoolGo(0)
+ else if(document.querySelector('#school .map-grid'))window.schoolGo(1)
  }
  }
- last='Обновлено в '+new Date().toLocaleTimeString('ru-RU')+(point?' · урок '+point.lesson:'')
+ const detail=position48()
+ last='Синхронизировано в '+new Date().toLocaleTimeString('ru-RU')+(detail?' · '+detail:'')
+ const resume=document.getElementById('resume48')
+ if(resume)resume.textContent=detail?'Продолжить · '+detail:'К занятиям'
+ if(point&&document.querySelector('#school .reader-nav')&&(point.lesson!==before?.lesson||point.block!==before?.block||changed.some(k=>k.endsWith('-'+point.lesson+'-'+point.block)))){
+  if(JSON.stringify(read('fullCoursePoint',null))===JSON.stringify({lesson:point.lesson,block:point.block})){
+   const box=document.querySelector('#school .reader-nav')
+   let b=box.querySelector('.resume48')
+   if(!b){b=document.createElement('button');b.className='resume48';box.append(b)}
+   b.textContent='Обновлено · '+position48()
+   b.onclick=resume48
+  }
+ }
  if(mode!=='auto'&&document.querySelector('#pair'))mountPair(document.querySelector('#pair'))
  if(mode==='create'&&!window.bindingPassword)document.getElementById('show-code')?.click()
  status(last)
  }catch(e){status(msg)}finally{running=false;if(again){again=false;setTimeout(()=>sync(),300)}}
 }
+function position48(){
+ const p=read('fullCoursePoint',null)
+ if(!p)return ''
+ const {lesson,block}=p,section=['Коротко','Зачем','Основа и слова','Теория','На слух','Практика','Письмо и речь','Итог'][block]
+ const part=read('field-path47-'+lesson+'-'+block,null)
+ const quiz=read('field-quiz46-'+lesson+'-'+block,null)
+ let where=''
+ if(quiz&&block>=4)where=' · задание '+(quiz.at+1)
+ else if(part&&block===3)where=' · шаг '+(part.at+1)
+ return 'урок '+lesson+' · '+section+where
+}
+function resume48(){
+ const p=read('fullCoursePoint',null)
+ if(!p)return window.schoolGo(0)
+ const url=new URL(location.href)
+ for(const key of ['account','phonetics','base','level'])url.searchParams.delete(key)
+ url.searchParams.set('lesson',p.lesson);url.searchParams.set('block',p.block)
+ location.replace(url.href)
+}
 window.mountPair=el=>{
  const linked=!!st.linkCode
- el.innerHTML='<p>Один аккаунт для телефона и компьютера. У каждого ученика свой код. Передаются место в курсе, результаты попыток, расписание карточек, отметки по грамматике, звуки, место в фонетике и время занятий. Тексты ответов, записи голоса и заметки остаются на устройстве. Гостевой профиль Арены и одиночное прохождение не переносятся этим кодом.</p><p>Данные шифруются на устройстве. Код даёт доступ к прогрессу. Не отправляй его другим людям.</p>'+(linked?'<button id="now">Обновить сейчас</button><button id="show-code">Показать код для второго устройства</button><input id="code" readonly hidden><button id="disconnect">Выйти из аккаунта</button>':'<label>Твоё имя или псевдоним<input id="account-name" maxlength="32" placeholder="Например, Женя" autocomplete="off"></label><button id="make" class="go">Создать мой аккаунт</button><label>Уже есть аккаунт? Введи свой секретный код<input id="code" autocomplete="off" spellcheck="false" placeholder="32 знака"></label><button id="join">Войти по коду</button>')+'<p role="status" id="pair-status"></p>'
+ el.innerHTML='<p>Один аккаунт для телефона и компьютера. У каждого ученика свой код. Передаются урок, шаг разбора, глава, номер задания, результаты попыток, карточки, грамматика, фонетика и время занятий. Тексты ответов, записи голоса и заметки остаются на устройстве. Гостевой профиль Арены и одиночное прохождение не переносятся этим кодом.</p><p>Данные шифруются на устройстве. Код даёт доступ к прогрессу. Не отправляй его другим людям.</p>'+(linked?'<button id="now">Обновить сейчас</button><button id="show-code">Показать код для второго устройства</button><input id="code" readonly hidden><button id="disconnect">Выйти из аккаунта</button>':'<label>Твоё имя или псевдоним<input id="account-name" maxlength="32" placeholder="Например, Женя" autocomplete="off"></label><button id="make" class="go">Создать мой аккаунт</button><label>Уже есть аккаунт? Введи свой секретный код<input id="code" autocomplete="off" spellcheck="false" placeholder="32 знака"></label><button id="join">Войти по коду</button>')+'<p role="status" id="pair-status"></p>'
  if(!linked){
   const hint=document.createElement('p')
   hint.className='pair-tip'
@@ -174,8 +287,9 @@ window.mountPair=el=>{
   el.append(legacy)
  }
  const start=document.createElement('button')
- start.textContent=linked?'К занятиям':'Заниматься без аккаунта'
- start.onclick=()=>{const u=new URL(location.href);u.searchParams.delete('account');location.replace(u.href)}
+ if(linked)start.id='resume48'
+ start.textContent=linked&&position48()?'Продолжить · '+position48():linked?'К занятиям':'Заниматься без аккаунта'
+ start.onclick=linked?resume48:()=>{const u=new URL(location.href);u.searchParams.delete('account');location.replace(u.href)}
  el.append(start)
  if(!linked&&st.linkGroup){
   el.querySelector('#make').hidden=true
@@ -191,7 +305,9 @@ window.mountPair=el=>{
   if(running)return status('Дождись обновления и нажми «Выйти» ещё раз.')
   try{await sync();await fieldAccounts.leave()}catch{status('Не получилось сохранить местные данные. Ты остаёшься в аккаунте.')}
  })
- status(last||'Подключено')
+ status(last||'Подключено. Проверяем прогресс…')
+ start.className='go'
+ el.querySelector('#now').before(start)
  }else{
  bind('make',()=>{status('Создаём код…');sync(hex(rand(16)),'create',el.querySelector('#account-name').value.trim())})
  bind('join',async()=>{
@@ -202,6 +318,7 @@ window.mountPair=el=>{
  })
  }
  fieldAccounts.mount(el,{sync,status,linked})
+ if(linked&&!running)sync()
  const profile=document.querySelector('#account-open')
  if(profile)profile.textContent=linked?'Профиль':'Войти'
 }
@@ -218,9 +335,24 @@ addEventListener('storage',e=>{
 })
 addEventListener('message',e=>{
  if(!e.source||e.source!==document.querySelector('#school iframe')?.contentWindow||!Number.isInteger(e.data?.block))return
- if(!e.data.oral&&!e.data.attempt)store('linkPoint',{lesson:e.data.lesson,block:e.data.block,at:Date.now()})
- clearTimeout(timer);timer=setTimeout(()=>sync(),1000)
+ document.querySelector('.reader-nav .resume48')?.remove()
+ store('linkPoint',{lesson:e.data.lesson,block:e.data.block,at:Date.now()})
+ schedule48()
 })
+function schedule48(){
+ if(!st.linkCode||window.fieldChanging)return
+ clearTimeout(timer);timer=setTimeout(()=>sync(),400)
+}
+addEventListener('storage',e=>{
+ if(e.storageArea!==st||!study48.valid(e.key))return
+ const frame=document.querySelector('#school iframe')
+ if(frame&&e.key.startsWith('field-quiz46-')){
+  const [, ,lesson,block]=e.key.split('-')
+  store('linkPoint',{lesson:+lesson,block:+block,at:Date.now()})
+ }
+ schedule48()
+})
+addEventListener('course-review-change',schedule48)
 document.addEventListener('visibilitychange',()=>sync())
 addEventListener('online',()=>sync())
 for(const event of ['phonetic-progress','grammar-progress'])addEventListener(event,()=>{clearTimeout(timer);timer=setTimeout(()=>sync(),600)})

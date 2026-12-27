@@ -10,7 +10,7 @@ def course(p,url,width):
   return p.wait_for_selector('iframe[title="Урок"]').content_frame()
  def screenshot():
   if 'screen' in sys.argv:p.screenshot(path=str(root.parent/f'course/path47-{width}.png'))
- p.goto(url+'?v=47&lesson=2&block=2',wait_until='domcontentloaded')
+ p.goto(url+'?v=48&lesson=2&block=2',wait_until='domcontentloaded')
  f=lesson()
  f.wait_for_selector('main [data-step=base-1]')
  assert 'Present Simple' in f.locator('main').inner_text()

@@ -44,5 +44,5 @@ emit(p,t)
 p=app/'school.css'
 emit(p,read(p).split('/* guided styles */')[0].rstrip()+'\n/* guided styles */\n'+read(src/'guided.css'))
 p=app/'index.html'
-emit(p,re.sub(r'((?:school\.css|school\.js|desk\.js)\?v=)\d+',r'\g<1>47',read(p)))
+emit(p,re.sub(r'((?:school\.css|school\.js|desk\.js|pair\.js|account\.js)\?v=)\d+',r'\g<1>48',read(p)))
 print('115 grammar topics, 80 transfer checks and 310 voice references')

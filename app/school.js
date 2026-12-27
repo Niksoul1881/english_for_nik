@@ -246,7 +246,7 @@ const shelves46=[
 ]
 const basePoint46=()=>Math.min(foundation46.length,Math.max(1,Number(localStorage['field-base46-point'])||1))
 const baseMenu46=()=>btn('Повторить тему '+basePoint46(),()=>foundationLesson46(basePoint46()))
-const safeStore46=(key,value)=>{try{localStorage.setItem(key,value)}catch{info('Не удалось сохранить результат в браузере.')}}
+const safeStore46=(key,value)=>{try{localStorage.setItem(key,value);window.dispatchEvent(new Event('course-review-change'))}catch{info('Не удалось сохранить результат в браузере.')}}
 function foundationMenu46(){
  const done=read('field-base46-check',{})
  render('Основы грамматики',()=>panel('От смысла к своей фразе','<p>115 коротких разборов. Сначала узнай, зачем нужна форма. Сравни два примера и реши задание. Затем напиши фразу по памяти. Исправляй одну трудность за раз.</p>'+baseMenu46()+
@@ -359,7 +359,7 @@ function guided46(level=0,question=null){
   if(!feedback||feedback.dataset.done)return
   records[question]=ok
   let stored=true
-  try{localStorage.setItem(saved,JSON.stringify(records))}catch{stored=false}
+  try{localStorage.setItem(saved,JSON.stringify(records));window.dispatchEvent(new Event('course-review-change'))}catch{stored=false}
   feedback.className='answer46 '+(ok?'good46':'wrong46')
   feedback.innerHTML='<b>'+(ok?'Верно':'Пока неверно. Выбери ещё раз.')+'</b>'+
    (ok?card(stem.replace('___',correct),meaning):'')+'<p>'+h(detail)+'</p>'+
